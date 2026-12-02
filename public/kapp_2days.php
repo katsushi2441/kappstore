@@ -143,6 +143,46 @@ $EPISODES = array(
             array('読み取りを間違えたら、どうなりますか？', '読み取った結果は、登録の前に人が確かめて直します。AI が読んだまま受注に入ることはありません。'),
         ),
     ),
+    'orderdesk' => array(
+        'no' => 4,
+        'app' => 'ab68ca1cf490658b',
+        'product' => 'Kurage Order Desk',
+        'short' => '見積管理システム・案件管理',
+        // 実測（2026-12-03 Keyword Planner）: 案件管理システム 320・見積管理システム 210・受注管理 エクセル 90・見積管理 70
+        'title' => '見積管理システムを2日で作る｜見積から出荷まで誰待ちか分かる案件管理、AIがメールから記録、ソースコード付き10万円（愛知県）',
+        'h1' => '見積管理システムを、2日で御社に。見積から出荷まで「いま誰待ちか」が分かる',
+        'desc' => '見積依頼から仕入先への確認・見積・入金待ち・発注・出荷までを、案件ごとに「いま誰待ちか」と「何日止まっているか」で並べる見積管理システムを、1日4時間×2日・税別10万円で御社と一緒に作ります。AIが届いたメールを読んで案件の記録を足します。Kurage Order Desk のソースコード一式付き。愛知県内の会社さま向け。',
+        'lead' => '見積依頼のメールが十件を超えると、どれが当社の番で、どれがお客様や仕入先の返事待ちなのか、受信箱を読み返さないと分からなくなります。案件ごとに「いま誰待ちか」と「何日止まっているか」で並べる見積管理システムを、御社の段階の分け方で2日でつくります。当社では、届いたメールを Claude が読んで案件の記録を足し、毎日使っています。',
+        'pains' => array(
+            array('どの案件が誰の返事待ちか、受信箱を読み返している', '見積依頼・仕入先への確認・入金待ちがメールに埋もれて、どれが当社の番かが分からない。朝はまず受信箱を遡ることから始まる。'),
+            array('返事待ちのつもりが、こちらで止まっていた', 'お客様の返事を待っているつもりの案件が、実は当社の番で一週間止まっていた。気づいたときには失注している。'),
+            array('Excel の管理表が、更新されなくなる', '見積の管理表を作っても、忙しいと更新が後回しになり、表と実際がずれていく。'),
+        ),
+        'gets' => array(
+            array('段階と「誰待ち」を御社に合わせる', '見積依頼→仕入先に確認→見積を送った→注文→入金待ち→発注→出荷の段階と、それぞれが当社・お客様・仕入先の誰待ちかを、御社の流れに合わせて決めます。'),
+            array('いまの案件を入れる', '進行中の見積・注文を、Excel の管理表や受信箱から案件として入れます。仕入先の一覧も入れます。'),
+            array('止まっている案件が赤くなるボード', '終わっていない案件が段階ごとに、止まっている日数の長い順に並び、3日以上止まっている案件は赤くなります。朝はボードを見れば、止めている案件が分かります。'),
+            array('AI がメールから記録を足す状態に', 'Claude など MCP に対応した AI が、届いたメールを読んで案件を探し、無ければ作り、記録を足して段階を進めます。AI から案件を消すことはできず、AI の操作はすべて記録に残ります。'),
+            array('ソースコード一式', 'Kurage Order Desk のソースコード一式（MIT ライセンス）をお渡しします。月額の利用料はかかりません。'),
+        ),
+        'days' => array(
+            array('1日目・4時間', '段階を決めて、いまの案件を入れる', '御社の見積から出荷までの流れを伺い、段階と「誰待ち」を決めます。その場で AI に取り込みの仕組みを書かせ、Excel の管理表や受信箱から、進行中の案件と仕入先を入れます。'),
+            array('2日目・4時間', '置き場所に入れて、AI にメールを読ませる', '御社のサーバーに Kurage Order Desk を入れ、ボードで止まっている案件を確かめます。AI につないで、実際に届いたメールから案件の記録を足し、使い方と直し方をお伝えします。'),
+        ),
+        'need_data' => '進行中の見積・注文の一覧（Excel の管理表があればそれ。無ければ受信箱の見積依頼のメール）と、仕入先の一覧。',
+        'video' => array('src' => 'https://kurage.exbridge.jp/videos/d5aa1248ed92bce3.mp4', 'poster' => 'https://kurage.exbridge.jp/thumbs/d5aa1248ed92bce3.jpg', 'label' => 'Kurage Order Desk の紹介動画（ショート・約40秒）', 'portrait' => true),
+        'shots_note' => '架空の会社「くらげ商事」（工具・消耗品の卸）の案件と仕入先のデータです。',
+        'shots' => array(
+            array('assets/2days/orderdesk/board.png', 'ボード', '終わっていない案件が段階ごとの列に、止まっている日数の長い順に並びます。3日以上止まっている案件は赤くなります。'),
+            array('assets/2days/orderdesk/case.png', '案件の画面と記録', '段階・誰待ち・最後の記録から何日・期日・お客様・合計・次にやること・仕入先・明細と、時刻つきの記録。'),
+            array('assets/2days/orderdesk/mcplogs.png', 'AIの操作記録', 'AI が届いたメールを読み、案件を探し、作り、記録を足し、段階を変えた流れ。AI のしたことは、すべてここに残ります。'),
+        ),
+        'faq' => array(
+            array('メールの送受信もできますか？', 'できません。Kurage Order Desk は、案件がいまどこで止まっているかを追うためのシステムです。届いたメールは、人が記録に貼るか、MCP に対応した AI が読んで記録します。'),
+            array('見積書や請求書も作れますか？', '作れません。書類は、お使いの見積書・請求書のシステムで作ってください。見積書を作る仕組みを足す場合は、8時間を超えることが多いので事前にお見積りします。'),
+            array('AI に案件を消されたり、金額を変えられたりしませんか？', 'AI から案件を消すことはできません。AI がしたことは案件の記録と「AIの操作記録」にすべて残り、AI が入れる金額はメールや注文に書かれた数字だけにするよう指示しています。'),
+        ),
+    ),
 );
 
 $by = array(); foreach (kapp_apps_published() as $a) { $by[$a['id']] = $a; }
@@ -270,6 +310,7 @@ $css = <<<CSS
 .d2-ep a.d2-card:hover{border-color:var(--teal);box-shadow:var(--shadow)}
 .d2-ep img{width:100%;height:auto;object-fit:contain;border-radius:10px;margin:0 0 10px;background:#fff}
 .d2-video video{width:100%;border-radius:16px;border:1.5px solid var(--panel-line);display:block;background:#000}
+.d2-video video.portrait{max-width:360px;margin:0 auto}
 .d2-shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:14px}
 .d2-shot{background:#fff;border:1px solid var(--panel-line);border-radius:16px;padding:12px;margin:0}
 .d2-shot img{width:100%;height:auto;object-fit:contain;border-radius:10px;border:1px solid var(--panel-line);display:block}
@@ -400,7 +441,7 @@ $demo = $app && !empty($app['demo_url']) ? $app['demo_url'] : '';
   <?php if (!empty($x['video'])): ?>
   <section class="d2-sec d2-video">
     <h2><?php echo kapp_h($x['video']['label']); ?></h2>
-    <video src="<?php echo kapp_h($x['video']['src']); ?>" controls playsinline preload="metadata" poster="<?php echo kapp_h($x['video']['poster']); ?>"></video>
+    <video<?php echo !empty($x['video']['portrait']) ? ' class="portrait"' : ''; ?> src="<?php echo kapp_h($x['video']['src']); ?>" controls playsinline preload="metadata" poster="<?php echo kapp_h($x['video']['poster']); ?>"></video>
   </section>
   <?php endif; ?>
 
