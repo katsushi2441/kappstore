@@ -243,7 +243,7 @@ kapp_header('業務システムと導入キットのお店', $logged_in, $user, 
   <a href="ai-2days#ref=kapp-top" style="display:block;text-decoration:none;color:inherit;background:linear-gradient(180deg,#e7f3f2,#fff);border:1px solid var(--panel-line);border-left:6px solid var(--teal);border-radius:16px;padding:14px 18px;margin:0 0 24px;overflow-wrap:anywhere">
     <span style="font-size:12.5px;font-weight:700;color:var(--teal-deep)">経営者向け・愛知県内</span>
     <strong style="display:block;font-size:18px;line-height:1.5;margin:2px 0 4px">2日(8時間)でエンジニアと一緒につくる AI業務システム</strong>
-    <span style="font-size:14px;line-height:1.8">このストアの業務システム1つのソースコードを土台に、御社のデータで AI から使える業務システムを目の前で作ります。1日4時間×2日・100,000円（税別）。いま作れるのは、BIツール・売上分析、受発注システム（FAX注文のWEB化）、AI-OCR（手書きFAXの受注登録）、見積管理システム。</span>
+    <span style="font-size:14px;line-height:1.8">このストアの業務システム1つのソースコードを土台に、御社のデータで AI から使える業務システムを目の前で作ります。1日4時間×2日・100,000円（税別）。いま作れるのは、BIツール・売上分析、受発注システム（FAX注文のWEB化）、AI-OCR（手書きFAXの受注登録）、見積管理システム、AI議事録。</span>
   </a>
   <h2 style="font-size:17px;margin:0 0 10px">分野から探す</h2>
   <div class="grid" style="margin-bottom:26px">
