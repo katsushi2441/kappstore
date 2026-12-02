@@ -74,6 +74,38 @@ function kapp_2d_author($ref) {
         . '<a class="d2-alink" href="https://exbridge.jp/profile.html#ref=' . $r . '-author">運営：株式会社エクスブリッジ（名古屋・2004年設立）<span>→</span></a></aside>';
 }
 
+/**
+ * 国会議員がフォローする X 公式アカウントの欄（exbridge.jp/vibeblog/・kurage.exbridge.jp と同じ・2026-12-03 ユーザー指示）。
+ * 数字は手で書かない。人数と顔は kfollowers/social.json（同じ heteml の exbridge_jp）、フォロワー数は xb_stats_cache.json から毎回読む。
+ */
+function kapp_2d_social($ref) {
+    $soc = null;
+    foreach (array(dirname(__DIR__) . '/exbridge_jp/kfollowers/social.json', 'https://exbridge.jp/kfollowers/social.json') as $f) {
+        $r = @file_get_contents($f, false, stream_context_create(array('http' => array('timeout' => 3))));
+        $j = $r ? json_decode($r, true) : null;
+        if (is_array($j) && !empty($j['counts'])) { $soc = $j; break; }
+    }
+    if (!$soc) { return ''; }
+    $xc = @json_decode((string)@file_get_contents(dirname(__DIR__) . '/exbridge_jp/xb_stats_cache.json'), true);
+    $fol = (int)(is_array($xc) && !empty($xc['x_followers']) ? $xc['x_followers'] : ($soc['account']['followers'] ?? 0));
+    $c = $soc['counts']; $n = function ($k) use ($c) { return number_format((int)($c[$k] ?? 0)); };
+    $r = rawurlencode($ref);
+    $o = '<section class="wrap"><div class="d2-social"><h2>国会議員' . $n('giin') . '人がフォローする X 公式アカウント</h2>'
+       . '<p>一緒につくるエンジニア BittensorMan の X 公式アカウント <a href="https://x.com/xb_bittensor" target="_blank" rel="noopener">@xb_bittensor</a> は、2010年から運用し、'
+       . ($fol > 0 ? 'フォロワー' . number_format($fol) . '人。' : '')
+       . '党首・大臣を含む国会議員' . $n('giin') . '人、首長' . $n('shucho') . '人、フォロワー1万人を超えるインフルエンサー' . $n('influencers') . '人、企業' . $n('companies') . '社にフォローされています（' . date('Y年n月') . '時点）。</p>'
+       . '<div class="d2-sbox"><a class="d2-sban" href="https://exbridge.jp/kfollowers/#ref=' . $r . '"><img src="https://exbridge.jp/kfollowers/assets/banner.png" width="1500" height="500" alt="@xb_bittensor のフォロワーを紹介する Kurage フォロワーポータル" loading="lazy"></a>';
+    if (!empty($soc['giin'])) {
+        $o .= '<div class="d2-sbody"><p class="d2-scap">@xb_bittensor をフォローしている国会議員（' . $n('giin') . '人）</p><div class="d2-giin">';
+        foreach ($soc['giin'] as $g) {
+            $t = kapp_h($g['name'] . '（' . $g['sub'] . '）');
+            $o .= '<a href="' . kapp_h($g['url']) . '" rel="nofollow noopener" target="_blank" title="' . $t . '"><img src="' . kapp_h($g['avatar']) . '" alt="' . $t . '" width="34" height="34" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.style.display=\'none\'"></a>';
+        }
+        $o .= '</div><p class="d2-smore"><a href="https://exbridge.jp/kfollowers/#ref=' . $r . '">Kurage フォロワーポータルで、フォローしてくださっている方々を見る</a></p></div>';
+    }
+    return $o . '</div></div></section>';
+}
+
 function kapp_2d_share($label, $summary, $url, $kind) { return kapp_news_share_box($label, $summary, $url, $kind); }
 
 // ---- 見つからない回 ----
@@ -107,6 +139,17 @@ $css = <<<CSS
 .d2-alink:hover{text-decoration:none;background:#f6f9fa}
 .d2-alink span{color:#e0831a}
 @media(max-width:900px){.d2-ha{display:block}.d2-author{margin-top:18px}}
+.d2-social{margin:8px 0 0;padding:16px 18px;background:#f4f8fd;border:1px solid #dbe6f3;border-radius:12px}
+.d2-social h2{font-size:18px;margin:0 0 6px;line-height:1.5}
+.d2-social>p{font-size:14px;line-height:1.8;margin:0 0 12px}
+.d2-sbox{display:flex;gap:14px;align-items:center}
+.d2-sban{flex:0 0 330px}
+.d2-sban img{display:block;width:100%;height:auto;border-radius:8px}
+.d2-scap{margin:0 0 6px;font-size:13.5px;font-weight:700}
+.d2-giin{display:flex;flex-wrap:wrap;gap:4px}
+.d2-giin img{display:block;width:34px;height:34px;border-radius:50%;object-fit:cover;border:1px solid #cfdbe8;background:#fff}
+.d2-smore{margin:8px 0 0;font-size:13px}
+@media(max-width:900px){.d2-sbox{display:block}.d2-sban{display:block;margin:0 0 10px}}
 .d2-kicker{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;background:var(--teal-deep);border-radius:99px;padding:3px 12px;margin-bottom:10px}
 .d2-hero h1{font-size:clamp(22px,4.2vw,32px);line-height:1.45;margin:0 0 10px;overflow-wrap:anywhere}
 .d2-hero .lead{font-size:15.5px;line-height:1.9;margin:0 0 16px;overflow-wrap:anywhere}
@@ -191,7 +234,7 @@ if ($e === '') {
     <div class="d2-ep">
     <?php foreach ($EPISODES as $k => $x): $app = isset($by[$x['app']]) ? $by[$x['app']] : null; ?>
       <a class="d2-card" href="<?php echo kapp_h(KAPP_2D_SLUG . '-' . $k); ?>">
-        <?php if ($app && !empty($app['image'])): ?><img src="<?php echo kapp_h($app['image']); ?>" alt="<?php echo kapp_h($x['product']); ?>" loading="lazy"><?php endif; ?>
+        <?php if ($app && !empty($app['image'])): ?><img src="<?php echo kapp_h('kapp_media/' . $app['image']); ?>" alt="<?php echo kapp_h($x['product']); ?>" loading="lazy"><?php endif; ?>
         <span class="d2-kicker" style="margin-bottom:6px">第<?php echo (int)$x['no']; ?>弾・<?php echo kapp_h($x['short']); ?></span>
         <h3><?php echo kapp_h($x['h1']); ?></h3>
         <p><?php echo kapp_h($x['product']); ?> のソースコード付き</p>
@@ -215,6 +258,7 @@ if ($e === '') {
   </section>
 </main>
     <?php
+    echo kapp_2d_social('kapp-' . KAPP_2D_SLUG);
     kapp_footer();
     exit;
 }
@@ -243,7 +287,7 @@ $ld = array(
         return array('@type' => 'Question', 'name' => $qa[0], 'acceptedAnswer' => array('@type' => 'Answer', 'text' => $qa[1]));
     }, $faq)),
 );
-kapp_head($title, $x['desc'], $canonical, false, json_encode($ld, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), $app && !empty($app['image']) ? $app['image'] : '');
+kapp_head($title, $x['desc'], $canonical, false, json_encode($ld, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), $app && !empty($app['image']) ? $BASE . 'kapp_media/' . $app['image'] : '');
 kapp_header($series_name, $logged_in, $user, $is_seller, $is_admin);
 echo $css;
 $demo = $app && !empty($app['demo_url']) ? $app['demo_url'] : '';
