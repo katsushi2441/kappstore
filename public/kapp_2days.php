@@ -358,6 +358,7 @@ if ($e === '') {
   <section class="d2-sec d2-video">
     <h2>紹介動画（約40秒）</h2>
     <video src="https://kurage.exbridge.jp/pv/ai-2days-pv-40s.mp4" controls playsinline preload="metadata" poster="https://kurage.exbridge.jp/pv/ai-2days-pv-poster.jpg"></video>
+    <p class="d2-note" style="margin-top:8px">始めた理由といまある4つの回は、<a href="https://exbridge.jp/vibeblog/2026-12-03-ai-gyomu-system-2days.html#ref=kapp-ai-2days">紹介の記事</a>に書きました。</p>
   </section>
 
   <section class="d2-sec">
