@@ -63,6 +63,17 @@ $EPISODES = array(
 
 $by = array(); foreach (kapp_apps_published() as $a) { $by[$a['id']] = $a; }
 
+/** 一緒につくる人と、土台のシステム（exbridge.jp/vibeblog/ の右上のプロフィール欄と同じ形・2026-12-03 ユーザー指示） */
+function kapp_2d_author($ref) {
+    $r = rawurlencode($ref);
+    return '<aside class="d2-author" aria-label="一緒につくるエンジニア"><div class="d2-acards">'
+        . '<a class="d2-acard" href="https://x.com/xb_bittensor" target="_blank" rel="noopener"><img src="https://kurage.exbridge.jp/images/bittensorman.webp" width="400" height="400" alt="BittensorMan（小嶋 篤）のアイコン" loading="eager"><span class="d2-arole">一緒につくるエンジニア</span><b>小嶋 篤</b><span class="d2-asub">BittensorMan ・ @xb_bittensor</span></a>'
+        . '<a class="d2-acard" href="https://kappstore.exbridge.jp/#ref=' . $r . '-author"><img class="d2-akg" src="https://kurage.exbridge.jp/images/kurage-mascot-cutout-300.webp" width="300" height="339" alt="Kurage のマスコットキャラクター" loading="eager"><span class="d2-arole">土台にするシステム</span><b>Kurage</b><span class="d2-asub">Kurage App Store</span></a>'
+        . '</div><p class="d2-abio">株式会社エクスブリッジ代表取締役。1995年から業務システムを作り、いまは名古屋で、AIを使って中小企業の業務システムを開発しています。当社の業務も、毎日 AI と一緒に回しています。</p>'
+        . '<a class="d2-alink" href="https://kurage.exbridge.jp/#ref=' . $r . '-author">プロフィールと開発しているシステム<span>→</span></a>'
+        . '<a class="d2-alink" href="https://exbridge.jp/profile.html#ref=' . $r . '-author">運営：株式会社エクスブリッジ（名古屋・2004年設立）<span>→</span></a></aside>';
+}
+
 function kapp_2d_share($label, $summary, $url, $kind) { return kapp_news_share_box($label, $summary, $url, $kind); }
 
 // ---- 見つからない回 ----
@@ -81,6 +92,21 @@ $series_desc = '経営者向けに、Kurage App Store の業務システム1つ�
 $css = <<<CSS
 <style>
 .d2-hero{background:linear-gradient(180deg,#e7f3f2,#f5fbfb);border:1px solid var(--panel-line);border-radius:22px;padding:26px 24px;margin:14px 0 22px;box-shadow:var(--shadow)}
+.d2-ha{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start}
+.d2-author{background:#fff;border:1px solid #dfe8ec;border-radius:12px;padding:12px}
+.d2-acards{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.d2-acard{display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;color:#17242b;padding:8px 4px;border-radius:10px;background:#f6f9fa}
+.d2-acard:hover{text-decoration:none}
+.d2-acard img{display:block;width:72px;height:72px;object-fit:cover;border-radius:10px;border:1px solid #dfe8ec;background:#fff}
+.d2-acard img.d2-akg{object-fit:contain;padding:4px;box-sizing:border-box}
+.d2-arole{margin-top:6px;font-size:10.5px;letter-spacing:0;white-space:nowrap;color:#5f7078;line-height:1.5}
+.d2-acard b{font-size:14px;margin-top:2px;line-height:1.5}
+.d2-asub{font-size:11.5px;color:#0b6fa8;line-height:1.5}
+.d2-abio{font-size:13px;line-height:1.75;color:#3a4a52;margin:10px 2px}
+.d2-alink{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;margin-top:6px;border:1px solid #17242b;border-radius:8px;color:#17242b;text-decoration:none;font-size:13px;font-weight:700;line-height:1.5}
+.d2-alink:hover{text-decoration:none;background:#f6f9fa}
+.d2-alink span{color:#e0831a}
+@media(max-width:900px){.d2-ha{display:block}.d2-author{margin-top:18px}}
 .d2-kicker{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;background:var(--teal-deep);border-radius:99px;padding:3px 12px;margin-bottom:10px}
 .d2-hero h1{font-size:clamp(22px,4.2vw,32px);line-height:1.45;margin:0 0 10px;overflow-wrap:anywhere}
 .d2-hero .lead{font-size:15.5px;line-height:1.9;margin:0 0 16px;overflow-wrap:anywhere}
@@ -145,7 +171,7 @@ if ($e === '') {
     ?>
 <main class="wrap">
   <p style="font-size:12.5px;margin-top:12px"><a href="index.php">Kurage App Store</a> › <?php echo kapp_h($series_name); ?></p>
-  <section class="d2-hero">
+  <section class="d2-hero d2-ha"><div class="d2-hm">
     <span class="d2-kicker">経営者向け・愛知県内</span>
     <h1><a href="<?php echo KAPP_2D_SLUG; ?>" style="color:inherit">2日(8時間)でエンジニアと一緒につくる AI業務システム</a></h1>
     <?php echo kapp_2d_share('Kurage App Store｜' . $series_name, $series_desc, $canonical, KAPP_2D_SLUG); ?>
@@ -156,6 +182,8 @@ if ($e === '') {
       <div><small>対象</small><b>愛知県内</b><small>名古屋市外は Zoom を中心に</small></div>
     </div>
     <div class="d2-cta"><a class="main" href="<?php echo kapp_h($CONTACT . '#ref=kapp-' . KAPP_2D_SLUG); ?>">相談する</a></div>
+    </div>
+    <?php echo kapp_2d_author('kapp-' . KAPP_2D_SLUG); ?>
   </section>
 
   <section class="d2-sec">
@@ -222,7 +250,7 @@ $demo = $app && !empty($app['demo_url']) ? $app['demo_url'] : '';
 ?>
 <main class="wrap">
   <p style="font-size:12.5px;margin-top:12px"><a href="index.php">Kurage App Store</a> › <a href="<?php echo KAPP_2D_SLUG; ?>"><?php echo kapp_h($series_name); ?></a> › <?php echo kapp_h($x['short']); ?></p>
-  <section class="d2-hero">
+  <section class="d2-hero d2-ha"><div class="d2-hm">
     <span class="d2-kicker"><?php echo kapp_h($series_name); ?>・第<?php echo (int)$x['no']; ?>弾</span>
     <h1><a href="<?php echo kapp_h($kind); ?>" style="color:inherit"><?php echo kapp_h($x['h1']); ?></a></h1>
     <?php echo kapp_2d_share('Kurage App Store｜' . $x['short'] . 'を2日で', $x['desc'], $canonical, $kind); ?>
@@ -237,6 +265,8 @@ $demo = $app && !empty($app['demo_url']) ? $app['demo_url'] : '';
       <?php if ($demo !== ''): ?><a class="sub" href="<?php echo kapp_h($demo . '#ref=kapp-' . $kind); ?>">デモを触る</a><?php endif; ?>
       <a class="sub" href="<?php echo kapp_h('app.php?id=' . $x['app'] . '#ref=kapp-' . $kind); ?>"><?php echo kapp_h($x['product']); ?> の製品ページ</a>
     </div>
+    </div>
+    <?php echo kapp_2d_author('kapp-' . $kind); ?>
   </section>
 
   <?php if (!empty($x['video'])): ?>
