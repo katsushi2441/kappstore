@@ -355,6 +355,11 @@ if ($e === '') {
     <?php echo kapp_2d_author('kapp-' . KAPP_2D_SLUG); ?>
   </section>
 
+  <section class="d2-sec d2-video">
+    <h2>紹介動画（約40秒）</h2>
+    <video src="https://kurage.exbridge.jp/pv/ai-2days-pv-40s.mp4" controls playsinline preload="metadata" poster="https://kurage.exbridge.jp/pv/ai-2days-pv-poster.jpg"></video>
+  </section>
+
   <section class="d2-sec">
     <h2>いま作れるもの</h2>
     <div class="d2-ep">
