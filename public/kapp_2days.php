@@ -333,7 +333,8 @@ if ($e === '') {
         array('@context' => 'https://schema.org', '@type' => 'ItemList', 'name' => $series_name, 'numberOfItems' => count($EPISODES),
               'itemListElement' => array_values(array_map(function ($k, $x) use ($BASE) { return array('@type' => 'ListItem', 'position' => $x['no'], 'name' => $x['title'], 'url' => $BASE . KAPP_2D_SLUG . '-' . $k); }, array_keys($EPISODES), $EPISODES))),
     );
-    kapp_head($title, $series_desc, $canonical, false, json_encode($ld, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+    // OGP は scripts/make_2days_ogp.py で作る。作り直したら URL も変わるように（X は同じ URL のカードを覚えて古いまま出す）
+    kapp_head($title, $series_desc, $canonical, false, json_encode($ld, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), $BASE . 'assets/og/ai-2days.png?v=' . (int)@filemtime(__DIR__ . '/assets/og/ai-2days.png'));
     kapp_header($series_name, $logged_in, $user, $is_seller, $is_admin);
     echo $css;
     ?>
