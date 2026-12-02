@@ -1,0 +1,291 @@
+<?php
+/**
+ * Kurage App Store — 「2日でつくる AI業務システム」シリーズ（2026-12-03 ユーザー指示）。
+ *
+ * 経営者向け。1日4時間×2日（計8時間）・税別10万円・愛知県内。kappstore の当社製品1つのソースコード付きで、
+ * バイブコーディングで御社の業務に合わせた AI 対応の業務システムを一緒に作る。AI-IT顧問（月16時間）の手前の入口。
+ * 一覧は /<SERIES_SLUG>、各回は /<SERIES_SLUG>-<回の slug>（.htaccess で kapp_2days.php へ。分野ページと同じく平らな形）。
+ * 回を増やすときは $EPISODES に足すだけ。題名の先頭は Keyword Planner の実測語（googleads/outputs/kw_2days_*.txt）。
+ */
+require_once __DIR__ . '/kapp_boot.php';
+
+const KAPP_2D_SLUG = 'ai-2days';
+$BASE = 'https://kappstore.exbridge.jp/';
+$e = isset($_GET['e']) ? (string)$_GET['e'] : '';
+kapp_handle_auth_links(KAPP_2D_SLUG . ($e !== '' ? '-' . $e : ''));
+
+$PRICE_LINE = '1日4時間×2日（計8時間）・100,000円（税別）';
+$CONTACT = 'https://exbridge.jp/contact.php';
+
+$EPISODES = array(
+    'bi' => array(
+        'no' => 1,
+        'app' => 'c96057eb101e86e2',
+        'product' => 'Kurage BI Base',
+        'short' => 'BIツール・売上分析',
+        // 実測（2026-12-03 Keyword Planner）: BIツール 12,100（競合低）・ai データ 分析 1,000・売上 分析 260・売上 分析 ai 40・BIツール 中小企業 0
+        'title' => 'BIツールをAIで作る｜売上分析・AIデータ分析を2日で、ソースコード付き10万円（愛知県）',
+        'h1' => 'BIツールを、2日で御社に。売上の数字に AI が答える分析の画面をつくる',
+        'desc' => '売上・受注のデータを読み込み、AIに聞けば数字が出るBIツールを、1日4時間×2日・税別10万円で御社と一緒に作ります。Kurage BI Base のソースコード一式付き。ホームページのレンタルサーバーで動きます。愛知県内の会社さま向け。',
+        'lead' => '「先月の売上を得意先別に」「去年の同じ月と比べて」。経営者が知りたい数字を、AI に聞けば答えが出る分析の画面（BIツール）を、御社のデータで2日でつくります。数え方は「数字の定義集」に決めて残すので、聞くたびに数字が変わりません。',
+        'pains' => array(
+            array('売上の数字を見るのに、毎回 Excel を集計している', '月末に担当者が集計表を作るまで、先月の数字が分からない。急ぎで聞くと、作業を止めてもらうことになる。'),
+            array('BIツールを入れたいが、月額と設定が重い', '有名なBIツールは1人いくらの月額で、ダッシュボードを作るにも専門の知識が要る。入れても使われなくなるのが心配。'),
+            array('AI に聞いてみたいが、数字を渡すのが怖い', '売上や得意先のデータを、そのまま外のAIサービスに貼るのは避けたい。見せてよい範囲を決めてから使いたい。'),
+        ),
+        'gets' => array(
+            array('データを1種類取り込む', '販売管理ソフトや Excel から書き出した、売上か受注のデータ（CSV・Excel）を1種類取り込み、毎回の取り込み方も残します。'),
+            array('数字の定義を5つ決める', '「売上」「粗利」「受注件数」など、御社の数え方を一緒に決めて定義集に書きます。AI は集計の前に必ずこれを読みます。'),
+            array('ダッシュボードを1枚', '経営者が毎朝見る数字を1枚に。期間を選んで切り替えられ、決まった時刻にメールでも届きます。'),
+            array('AI から聞ける状態に', 'Claude など MCP に対応した AI から、データを読むだけの権限でつなぎます。見せない列は AI からも見えません。'),
+            array('ソースコード一式', 'Kurage BI Base のソースコード一式（MIT ライセンス）をお渡しします。月額の利用料はかかりません。'),
+        ),
+        'days' => array(
+            array('1日目・4時間', 'データを見て、数え方を決める', '実際の売上・受注のデータを見せていただき、取り込む形を決めます。その場で AI に取り込みの仕組みを書かせ、「売上」「粗利」などの数え方を一緒に決めて定義集にします。'),
+            array('2日目・4時間', '置き場所に入れて、AI から聞けるようにする', '御社のサーバーに Kurage BI Base を入れ、ダッシュボードを1枚作ります。AI につないで、実際に質問して答えを確かめ、使い方と直し方をお伝えします。'),
+        ),
+        'faq' => array(
+            array('どんなデータを分析できますか？', '販売管理ソフト・会計ソフト・Excel から CSV か Excel で書き出せる、売上・受注などの表のデータです。2日のうちに取り込むのは1種類です。2種類目からは、同じ取り込み方を御社で足せるようにお渡しします。'),
+            array('有名なBIツール（Tableau・Power BI など）とは何が違いますか？', 'ダッシュボードを画面で組み立てるのではなく、AI に聞いて集計し、人が確かめた集計だけをダッシュボードに出します。ソースコードごと御社のものになり、1人いくらの月額はかかりません。'),
+            array('AI に売上のデータを渡して大丈夫ですか？', 'AI は、決めた表をデータを読むだけの権限で集計します。書き換えはできず、電話番号などの見せない列は AI からも見えません。AI の操作はすべて記録に残ります。'),
+        ),
+    ),
+);
+
+$by = array(); foreach (kapp_apps_published() as $a) { $by[$a['id']] = $a; }
+
+function kapp_2d_share($label, $summary, $url, $kind) { return kapp_news_share_box($label, $summary, $url, $kind); }
+
+// ---- 見つからない回 ----
+if ($e !== '' && !isset($EPISODES[$e])) {
+    http_response_code(404);
+    kapp_head('見つかりません | Kurage App Store', 'お探しのページは見つかりませんでした。', $BASE . KAPP_2D_SLUG, true);
+    kapp_header('2日でつくる AI業務システム', $logged_in, $user, $is_seller, $is_admin);
+    echo '<main class="wrap narrow"><p class="empty-note">お探しのページは見つかりませんでした。<br><a href="' . KAPP_2D_SLUG . '">2日でつくる AI業務システムへ</a></p></main>';
+    kapp_footer();
+    exit;
+}
+
+$series_name = '2日でつくる AI業務システム';
+$series_desc = '経営者向けに、Kurage App Store の業務システム1つのソースコードを土台にして、御社の業務に合わせた AI 対応の業務システムを、1日4時間×2日・税別10万円で一緒に作るサービスです。愛知県内の会社さま向け。';
+
+$css = <<<CSS
+<style>
+.d2-hero{background:linear-gradient(180deg,#e7f3f2,#f5fbfb);border:1px solid var(--panel-line);border-radius:22px;padding:26px 24px;margin:14px 0 22px;box-shadow:var(--shadow)}
+.d2-kicker{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;background:var(--teal-deep);border-radius:99px;padding:3px 12px;margin-bottom:10px}
+.d2-hero h1{font-size:clamp(22px,4.2vw,32px);line-height:1.45;margin:0 0 10px;overflow-wrap:anywhere}
+.d2-hero .lead{font-size:15.5px;line-height:1.9;margin:0 0 16px;overflow-wrap:anywhere}
+.d2-price{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
+.d2-price div{background:#fff;border:1px solid var(--gold-line);border-radius:14px;padding:10px 16px;min-width:150px;flex:1 1 150px}
+.d2-price b{display:block;font-size:20px;font-family:"Zen Maru Gothic",sans-serif;color:var(--abyss)}
+.d2-price small{font-size:12px;color:var(--abyss-soft)}
+.d2-cta{display:flex;flex-wrap:wrap;gap:10px}
+.d2-cta a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 22px;border-radius:99px;font-weight:800;font-size:15px;text-decoration:none}
+.d2-cta .main{background:var(--teal-deep);color:#fff}
+.d2-cta .sub{background:#fff;color:var(--teal-deep);border:1.5px solid var(--teal)}
+.d2-sec{margin:0 0 30px}
+.d2-sec h2{font-size:20px;margin:0 0 12px;padding-left:12px;border-left:5px solid var(--teal)}
+.d2-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.d2-card{background:#fff;border:1px solid var(--panel-line);border-radius:16px;padding:16px 18px}
+.d2-card h3{font-size:16px;margin:0 0 6px;line-height:1.5}
+.d2-card p{font-size:14px;line-height:1.8;margin:0;color:#33414d}
+.d2-card .n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;font-size:13px;font-weight:800;margin-right:6px}
+.d2-days{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.d2-day{background:#fff;border:1px solid var(--panel-line);border-top:5px solid var(--teal);border-radius:16px;padding:16px 18px}
+.d2-day .t{font-size:12.5px;font-weight:800;color:var(--teal-deep)}
+.d2-day h3{font-size:17px;margin:2px 0 6px}
+.d2-day p{font-size:14px;line-height:1.85;margin:0}
+.d2-need{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.d2-need .d2-card{background:var(--gold-bg);border-color:var(--gold-line)}
+.d2-tbl{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--panel-line);border-radius:14px;overflow:hidden;font-size:14px}
+.d2-tbl th,.d2-tbl td{padding:10px 14px;border-bottom:1px solid var(--panel-line);text-align:left;vertical-align:top;line-height:1.75}
+.d2-tbl th{width:34%;background:var(--panel);font-weight:700}
+.d2-faq details{background:#fff;border:1px solid var(--panel-line);border-radius:14px;padding:12px 16px;margin:0 0 8px}
+.d2-faq summary{font-weight:700;cursor:pointer;line-height:1.6}
+.d2-faq p{margin:8px 0 0;font-size:14px;line-height:1.85}
+.d2-ep{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.d2-ep a.d2-card{display:block;color:inherit;text-decoration:none}
+.d2-ep a.d2-card:hover{border-color:var(--teal);box-shadow:var(--shadow)}
+.d2-ep img{width:100%;height:auto;object-fit:contain;border-radius:10px;margin:0 0 10px;background:#fff}
+.d2-note{font-size:13px;color:var(--abyss-soft);line-height:1.8}
+@media(max-width:520px){.d2-hero{padding:20px 16px}.d2-tbl th{width:38%}.d2-tbl th,.d2-tbl td{padding:9px 10px}}
+</style>
+CSS;
+
+$ld_org = array('@type' => 'Organization', 'name' => '株式会社エクスブリッジ', 'url' => 'https://exbridge.jp/',
+    'address' => array('@type' => 'PostalAddress', 'addressRegion' => '愛知県', 'addressLocality' => '名古屋市瑞穂区', 'streetAddress' => '内浜町34-9 305'));
+
+if ($e === '') {
+    // ---- シリーズの一覧 ----
+    $title = 'AI業務システムを2日で作る｜経営者向け・ソースコード付き10万円（愛知県）｜Kurage App Store';
+    $canonical = $BASE . KAPP_2D_SLUG;
+    $ld = array(
+        array('@context' => 'https://schema.org', '@type' => 'CollectionPage', 'name' => $title, 'url' => $canonical, 'description' => $series_desc, 'inLanguage' => 'ja', 'publisher' => $ld_org),
+        array('@context' => 'https://schema.org', '@type' => 'ItemList', 'name' => $series_name, 'numberOfItems' => count($EPISODES),
+              'itemListElement' => array_values(array_map(function ($k, $x) use ($BASE) { return array('@type' => 'ListItem', 'position' => $x['no'], 'name' => $x['title'], 'url' => $BASE . KAPP_2D_SLUG . '-' . $k); }, array_keys($EPISODES), $EPISODES))),
+    );
+    kapp_head($title, $series_desc, $canonical, false, json_encode($ld, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+    kapp_header($series_name, $logged_in, $user, $is_seller, $is_admin);
+    echo $css;
+    ?>
+<main class="wrap">
+  <p style="font-size:12.5px;margin-top:12px"><a href="index.php">Kurage App Store</a> › <?php echo kapp_h($series_name); ?></p>
+  <section class="d2-hero">
+    <span class="d2-kicker">経営者向け・愛知県内</span>
+    <h1><a href="<?php echo KAPP_2D_SLUG; ?>" style="color:inherit">2日でつくる AI業務システム</a></h1>
+    <?php echo kapp_2d_share('Kurage App Store｜' . $series_name, $series_desc, $canonical, KAPP_2D_SLUG); ?>
+    <p class="lead">顧問契約をいきなり結ぶのは重い。それなら、まず2日だけ一緒に作ってみませんか。Kurage App Store の業務システム1つのソースコードを土台に、御社の業務とデータに合わせて、AI から使える業務システムを目の前で作ります。作ったものは、ソースコードごと御社に残ります。</p>
+    <div class="d2-price">
+      <div><small>時間</small><b>1日4時間×2日</b><small>計8時間</small></div>
+      <div><small>料金</small><b>100,000円</b><small>税別・製品1つのソースコード付き</small></div>
+      <div><small>対象</small><b>愛知県内</b><small>名古屋市外は Zoom を中心に</small></div>
+    </div>
+    <div class="d2-cta"><a class="main" href="<?php echo kapp_h($CONTACT . '#ref=kapp-' . KAPP_2D_SLUG); ?>">相談する</a></div>
+  </section>
+
+  <section class="d2-sec">
+    <h2>いま作れるもの</h2>
+    <div class="d2-ep">
+    <?php foreach ($EPISODES as $k => $x): $app = isset($by[$x['app']]) ? $by[$x['app']] : null; ?>
+      <a class="d2-card" href="<?php echo kapp_h(KAPP_2D_SLUG . '-' . $k); ?>">
+        <?php if ($app && !empty($app['image'])): ?><img src="<?php echo kapp_h($app['image']); ?>" alt="<?php echo kapp_h($x['product']); ?>" loading="lazy"><?php endif; ?>
+        <span class="d2-kicker" style="margin-bottom:6px">第<?php echo (int)$x['no']; ?>弾・<?php echo kapp_h($x['short']); ?></span>
+        <h3><?php echo kapp_h($x['h1']); ?></h3>
+        <p><?php echo kapp_h($x['product']); ?> のソースコード付き</p>
+      </a>
+    <?php endforeach; ?>
+    </div>
+  </section>
+
+  <section class="d2-sec">
+    <h2>どう進めるか</h2>
+    <div class="d2-cards">
+      <div class="d2-card"><h3><span class="n">1</span>作るものは最初から決まっている</h3><p>回ごとに、土台にする業務システムが決まっています。「自社の何に AI を使えばいいか」から考える必要はありません。</p></div>
+      <div class="d2-card"><h3><span class="n">2</span>目の前で、一緒に作る</h3><p>AI に指示を出しながら、画面を一緒に見てその場で直します（バイブコーディング）。持ち帰って作らないので、どう作ったかが全部見えます。</p></div>
+      <div class="d2-card"><h3><span class="n">3</span>御社の置き場所に残る</h3><p>ホームページのレンタルサーバー、いまお使いのサーバー、新しく用意する Linux のマシンのどれかに入れます。ソースコードごと御社のものです。</p></div>
+    </div>
+  </section>
+
+  <section class="d2-sec">
+    <h2>続けて頼みたいときは</h2>
+    <p style="font-size:14.5px;line-height:1.9">2日で作ったあと、ほかの業務もシステムにしたい、毎月相談したいという場合は、<a href="https://exbridge.jp/ai-it-komon.html#ref=kapp-<?php echo KAPP_2D_SLUG; ?>">AI-IT顧問（月16時間・税別16万円）</a>をご用意しています。</p>
+  </section>
+</main>
+    <?php
+    kapp_footer();
+    exit;
+}
+
+// ---- 各回のページ ----
+$x = $EPISODES[$e];
+$app = isset($by[$x['app']]) ? $by[$x['app']] : null;
+$canonical = $BASE . KAPP_2D_SLUG . '-' . $e;
+$kind = KAPP_2D_SLUG . '-' . $e;
+$title = $x['title'] . '｜Kurage App Store';
+$faq = array_merge($x['faq'], array(
+    array('2日で、本当にできるのですか？', '土台になる ' . $x['product'] . ' はすでに動く製品なので、2日間は御社のデータと業務に合わせることに使えます。2日で持ち帰っていただくものは、このページの「2日で持ち帰るもの」のとおりです。'),
+    array('どこに置けますか？', '御社のホームページのレンタルサーバー（PHP 8.3 が使えるもの）、いまお使いのサーバー、新しく用意する Linux のマシンのどれかです。サーバーを持っていない場合は、ご相談のときに置き場所から決めます。'),
+    array('料金に含まれないものは何ですか？', 'サーバーの費用、AI の利用料（Claude などの有料プラン）、8時間を超える作業です。8時間を超える分は、事前にお見積りします。'),
+    array('どの地域で受けていますか？', '愛知県内の会社さま向けです。名古屋市外は Zoom を中心に対応します。'),
+));
+$ld = array(
+    array('@context' => 'https://schema.org', '@type' => 'Service', 'name' => $x['title'], 'serviceType' => $x['short'], 'description' => $x['desc'], 'url' => $canonical,
+          'provider' => $ld_org, 'areaServed' => array('@type' => 'AdministrativeArea', 'name' => '愛知県'),
+          'offers' => array('@type' => 'Offer', 'price' => '100000', 'priceCurrency' => 'JPY', 'description' => '税別。' . $PRICE_LINE . '。' . $x['product'] . ' のソースコード一式付き')),
+    array('@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => array(
+        array('@type' => 'ListItem', 'position' => 1, 'name' => 'Kurage App Store', 'item' => $BASE),
+        array('@type' => 'ListItem', 'position' => 2, 'name' => $series_name, 'item' => $BASE . KAPP_2D_SLUG),
+        array('@type' => 'ListItem', 'position' => 3, 'name' => $x['short'], 'item' => $canonical))),
+    array('@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => array_map(function ($qa) {
+        return array('@type' => 'Question', 'name' => $qa[0], 'acceptedAnswer' => array('@type' => 'Answer', 'text' => $qa[1]));
+    }, $faq)),
+);
+kapp_head($title, $x['desc'], $canonical, false, json_encode($ld, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), $app && !empty($app['image']) ? $app['image'] : '');
+kapp_header($series_name, $logged_in, $user, $is_seller, $is_admin);
+echo $css;
+$demo = $app && !empty($app['demo_url']) ? $app['demo_url'] : '';
+?>
+<main class="wrap">
+  <p style="font-size:12.5px;margin-top:12px"><a href="index.php">Kurage App Store</a> › <a href="<?php echo KAPP_2D_SLUG; ?>"><?php echo kapp_h($series_name); ?></a> › <?php echo kapp_h($x['short']); ?></p>
+  <section class="d2-hero">
+    <span class="d2-kicker"><?php echo kapp_h($series_name); ?>・第<?php echo (int)$x['no']; ?>弾</span>
+    <h1><a href="<?php echo kapp_h($kind); ?>" style="color:inherit"><?php echo kapp_h($x['h1']); ?></a></h1>
+    <?php echo kapp_2d_share('Kurage App Store｜' . $x['short'] . 'を2日で', $x['desc'], $canonical, $kind); ?>
+    <p class="lead"><?php echo kapp_h($x['lead']); ?></p>
+    <div class="d2-price">
+      <div><small>時間</small><b>1日4時間×2日</b><small>計8時間</small></div>
+      <div><small>料金</small><b>100,000円</b><small>税別・<?php echo kapp_h($x['product']); ?> のソースコード付き</small></div>
+      <div><small>対象</small><b>愛知県内</b><small>名古屋市外は Zoom を中心に</small></div>
+    </div>
+    <div class="d2-cta">
+      <a class="main" href="<?php echo kapp_h($CONTACT . '#ref=kapp-' . $kind); ?>">相談する</a>
+      <?php if ($demo !== ''): ?><a class="sub" href="<?php echo kapp_h($demo . '#ref=kapp-' . $kind); ?>">デモを触る</a><?php endif; ?>
+      <a class="sub" href="<?php echo kapp_h('app.php?id=' . $x['app'] . '#ref=kapp-' . $kind); ?>"><?php echo kapp_h($x['product']); ?> の製品ページ</a>
+    </div>
+  </section>
+
+  <section class="d2-sec">
+    <h2>こんなことで困っていませんか</h2>
+    <div class="d2-cards">
+    <?php foreach ($x['pains'] as $p): ?>
+      <div class="d2-card"><h3><?php echo kapp_h($p[0]); ?></h3><p><?php echo kapp_h($p[1]); ?></p></div>
+    <?php endforeach; ?>
+    </div>
+  </section>
+
+  <section class="d2-sec">
+    <h2>2日で持ち帰るもの</h2>
+    <div class="d2-cards">
+    <?php foreach ($x['gets'] as $i => $g): ?>
+      <div class="d2-card"><h3><span class="n"><?php echo $i + 1; ?></span><?php echo kapp_h($g[0]); ?></h3><p><?php echo kapp_h($g[1]); ?></p></div>
+    <?php endforeach; ?>
+    </div>
+  </section>
+
+  <section class="d2-sec">
+    <h2>2日間の進め方</h2>
+    <div class="d2-days">
+    <?php foreach ($x['days'] as $d): ?>
+      <div class="d2-day"><span class="t"><?php echo kapp_h($d[0]); ?></span><h3><?php echo kapp_h($d[1]); ?></h3><p><?php echo kapp_h($d[2]); ?></p></div>
+    <?php endforeach; ?>
+    </div>
+    <p class="d2-note" style="margin-top:8px">2日は続けてでなくても構いません。1か月の中で、ご都合のよい日に合わせます。</p>
+  </section>
+
+  <section class="d2-sec">
+    <h2>用意していただくもの</h2>
+    <div class="d2-need">
+      <div class="d2-card"><h3>データ</h3><p>売上・受注などのデータを、お使いのソフトや Excel から CSV か Excel で書き出したもの。</p></div>
+      <div class="d2-card"><h3>置き場所</h3><p>ホームページのレンタルサーバー（PHP 8.3）、いまお使いのサーバー、新しく用意する Linux のマシンのどれか。</p></div>
+      <div class="d2-card"><h3>AI のアカウント</h3><p>Claude など、MCP に対応した AI の有料プラン。御社のアカウントでつなぐので、使い方が社内に残ります。</p></div>
+    </div>
+  </section>
+
+  <section class="d2-sec">
+    <h2>料金</h2>
+    <table class="d2-tbl">
+      <tr><th>料金</th><td>100,000円（税別）</td></tr>
+      <tr><th>時間</th><td>1日4時間×2日（計8時間）</td></tr>
+      <tr><th>含むもの</th><td><?php echo kapp_h($x['product']); ?> のソースコード一式（MIT ライセンス）、御社のデータと業務に合わせた設定と改修、使い方と直し方のお伝え</td></tr>
+      <tr><th>含まないもの</th><td>サーバーの費用、AI の利用料、8時間を超える作業（事前にお見積りします）</td></tr>
+      <tr><th>対象</th><td>愛知県内の会社さま（名古屋市外は Zoom を中心に）</td></tr>
+    </table>
+  </section>
+
+  <section class="d2-sec d2-faq">
+    <h2>よくある質問</h2>
+    <?php foreach ($faq as $qa): ?>
+      <details><summary><?php echo kapp_h($qa[0]); ?></summary><p><?php echo kapp_h($qa[1]); ?></p></details>
+    <?php endforeach; ?>
+  </section>
+
+  <section class="d2-sec">
+    <div class="d2-hero" style="margin:0">
+      <h2 style="border:0;padding:0;font-size:20px;margin:0 0 8px">まずは、御社のデータで何ができるかをご相談ください</h2>
+      <p style="font-size:14.5px;line-height:1.9;margin:0 0 12px">2日で作ったあと、ほかの業務もシステムにしたい場合は、<a href="https://exbridge.jp/ai-it-komon.html#ref=kapp-<?php echo kapp_h($kind); ?>">AI-IT顧問（月16時間・税別16万円）</a>で続けられます。</p>
+      <div class="d2-cta"><a class="main" href="<?php echo kapp_h($CONTACT . '#ref=kapp-' . $kind); ?>">相談する</a><a class="sub" href="<?php echo KAPP_2D_SLUG; ?>">シリーズの一覧へ</a></div>
+    </div>
+  </section>
+</main>
+<?php
+kapp_footer();
