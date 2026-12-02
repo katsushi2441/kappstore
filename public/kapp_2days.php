@@ -44,6 +44,15 @@ $EPISODES = array(
             array('1日目・4時間', 'データを見て、数え方を決める', '実際の売上・受注のデータを見せていただき、取り込む形を決めます。その場で AI に取り込みの仕組みを書かせ、「売上」「粗利」などの数え方を一緒に決めて定義集にします。'),
             array('2日目・4時間', '置き場所に入れて、AI から聞けるようにする', '御社のサーバーに Kurage BI Base を入れ、ダッシュボードを1枚作ります。AI につないで、実際に質問して答えを確かめ、使い方と直し方をお伝えします。'),
         ),
+        'video' => array('src' => 'https://kurage.exbridge.jp/pv/kbibase-pv-40s.mp4', 'poster' => 'https://kurage.exbridge.jp/pv/kbibase-pv-poster.jpg', 'label' => 'Kurage BI Base の紹介動画（約40秒）'),
+        // デモ（架空の会社「くらげ商事」のデータ）の画面。元は kbibase/demo/img
+        'shots_note' => '架空の会社「くらげ商事」のデータです。',
+        'shots' => array(
+            array('assets/2days/bi/dashboard.png', 'ダッシュボード', '受注金額・受注件数・粗利・取引先の数と、日別の推移、担当者別の受注金額。上で期間を選んで切り替えます。'),
+            array('assets/2days/bi/question.png', '保存した集計', 'AI が作った集計の結果と、確認した人・使った数字の定義・実行した SQL。人が確かめた集計だけがダッシュボードに出ます。'),
+            array('assets/2days/bi/metrics.png', '数字の定義集', '「受注件数」「受注金額」「売上」「粗利」の数え方。AI は集計の前に必ずここを読むので、聞くたびに数字が変わりません。'),
+            array('assets/2days/bi/mcplogs.png', 'AIの操作記録', 'AI が定義集を読み、データを調べ、集計して保存するまでの操作が、すべて記録に残ります。'),
+        ),
         'faq' => array(
             array('どんなデータを分析できますか？', '販売管理ソフト・会計ソフト・Excel から CSV か Excel で書き出せる、売上・受注などの表のデータです。2日のうちに取り込むのは1種類です。2種類目からは、同じ取り込み方を御社で足せるようにお渡しします。'),
             array('有名なBIツール（Tableau・Power BI など）とは何が違いますか？', 'ダッシュボードを画面で組み立てるのではなく、AI に聞いて集計し、人が確かめた集計だけをダッシュボードに出します。ソースコードごと御社のものになり、1人いくらの月額はかかりません。'),
@@ -107,6 +116,12 @@ $css = <<<CSS
 .d2-ep a.d2-card{display:block;color:inherit;text-decoration:none}
 .d2-ep a.d2-card:hover{border-color:var(--teal);box-shadow:var(--shadow)}
 .d2-ep img{width:100%;height:auto;object-fit:contain;border-radius:10px;margin:0 0 10px;background:#fff}
+.d2-video video{width:100%;border-radius:16px;border:1.5px solid var(--panel-line);display:block;background:#000}
+.d2-shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:14px}
+.d2-shot{background:#fff;border:1px solid var(--panel-line);border-radius:16px;padding:12px;margin:0}
+.d2-shot img{width:100%;height:auto;object-fit:contain;border-radius:10px;border:1px solid var(--panel-line);display:block}
+.d2-shot figcaption{font-size:13.5px;line-height:1.75;margin-top:8px}
+.d2-shot figcaption b{display:block;font-size:15px}
 .d2-note{font-size:13px;color:var(--abyss-soft);line-height:1.8}
 @media(max-width:520px){.d2-hero{padding:20px 16px}.d2-tbl th{width:38%}.d2-tbl th,.d2-tbl td{padding:9px 10px}}
 </style>
@@ -224,6 +239,13 @@ $demo = $app && !empty($app['demo_url']) ? $app['demo_url'] : '';
     </div>
   </section>
 
+  <?php if (!empty($x['video'])): ?>
+  <section class="d2-sec d2-video">
+    <h2><?php echo kapp_h($x['video']['label']); ?></h2>
+    <video src="<?php echo kapp_h($x['video']['src']); ?>" controls playsinline preload="metadata" poster="<?php echo kapp_h($x['video']['poster']); ?>"></video>
+  </section>
+  <?php endif; ?>
+
   <section class="d2-sec">
     <h2>こんなことで困っていませんか</h2>
     <div class="d2-cards">
@@ -241,6 +263,18 @@ $demo = $app && !empty($app['demo_url']) ? $app['demo_url'] : '';
     <?php endforeach; ?>
     </div>
   </section>
+
+  <?php if (!empty($x['shots'])): ?>
+  <section class="d2-sec">
+    <h2><?php echo kapp_h($x['product']); ?> のデモの画面</h2>
+    <p class="d2-note" style="margin:0 0 10px"><?php echo kapp_h(isset($x['shots_note']) ? $x['shots_note'] : ''); ?><?php if ($demo !== ''): ?><a href="<?php echo kapp_h($demo . '#ref=kapp-' . $kind . '-shots'); ?>">デモは実際に触れます</a>。<?php endif; ?></p>
+    <div class="d2-shots">
+    <?php foreach ($x['shots'] as $sh): ?>
+      <figure class="d2-shot"><a href="<?php echo kapp_h($sh[0]); ?>" target="_blank" rel="noopener"><img src="<?php echo kapp_h($sh[0]); ?>" alt="<?php echo kapp_h($x['product'] . 'の' . $sh[1] . '。' . $sh[2]); ?>" width="1366" height="900" loading="lazy"></a><figcaption><b><?php echo kapp_h($sh[1]); ?></b><?php echo kapp_h($sh[2]); ?></figcaption></figure>
+    <?php endforeach; ?>
+    </div>
+  </section>
+  <?php endif; ?>
 
   <section class="d2-sec">
     <h2>2日間の進め方</h2>
