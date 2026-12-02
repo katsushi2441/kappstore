@@ -14,7 +14,7 @@ OUT = ROOT / 'public' / 'assets' / 'og' / 'ai-2days.png'
 b64 = lambda p, t: f'data:image/{t};base64,' + base64.b64encode(pathlib.Path(p).read_bytes()).decode()
 MASCOT = b64('/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png', 'png')
 BTM = b64('/home/kojima/work/kurage_web/images/bittensorman.webp', 'webp')
-CHIPS = ['BIツール', '受発注システム', 'AI-OCR', '見積管理', 'AI議事録']
+CHIPS = ['BIツール', '受発注システム', 'AI-OCR', '見積管理', 'AI議事録', 'AIチャットボット']
 
 HTML = """<html><head><meta charset="utf-8"><style>
 *{margin:0;box-sizing:border-box}
@@ -26,9 +26,9 @@ body{width:1200px;height:630px;overflow:hidden;font-family:"Noto Sans CJK JP",sa
 .k{position:absolute;left:64px;top:164px;font-size:44px;font-weight:900;line-height:1.25;color:#0a5f58}
 .h{position:absolute;left:62px;top:228px;font-size:96px;font-weight:900;line-height:1.1;letter-spacing:-1px}
 .s{position:absolute;left:66px;top:350px;font-size:30px;font-weight:700;color:#37485a;line-height:1.5;width:760px}
-.chips{position:absolute;left:64px;top:456px;display:flex;gap:10px;flex-wrap:wrap;width:860px}
+.chips{position:absolute;left:64px;top:446px;display:flex;gap:10px;flex-wrap:wrap;width:860px}
 .chips span{background:#fff;border:2px solid #bfe4de;border-radius:999px;padding:5px 15px;font-size:23px;font-weight:800;color:#0a5f58}
-.u{position:absolute;left:66px;bottom:36px;font-size:24px;color:#5b6b70}
+.u{position:absolute;left:66px;bottom:18px;font-size:24px;color:#5b6b70}
 .p{position:absolute;right:66px;top:36px;width:150px;height:150px;border-radius:24px;object-fit:cover;border:5px solid #fff;box-shadow:0 10px 30px rgba(10,60,60,.18)}
 .pl{position:absolute;right:46px;top:194px;width:190px;text-align:center;font-size:22px;font-weight:800;color:#0a5f58;line-height:1.35}
 .m{position:absolute;right:20px;bottom:30px;width:260px;height:300px;object-fit:contain}
