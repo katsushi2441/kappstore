@@ -396,4 +396,5 @@ $demo = $app && !empty($app['demo_url']) ? $app['demo_url'] : '';
   </section>
 </main>
 <?php
+echo kapp_2d_social('kapp-' . $kind);
 kapp_footer();
