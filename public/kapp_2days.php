@@ -1,6 +1,6 @@
 <?php
 /**
- * Kurage App Store — 「2日でつくる AI業務システム」シリーズ（2026-12-03 ユーザー指示）。
+ * Kurage App Store — 「2日(8時間)でつくる AI業務システム」シリーズ（2026-12-03 ユーザー指示）。
  *
  * 経営者向け。1日4時間×2日（計8時間）・税別10万円・愛知県内。kappstore の当社製品1つのソースコード付きで、
  * バイブコーディングで御社の業務に合わせた AI 対応の業務システムを一緒に作る。AI-IT顧問（月16時間）の手前の入口。
@@ -60,13 +60,13 @@ function kapp_2d_share($label, $summary, $url, $kind) { return kapp_news_share_b
 if ($e !== '' && !isset($EPISODES[$e])) {
     http_response_code(404);
     kapp_head('見つかりません | Kurage App Store', 'お探しのページは見つかりませんでした。', $BASE . KAPP_2D_SLUG, true);
-    kapp_header('2日でつくる AI業務システム', $logged_in, $user, $is_seller, $is_admin);
-    echo '<main class="wrap narrow"><p class="empty-note">お探しのページは見つかりませんでした。<br><a href="' . KAPP_2D_SLUG . '">2日でつくる AI業務システムへ</a></p></main>';
+    kapp_header('2日(8時間)でつくる AI業務システム', $logged_in, $user, $is_seller, $is_admin);
+    echo '<main class="wrap narrow"><p class="empty-note">お探しのページは見つかりませんでした。<br><a href="' . KAPP_2D_SLUG . '">2日(8時間)でつくる AI業務システムへ</a></p></main>';
     kapp_footer();
     exit;
 }
 
-$series_name = '2日でつくる AI業務システム';
+$series_name = '2日(8時間)でつくる AI業務システム';
 $series_desc = '経営者向けに、Kurage App Store の業務システム1つのソースコードを土台にして、御社の業務に合わせた AI 対応の業務システムを、1日4時間×2日・税別10万円で一緒に作るサービスです。愛知県内の会社さま向け。';
 
 $css = <<<CSS
@@ -132,7 +132,7 @@ if ($e === '') {
   <p style="font-size:12.5px;margin-top:12px"><a href="index.php">Kurage App Store</a> › <?php echo kapp_h($series_name); ?></p>
   <section class="d2-hero">
     <span class="d2-kicker">経営者向け・愛知県内</span>
-    <h1><a href="<?php echo KAPP_2D_SLUG; ?>" style="color:inherit">2日でつくる AI業務システム</a></h1>
+    <h1><a href="<?php echo KAPP_2D_SLUG; ?>" style="color:inherit">2日(8時間)でつくる AI業務システム</a></h1>
     <?php echo kapp_2d_share('Kurage App Store｜' . $series_name, $series_desc, $canonical, KAPP_2D_SLUG); ?>
     <p class="lead">顧問契約をいきなり結ぶのは重い。それなら、まず2日だけ一緒に作ってみませんか。Kurage App Store の業務システム1つのソースコードを土台に、御社の業務とデータに合わせて、AI から使える業務システムを目の前で作ります。作ったものは、ソースコードごと御社に残ります。</p>
     <div class="d2-price">

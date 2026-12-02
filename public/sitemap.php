@@ -51,4 +51,8 @@ if ($sd && !empty($sd['items'])) {
         echo "  <url><loc>{$base}{$su}</loc><lastmod>{$smod}</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>\n";
     }
 }
+// 「2日(8時間)でつくる AI業務システム」シリーズ（2026-12-03）。回を足したら配列にも足す
+foreach (array('ai-2days', 'ai-2days-bi') as $su) {
+    echo "  <url><loc>{$base}{$su}</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>\n";
+}
 echo '</urlset>';
