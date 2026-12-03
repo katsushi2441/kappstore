@@ -35,6 +35,17 @@ require_once __DIR__ . '/kapp_usecases.php';
 $use_cases = kapp_use_cases();
 $by_id = array();
 foreach (kapp_apps_published() as $a) { $by_id[$a['id']] = $a; }
+// 2日(8時間)シリーズ（2026-12-03 GEO の抜けを直す）。回の定義は kapp_2days_episodes.php（ページと共通）
+$eps = require __DIR__ . '/kapp_2days_episodes.php';
+$lines[] = '## 2日(8時間)でエンジニアと一緒につくる AI業務システム';
+$lines[] = '';
+$lines[] = '経営者向け。Kurage App Store の業務システム1つのソースコードを土台に、御社のデータで、AI から使える業務システムを、エンジニアがバイブコーディングで目の前で開発する。1日4時間×2日（計8時間）・税別100,000円・愛知県内。ソースコードは御社のものになる。';
+$lines[] = '';
+$lines[] = '- [シリーズの一覧](' . $base . 'ai-2days)';
+foreach ($eps as $k => $x) {
+    $lines[] = '- [第' . $x['no'] . '弾 ' . $x['short'] . '](' . $base . 'ai-2days-' . $k . '): ' . $x['desc'];
+}
+$lines[] = '';
 require_once __DIR__ . '/kapp_categories.php';
 $lines[] = '## 分野から探す';
 $lines[] = '';
