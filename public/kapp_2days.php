@@ -161,15 +161,32 @@ $ld_org = array('@type' => 'Organization', 'name' => '株式会社エクスブ�
 
 if ($e === '') {
     // ---- シリーズの一覧 ----
-    $title = 'AI業務システムを2日で作る｜経営者向け・ソースコード付き10万円（愛知県）｜Kurage App Store';
+    $title = 'AI業務システムを2日で作る｜ソースコード付き10万円';   // 検索結果の題名は32字まで（2026-12-03）
+    $series_seo_desc = '経営者向け。業務システム1つのソースコードを土台に、AI から使える業務システムをエンジニアと2日（計8時間）で開発。税別10万円・愛知県内。BI・受発注・AI-OCR・議事録など8種類から。';
     $canonical = $BASE . KAPP_2D_SLUG;
+    // 一覧のページの FAQ（2026-12-03 ユーザー「1,2やって」：AEO のため。答えはこのページの本文にある事実だけ）
+    $hub_faq = array(
+        array('2日で何ができますか？', '回ごとに土台にする業務システムが決まっていて、そのソースコードを土台に、御社の業務とデータに合わせて AI から使える業務システムにします。1日4時間×2日（計8時間）で、エンジニアがバイブコーディングで目の前で開発します。'),
+        array('料金はいくらですか？何が含まれますか？', '100,000円（税別）です。1日4時間×2日（計8時間）の開発と、土台にする製品1つのソースコードが含まれます。作ったものは、ソースコードごと御社に残ります。'),
+        array('何を作れますか？', 'いま作れるのは ' . implode('、', array_map(function ($x) { return $x['short']; }, array_values($EPISODES))) . ' の' . count($EPISODES) . '種類です。回ごとに作るものが決まっているので、「自社の何に AI を使えばいいか」から考える必要はありません。'),
+        array('どこで受けられますか？', '愛知県内が対象です。名古屋市外は Zoom を中心に進めます。'),
+        array('作ったシステムはどこに置きますか？', 'ホームページのレンタルサーバー、いまお使いのサーバー、新しく用意する Linux のマシンのどれかに入れます。ソースコードごと御社のものです。'),
+        array('バイブコーディングとは何ですか？', 'AI に指示を出しながら、動く画面を一緒に見て、その場で直していく開発のしかたです。持ち帰って作らないので、どう作ったかが全部見えます。'),
+        array('2日で作ったあとも頼めますか？', 'ほかの業務もシステムにしたい、毎月相談したいという場合は、AI-IT顧問（月16時間・税別16万円）をご用意しています。'),
+    );
     $ld = array(
+        array('@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => array(
+            array('@type' => 'ListItem', 'position' => 1, 'name' => 'Kurage App Store', 'item' => $BASE),
+            array('@type' => 'ListItem', 'position' => 2, 'name' => $series_name, 'item' => $canonical))),
+        array('@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => array_map(function ($qa) {
+            return array('@type' => 'Question', 'name' => $qa[0], 'acceptedAnswer' => array('@type' => 'Answer', 'text' => $qa[1]));
+        }, $hub_faq)),
         array('@context' => 'https://schema.org', '@type' => 'CollectionPage', 'name' => $title, 'url' => $canonical, 'description' => $series_desc, 'inLanguage' => 'ja', 'publisher' => $ld_org),
         array('@context' => 'https://schema.org', '@type' => 'ItemList', 'name' => $series_name, 'numberOfItems' => count($EPISODES),
               'itemListElement' => array_values(array_map(function ($k, $x) use ($BASE) { return array('@type' => 'ListItem', 'position' => $x['no'], 'name' => $x['title'], 'url' => $BASE . KAPP_2D_SLUG . '-' . $k); }, array_keys($EPISODES), $EPISODES))),
     );
     // OGP は scripts/make_2days_ogp.py で作る。作り直したら URL も変わるように（X は同じ URL のカードを覚えて古いまま出す）
-    kapp_head($title, $series_desc, $canonical, false, json_encode($ld, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), $BASE . 'assets/og/ai-2days.png?v=' . (int)@filemtime(__DIR__ . '/assets/og/ai-2days.png'));
+    kapp_head($title, $series_seo_desc, $canonical, false, json_encode($ld, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), $BASE . 'assets/og/ai-2days.png?v=' . (int)@filemtime(__DIR__ . '/assets/og/ai-2days.png'));
     kapp_header($series_name, $logged_in, $user, $is_seller, $is_admin);
     echo $css;
     ?>
@@ -223,6 +240,13 @@ if ($e === '') {
     <h2>続けて頼みたいときは</h2>
     <p style="font-size:14.5px;line-height:1.9">2日で作ったあと、ほかの業務もシステムにしたい、毎月相談したいという場合は、<a href="https://exbridge.jp/ai-it-komon.html#ref=kapp-<?php echo KAPP_2D_SLUG; ?>">AI-IT顧問（月16時間・税別16万円）</a>をご用意しています。</p>
   </section>
+
+  <section class="d2-sec d2-faq">
+    <h2>よくある質問</h2>
+    <?php foreach ($hub_faq as $qa): ?>
+      <details><summary><?php echo kapp_h($qa[0]); ?></summary><p><?php echo kapp_h($qa[1]); ?></p></details>
+    <?php endforeach; ?>
+  </section>
 </main>
     <?php
     echo kapp_2d_social('kapp-' . KAPP_2D_SLUG);
@@ -235,7 +259,7 @@ $x = $EPISODES[$e];
 $app = isset($by[$x['app']]) ? $by[$x['app']] : null;
 $canonical = $BASE . KAPP_2D_SLUG . '-' . $e;
 $kind = KAPP_2D_SLUG . '-' . $e;
-$title = $x['title'] . '｜Kurage App Store';
+$title = isset($x['seo_title']) ? $x['seo_title'] : $x['title'] . '｜Kurage App Store';   // 検索結果の題名は32字まで（2026-12-03）
 $faq = array_merge($x['faq'], array(
     array('バイブコーディングで開発するとは、どういうことですか？', 'AI に指示を出してプログラムを書かせ、動く画面を見ながらその場で直していく開発のしかたです。このシリーズでは、エンジニアが御社と一緒に画面を見ながら AI に指示を出すので、仕様書を先に固めなくても、御社の業務に合った形にその場で近づけられます。どう指示してどう作ったかも、全部見ていただけます。'),
     array('2日で、本当にできるのですか？', '土台になる ' . $x['product'] . ' はすでに動く製品なので、2日間は御社のデータと業務に合わせることに使えます。2日で持ち帰っていただくものは、このページの「2日で持ち帰るもの」のとおりです。'),
@@ -255,7 +279,7 @@ $ld = array(
         return array('@type' => 'Question', 'name' => $qa[0], 'acceptedAnswer' => array('@type' => 'Answer', 'text' => $qa[1]));
     }, $faq)),
 );
-kapp_head($title, $x['desc'], $canonical, false, json_encode($ld, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), $app && !empty($app['image']) ? $BASE . 'kapp_media/' . $app['image'] : '');
+kapp_head($title, isset($x['seo_desc']) ? $x['seo_desc'] : $x['desc'], $canonical, false, json_encode($ld, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), $app && !empty($app['image']) ? $BASE . 'kapp_media/' . $app['image'] : '');
 kapp_header($series_name, $logged_in, $user, $is_seller, $is_admin);
 echo $css;
 $demo = $app && !empty($app['demo_url']) && empty($x['no_demo']) ? $app['demo_url'] : '';   // no_demo: 公開デモに誰でも入れない製品（合言葉を出していない）
