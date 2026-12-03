@@ -367,6 +367,20 @@ kapp_header('アプリ詳細', $logged_in, $user, $is_seller, $is_admin);
     </div>
     <?php endif; ?>
 
+    <?php /* AIシステム基盤の提案（2026-12-03 ユーザー指示「kappstoreで販売してるすべてのアプリのページに、AIシステム基盤の提案エリアが必要だね。
+             この商品を、紹介・販売しませんか の上に入れて」）。トップ（index.php）と同じ形。価格は書かない。 */
+          $kb_ref = 'kappstore-app-kiban-' . preg_replace('/[^0-9a-f]/', '', $id); ?>
+    <style>.kiban-offer p a{font-size:14px;line-height:1.4}@media(max-width:480px){.kiban-offer p a{display:block!important;margin-right:0!important;text-align:center;font-size:13px;padding-left:6px!important;padding-right:6px!important}}</style>
+    <div class="kiban-offer" style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;margin:18px 0;padding:16px;border:2px solid #0a8f85;border-radius:12px;background:#f2fbf9;color:#17242b">
+      <a href="https://exbridge.jp/pdf/ai-system-kiban.pdf#ref=<?php echo kapp_h($kb_ref); ?>" download="ai-system-kiban.pdf" style="flex:0 0 120px;display:block;border:1px solid #d5dee8;border-radius:8px;overflow:hidden;background:#fff;line-height:0"><img src="https://exbridge.jp/pdf/ai-system-kiban.png" alt="AIシステム基盤の説明資料（A4・1枚）" width="992" height="1404" loading="lazy" style="width:100%;height:auto;display:block"></a>
+      <div style="flex:1 1 260px;min-width:0">
+        <p style="margin:0 0 4px;font-size:12px;font-weight:800;letter-spacing:.08em;color:#0a8f85">ご提案</p>
+        <p style="margin:0 0 8px;font-size:18px;font-weight:800;line-height:1.45">AIシステム基盤を、AI-IT顧問契約で作りませんか</p>
+        <p style="margin:0 0 12px;font-size:14px;line-height:1.85">Copilot・Gemini・ChatGPT を入れただけでは、業務は自動化されません。AIが受注・メール・会計などの業務システムを直接読んで、書いて、操作できる土台が要ります。このお店の業務システムは、AIが操作できる形で作ってあるので、その土台の部品になります。AI-IT顧問契約の中で、御社の業務に合わせて組み上げます。</p>
+        <p style="margin:0"><a href="https://exbridge.jp/pdf/ai-system-kiban.pdf#ref=<?php echo kapp_h($kb_ref); ?>" download="ai-system-kiban.pdf" style="display:inline-block;margin:0 8px 8px 0;padding:10px 14px;border-radius:10px;background:#0a8f85;color:#fff;font-weight:700;text-decoration:none">資料をダウンロード（PDF・A4・1枚）</a><a href="https://exbridge.jp/ai-it-komon.html#ref=<?php echo kapp_h($kb_ref); ?>" style="display:inline-block;margin:0 8px 8px 0;padding:8px 12px;border-radius:10px;border:2px solid #0a8f85;color:#0a8f85;background:#fff;font-weight:700;text-decoration:none">AI-IT顧問契約を見る</a><a href="/ai-2days#ref=<?php echo kapp_h($kb_ref); ?>-2days" style="display:inline-block;margin:0 0 8px;padding:8px 12px;border-radius:10px;border:2px solid #0a8f85;color:#0a8f85;background:#fff;font-weight:700;text-decoration:none">AI業務システムを2日で作る</a></p>
+      </div>
+    </div>
+
     <?php /* 買う人だけでなく、売りたい人・紹介したい人にも「この商品を扱える」と知ってもらう（2026-09-29）。
              App Store の商品の販売手数料は10%（reseller.html の条件どおり）。無料の商品は手数料が出ないので出さない。 */ ?>
     <?php if (!$external && !$owned && $p['total'] > 0): ?>
