@@ -87,7 +87,7 @@ if ($logged_in) { kapp_subnav('admin.php', $user, $is_seller, $is_admin); }
     <?php foreach ($unpaid as $o): ?>
     <div class="row">
       <div class="grow">
-        <b><?php echo kapp_h($o['invoice_no']); ?></b>　<?php echo kapp_h($o['billing_name']); ?> 様<br>
+        <b><?php echo kapp_h($o['invoice_no']); ?></b>　<?php echo kapp_h($o['billing_name']); ?> 様<?php if (!empty($o['spam'])): ?> <b style="color:#c0392b">【スパム判定】<?php echo kapp_h($o['spam']); ?></b><?php endif; ?><br>
         <span style="color:var(--abyss-soft);font-size:12.5px">
           <?php echo kapp_h($o['app_name']); ?> ·
           <b><?php echo number_format((int)$o['total']); ?>円</b>（税込） ·
@@ -119,7 +119,7 @@ if ($logged_in) { kapp_subnav('admin.php', $user, $is_seller, $is_admin); }
     <?php foreach ($orders as $o): $paid = ($o['status'] === 'paid'); ?>
     <div class="row">
       <div class="grow">
-        <b><?php echo kapp_h($o['invoice_no']); ?></b>　<?php echo kapp_h($o['billing_name']); ?> 様<br>
+        <b><?php echo kapp_h($o['invoice_no']); ?></b>　<?php echo kapp_h($o['billing_name']); ?> 様<?php if (!empty($o['spam'])): ?> <b style="color:#c0392b">【スパム判定】<?php echo kapp_h($o['spam']); ?></b><?php endif; ?><br>
         <span style="color:var(--abyss-soft);font-size:12.5px">
           <?php echo kapp_h($o['app_name']); ?> ·
           <?php echo (int)$o['total'] === 0 ? '無料' : number_format((int)$o['total']) . '円（税込）'; ?> ·

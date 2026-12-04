@@ -542,7 +542,7 @@ function kapp_has_paid($user, $app_id) {
     return false;
 }
 
-function kapp_create_order($user, $app, $billing, $contact, $method, $email = '', $agent = '') {
+function kapp_create_order($user, $app, $billing, $contact, $method, $email = '', $agent = '', $spam = '') {
     $price = kapp_price_parts(isset($app['price']) ? $app['price'] : 0);
     // 紹介した代理店と、そのときの率を注文に控える。あとから率を変えても
     // 過去の成約の手数料が動かないようにする（vibe 側と同じ考え方）。
@@ -557,7 +557,7 @@ function kapp_create_order($user, $app, $billing, $contact, $method, $email = ''
     $token = kapp_random_hex(16);
     return kapp_ledger_update(KAPP_ORDERS, 'orders',
         function (&$data) use ($user, $app, $billing, $contact, $method, $email, $price,
-                               $agent_key, $agent_rate, $agent_type, $agent_ref, $token) {
+                               $agent_key, $agent_rate, $agent_type, $agent_ref, $token, $spam) {
             $data['seq'] = (int)$data['seq'] + 1;
             $order = array(
                 'id'           => kapp_random_hex(8),
@@ -589,11 +589,51 @@ function kapp_create_order($user, $app, $billing, $contact, $method, $email = ''
                 'agreed_terms' => true,
             );
             if ($order['status'] === 'paid') { $order['paid_at'] = time(); }
+            // いたずらと判定した理由（kapp_form_guard_check）。空なら人の注文。
+            if ($spam !== '') { $order['spam'] = $spam; }
             $data['orders'][] = $order;
             // 3つ目にトークンを返す。未ログインの購入者は、これが無いと
             // 自分の注文（＝ダウンロード）へ戻れなくなる。
             return array(true, $order['id'], $order['token']);
         });
+}
+
+// ---------------- 注文フォームのいたずら対策（kvcart・exbridge.jp/contact.php と同じ型・2026-12-04） ----------------
+// 11/24・12/4 に、日本語の無い名前と捨てアドレス（agentmail.to・orcagator.com）で注文が入った（CSRF しか無かった）。
+// 注文の控えは購入者が書いたアドレスへ当社から送るので、放っておくと他人あての迷惑メールの踏み台にもなる。
+//   1) CSRF  2) ハニーポット  3) 表示から3秒未満の送信  4) 同じIPから1時間に3件まで
+//   5) 名前にURL → 注文を作らず静かに捨てる
+//   6) 日本語が無い → 注文は残すが購入者へメールを送らず、管理者へ【スパム判定】で知らせる（海外の本物を取りこぼさない）
+
+/** フォームを出すときに呼ぶ。表示の時刻を覚え、ハニーポットの欄を返す（人には見えない）。 */
+function kapp_form_guard_issue($key) {
+    if (session_status() === PHP_SESSION_ACTIVE) { $_SESSION['kapp_form_time_' . $key] = time(); }
+    return '<div style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden" aria-hidden="true">'
+         . '<label>この欄は空のままにしてください<input type="text" name="hp_memo" value="" tabindex="-1" autocomplete="off"></label></div>';
+}
+
+/**
+ * 送信を受けたときに呼ぶ。array(静かに捨てる(bool), いたずらの理由('' なら人), お客様に見せるエラー('' なら無し))。
+ * 静かに捨てるものは、送信者には「受け付けました」を見せる（ボットに判定の手がかりを与えない）。
+ */
+function kapp_form_guard_check($key, $text) {
+    if (trim((string)(isset($_POST['hp_memo']) ? $_POST['hp_memo'] : '')) !== '') { return array(true, 'ボット（ハニーポット）', ''); }
+    $t = (int)(isset($_SESSION['kapp_form_time_' . $key]) ? $_SESSION['kapp_form_time_' . $key] : 0);
+    // フォームを開いた記録が無い（直接 POST・古い画面）は、人の可能性もあるので捨てずにやり直してもらう
+    if ($t === 0) { return array(false, '', 'もう一度「注文」ボタンを押してください。'); }
+    if (time() - $t < 3) { return array(true, 'ボット（表示から3秒未満）', ''); }
+    $ip = (string)(isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : '');
+    $dir = KAPP_DATA_DIR . '/formguard';
+    if (!is_dir($dir)) { @mkdir($dir, 0705, true); }
+    $f = $dir . '/' . md5($key . '|' . $ip) . '.json';
+    $old = is_file($f) ? json_decode((string)file_get_contents($f), true) : array();
+    $ts = array();
+    foreach ((array)$old as $x) { if (time() - (int)$x < 3600) { $ts[] = (int)$x; } }
+    if (count($ts) >= 3) { return array(false, '', '短い時間にご注文が続いています。しばらく時間をおいてからお試しください。'); }
+    $ts[] = time(); @file_put_contents($f, json_encode($ts), LOCK_EX);
+    if (preg_match('#https?://|://|www\.#i', $text)) { return array(true, 'ボット（名前にURL）', ''); }
+    if (!preg_match('/[\x{3040}-\x{30FF}\x{4E00}-\x{9FFF}]/u', $text)) { return array(false, 'ボット（日本語が無い）', ''); }
+    return array(false, '', '');
 }
 
 /**
@@ -799,10 +839,13 @@ function kapp_send_order_mail($order) {
             : ($order['method'] === 'free' ? '無料' : '銀行振込');
     $paid = $order['status'] === 'paid';
 
-    $subject = '【Kurage App Store】新しいご注文（' . $order['invoice_no'] . '）'
+    $spam = isset($order['spam']) ? (string)$order['spam'] : '';
+    $subject = ($spam !== '' ? '【スパム判定】' : '') . '【Kurage App Store】新しいご注文（' . $order['invoice_no'] . '）'
              . ($paid ? '' : ' ※入金待ち');
 
-    $body = "新しいご注文が入りました。\n\n"
+    $body = ($spam !== '' ? "★この注文はいたずらと自動判定しました（" . $spam . "）。購入者へはメールを送っていません。\n"
+                         . "  本物のご注文なら、管理画面から対応してください。\n\n" : '')
+          . "新しいご注文が入りました。\n\n"
           . "──────────────────────────\n"
           . "  注文番号 : " . $order['invoice_no'] . "\n"
           . "  商品     : " . $order['app_name'] . "\n"

@@ -119,7 +119,22 @@ if (isset($_POST['register'])) {
         } elseif (empty($_POST['agree'])) {
             $error = '利用規約への同意が必要です。';
         } else {
-            $result = kapp_create_order($user, $app, $billing, $contact, $method, $email, $agent_in);
+            // いたずら対策（kapp_form_guard_check）。ログイン中の人は 𝕏 で本人が分かるので通す。
+            list($drop, $spam, $guard_err) = $logged_in ? array(false, '', '')
+                : kapp_form_guard_check('order', $billing . ' ' . $contact);
+            if ($guard_err !== '') {
+                $error = $guard_err;
+            } elseif ($drop) {
+                // 注文は作らない。ボットに判定の手がかりを与えないよう、受け付けたように見せる。
+                kapp_head('ご注文を承りました | Kurage App Store', 'ご注文を承りました。',
+                    'https://kappstore.exbridge.jp/order.php', true);
+                kapp_header('注文', $logged_in, $user, $is_seller, $is_admin);
+                echo '<main class="wrap narrow"><section><h1>ご注文を承りました</h1>'
+                   . '<p class="lead">ご登録のメールアドレスへご案内をお送りします。</p></section></main>';
+                kapp_footer();
+                exit;
+            } else {
+            $result = kapp_create_order($user, $app, $billing, $contact, $method, $email, $agent_in, $spam);
             if (empty($result[0])) {
                 $error = isset($result[1]) ? $result[1] : '注文を登録できませんでした。';
             } else {
@@ -127,15 +142,17 @@ if (isset($_POST['register'])) {
                 // 入金確認をするタイミングを見失う。
                 $new = kapp_find_order($user, $result[1]);
                 if ($new) {
-                    kapp_send_order_mail($new);        // 出品者（無ければ管理者）へ
-                    kapp_send_buyer_order_mail($new);  // 購入者へ控え
+                    kapp_send_order_mail($new);        // 出品者（無ければ管理者）へ。いたずら判定は【スパム判定】付き
+                    // いたずら判定の注文は購入者へ送らない（書かれたアドレスへの迷惑メールの踏み台にしない）
+                    if (empty($new['spam'])) { kapp_send_buyer_order_mail($new); }
                 }
                 // POSTの再送で二重登録されないよう、GETへ逃がす。
                 // placed=1 は確認画面で注文完了(purchase)を1回だけ計測するための目印。
                 // t= はトークン。未ログインの購入者はこれが無いと自分の注文へ戻れない。
                 header('Location: order.php?order=' . rawurlencode($result[1])
-                     . '&t=' . rawurlencode(isset($result[2]) ? $result[2] : '') . '&placed=1');
+                     . '&t=' . rawurlencode(isset($result[2]) ? $result[2] : '') . (empty($spam) ? '&placed=1' : ''));
                 exit;
+            }
             }
         }
     }
@@ -149,7 +166,7 @@ kapp_header('注文', $logged_in, $user, $is_seller, $is_admin);
 
 <?php if ($current): ?>
 <section>
-  <?php if (isset($_GET['placed'])): /* 注文完了を1回だけ計測（Google広告CV=注文） */ ?>
+  <?php if (isset($_GET['placed']) && empty($current['spam'])): /* 注文完了を1回だけ計測（Google広告CV=注文）。いたずら判定は数えない */ ?>
   <script>
     if (window.gtag) gtag('event','purchase',{transaction_id:'<?php echo kapp_h($current['invoice_no']); ?>',value:<?php echo (int)$current['total']; ?>,currency:'JPY'});
     try{history.replaceState({},'','order.php?order=<?php echo rawurlencode($current['id']); ?><?php echo !empty($current['token']) ? '&t=' . rawurlencode($current['token']) : ''; ?>');}catch(e){}
@@ -293,6 +310,7 @@ kapp_header('注文', $logged_in, $user, $is_seller, $is_admin);
 
   <form method="post" class="card">
     <input type="hidden" name="csrf" value="<?php echo kapp_h($csrf); ?>">
+    <?php echo kapp_form_guard_issue('order'); ?>
     <?php if ($agent_in !== ''): ?>
     <input type="hidden" name="agent" value="<?php echo kapp_h($agent_in); ?>">
     <?php endif; ?>
