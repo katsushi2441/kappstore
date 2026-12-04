@@ -423,7 +423,7 @@ return array(
             array('1日目・4時間', 'LINE公式アカウントにつないで、台帳に相談をためる', '御社の LINE公式アカウントの設定を一緒に確かめ、サーバーに置いて Webhook をつなぎます。実際にスマホから相談を送って台帳に入ることを確かめ、自動の返事の言葉と、ノート・連絡先の項目を決めます。'),
             array('2日目・4時間', '使い方を決めて、AI から台帳を動かせるようにする', '未対応から対応済みにするまでの流れを、誰がどこで返事をするかまで決めます。AI につないで、実際に「いま未対応は誰？」「このお客様のこれまでをまとめて」と聞いて答えを確かめ、使い方と直し方をお伝えします。'),
         ),
-        'video' => array('src' => 'https://kurage.exbridge.jp/pv/klcrm-pv-30s.mp4', 'poster' => 'https://kurage.exbridge.jp/pv/klcrm-pv-poster.jpg', 'label' => 'Kurage LINE CRM の紹介動画（約30秒）'),
+        'video' => array('src' => 'https://kurage.exbridge.jp/pv/ai-2days-line-pv-40s.mp4', 'poster' => 'https://kurage.exbridge.jp/pv/ai-2days-line-pv-poster.jpg', 'label' => 'LINE CRMを2日でつくる 紹介動画（約40秒）'),
         'need_data' => '御社の LINE公式アカウント（まだ無ければ1日目に一緒に作ります）と、管理画面に入れるご担当者のスマホ。いまよく届く相談の例と、お客様について残したい項目があればそれも。',
         'need_place' => 'PHP が動き HTTPS で公開できるサーバー（ホームページのレンタルサーバーで動きます）。データベースサーバーは要らず、ファイル1つ（SQLite）に保存します。',
         'faq_place' => 'PHP が動き HTTPS で公開できるサーバー（ロリポップ・ヘテムル・さくら・エックスサーバーなどのレンタルサーバー）に置きます。データベースサーバー（MySQL）は要らず、ファイル1つ（SQLite）に保存します。LINE から届く Webhook を受けるので、HTTPS が必要です。',
