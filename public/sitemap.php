@@ -52,7 +52,7 @@ if ($sd && !empty($sd['items'])) {
     }
 }
 // 「2日(8時間)でエンジニアと一緒につくる AI業務システム」シリーズ（2026-12-03）。回を足したら配列にも足す
-foreach (array('ai-2days', 'ai-2days-bi', 'ai-2days-weborder', 'ai-2days-ocr', 'ai-2days-orderdesk', 'ai-2days-aimom', 'ai-2days-chatbot', 'ai-2days-kintai', 'ai-2days-crm') as $su) {
+foreach (array('ai-2days', 'ai-2days-bi', 'ai-2days-weborder', 'ai-2days-ocr', 'ai-2days-orderdesk', 'ai-2days-aimom', 'ai-2days-chatbot', 'ai-2days-kintai', 'ai-2days-crm', 'ai-2days-mail') as $su) {
     echo "  <url><loc>{$base}{$su}</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>\n";
 }
 echo '</urlset>';
