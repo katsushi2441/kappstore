@@ -1,7 +1,7 @@
 #!/usr/bin/python3
 """「2日(8時間)でエンジニアと一緒につくる AI業務システム」の一覧ページ（/ai-2days）の OGP 画像（1200x630）。2026-12-03。
 
-見出しは買い手が得るもの（2日で、エンジニアと一緒に、AI業務システムを）。価格は改定で古くなるので入れない。
+見出しは買い手が得るもの（2日で、エンジニアと一緒に、AI業務システムを）。2026-12-04 ユーザー指示で、従来の開発費（100万〜300万円）との比較を副見出しに入れた。
 いま作れる回をチップで並べる（回を足したら CHIPS を直して作り直す）。
 一緒につくるエンジニア（BittensorMan）と Kurage のマスコットを右に。どちらも変形させない（object-fit:contain）。
   /usr/bin/python3 scripts/make_2days_ogp.py → public/assets/og/ai-2days.png
@@ -25,8 +25,11 @@ body{width:1200px;height:630px;overflow:hidden;font-family:"Noto Sans CJK JP",sa
 .tag{position:absolute;left:64px;top:92px;font-size:24px;font-weight:800;color:#fff;background:#0a726b;border-radius:999px;padding:6px 20px}
 .k{position:absolute;left:64px;top:164px;font-size:44px;font-weight:900;line-height:1.25;color:#0a5f58}
 .h{position:absolute;left:62px;top:228px;font-size:96px;font-weight:900;line-height:1.1;letter-spacing:-1px}
-.s{position:absolute;left:66px;top:350px;font-size:30px;font-weight:700;color:#37485a;line-height:1.5;width:760px}
-.chips{position:absolute;left:64px;top:446px;display:flex;gap:10px;flex-wrap:wrap;width:860px}
+.s{position:absolute;left:66px;top:342px;font-size:29px;font-weight:700;color:#37485a;line-height:1.5;width:760px}
+.s s{text-decoration-thickness:3px}
+.s2{position:absolute;left:64px;top:384px;font-size:50px;font-weight:900;color:#c2410c;line-height:1.2}
+.s2 small{font-size:24px;font-weight:800}
+.chips{position:absolute;left:64px;top:462px;display:flex;gap:10px;flex-wrap:wrap;width:860px}
 .chips span{background:#fff;border:2px solid #bfe4de;border-radius:999px;padding:5px 15px;font-size:23px;font-weight:800;color:#0a5f58}
 .u{position:absolute;left:66px;bottom:18px;font-size:24px;color:#5b6b70}
 .p{position:absolute;right:66px;top:36px;width:150px;height:150px;border-radius:24px;object-fit:cover;border:5px solid #fff;box-shadow:0 10px 30px rgba(10,60,60,.18)}
@@ -37,7 +40,8 @@ body{width:1200px;height:630px;overflow:hidden;font-family:"Noto Sans CJK JP",sa
 <div class="tag">経営者向け・愛知県内</div>
 <div class="k">2日(8時間)でエンジニアと一緒につくる</div>
 <div class="h">AI業務システム</div>
-<div class="s">業務システム1つのソースコードを土台に、<br>御社のデータで、AIから使える形に。</div>
+<div class="s">これまで <s>100万〜300万円</s> かかっていた開発が</div>
+<div class="s2">2日・10万円<small>（税別）</small>に</div>
 <div class="chips">__CHIPS__</div>
 <div class="u">kappstore.exbridge.jp/ai-2days</div>
 <img class="p" src="__BTM__"><div class="pl">一緒につくる<br>エンジニア</div>
