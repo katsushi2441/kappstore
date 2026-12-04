@@ -151,6 +151,17 @@ $css = <<<CSS
 .d2-shot figcaption{font-size:13.5px;line-height:1.75;margin-top:8px}
 .d2-shot figcaption b{display:block;font-size:15px}
 .d2-vibe{font-size:14px;line-height:1.8;margin:-6px 0 16px;padding:8px 12px;background:#fff;border:1px dashed var(--teal);border-radius:10px;overflow-wrap:anywhere}
+.d2-cmp{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch}
+.d2-cmp>div{border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.d2-cmp small{display:block;font-size:12.5px;line-height:1.7}
+.d2-cmp b{display:block;font-size:clamp(22px,5vw,32px);line-height:1.3;margin:2px 0}
+.d2-cmp b span{font-size:13px;font-weight:700}
+.d2-cmp-a{background:var(--panel);border:1px solid var(--panel-line);color:var(--abyss-soft)}
+.d2-cmp-a b{text-decoration:line-through;text-decoration-thickness:2px}
+.d2-cmp-b{background:#fff;border:2px solid var(--teal)}
+.d2-cmp-b b{color:var(--teal-deep)}
+.d2-cmp-x{font-size:26px;font-weight:800;color:var(--teal-deep);padding:0 !important}
+@media(max-width:520px){.d2-cmp{grid-template-columns:1fr}.d2-cmp-x{transform:rotate(90deg);align-items:center}}
 .d2-note{font-size:13px;color:var(--abyss-soft);line-height:1.8}
 @media(max-width:520px){.d2-hero{padding:20px 16px}.d2-tbl th{width:38%}.d2-tbl th,.d2-tbl td{padding:9px 10px}}
 </style>
@@ -158,6 +169,29 @@ CSS;
 
 $ld_org = array('@type' => 'Organization', 'name' => '株式会社エクスブリッジ', 'url' => 'https://exbridge.jp/',
     'address' => array('@type' => 'PostalAddress', 'addressRegion' => '愛知県', 'addressLocality' => '名古屋市瑞穂区', 'streetAddress' => '内浜町34-9 305'));
+
+// 請求・支払い・契約の時期（2026-12-04 ユーザー指定：1日目に請求書、2日目の前日までに支払いと契約。1日目は当社の AI と環境で開発し、2日目が導入）
+$TIMING_FAQ = array(
+    array('請求と支払いはいつですか？', '1日目に請求書をお渡しします。お支払いは、2日目の前日までにお願いします。'),
+    array('サーバーや AI の契約は、いつまでに要りますか？', '2日目の前日までで間に合います。1日目は当社の AI と当社の環境で開発するので、御社のサーバーや Claude Code などの AI の契約は、1日目にはまだ要りません。2日目に御社の置き場所へ導入し、御社の AI からつなぎます。'),
+);
+// 従来の開発費との比較（2026-12-04 ユーザー指定：従来100万〜300万円 → バイブコーディングで 1/10〜1/30）
+$COST_FAQ = array('なぜ10万円でできるのですか？', 'これまで100万〜300万円ほどかかっていた規模の業務システムです。すでに動いている製品のソースコードを土台にして、エンジニアが AI に指示を出して開発するバイブコーディングで進めるので、開発にかかる時間が大きく減り、費用は 1/10〜1/30 になりました。');
+function kapp_2d_cost() {
+    return '<div class="d2-cmp">'
+        . '<div class="d2-cmp-a"><small>これまでの業務システムの開発</small><b>100万〜300万円</b><small>仕様書を固めてから、数か月かけて作る</small></div>'
+        . '<div class="d2-cmp-x" aria-hidden="true">→</div>'
+        . '<div class="d2-cmp-b"><small>AI 時代のバイブコーディング</small><b>10万円<span>（税別）</span></b><small>2日（8時間）・費用は 1/10〜1/30</small></div>'
+        . '</div>'
+        . '<p style="font-size:14.5px;line-height:1.9;margin:12px 0 0">これまで100万〜300万円ほどかかっていた規模の業務システムが、2日（8時間）・10万円で開発できるようになりました。すでに動いている製品のソースコードを土台にして、エンジニアが AI に指示を出しながら開発するので、開発にかかる時間が大きく減ったためです。</p>';
+}
+function kapp_2d_timing() {
+    return '<div class="d2-days">'
+        . '<div class="d2-day"><span class="t">1日目</span><h3>当社の AI と環境で開発する</h3><p>御社のサーバーや AI のご契約は、この日にはまだ要りません。データだけお持ちください。この日に請求書をお渡しします。</p></div>'
+        . '<div class="d2-day"><span class="t">2日目の前日まで</span><h3>お支払いと、サーバー・AI のご契約</h3><p>料金のお支払いと、置き場所にするサーバー、Claude Code など AI の有料プランのご契約を、この日までにお願いします。どれを選ぶかは、1日目に一緒に決めます。</p></div>'
+        . '<div class="d2-day"><span class="t">2日目</span><h3>御社の置き場所に導入する</h3><p>1日目に作ったものを御社のサーバーに入れ、御社の AI からつないで、使い方と直し方をお伝えします。</p></div>'
+        . '</div>';
+}
 
 if ($e === '') {
     // ---- シリーズの一覧 ----
@@ -174,6 +208,7 @@ if ($e === '') {
         array('バイブコーディングとは何ですか？', 'AI に指示を出しながら、動く画面を一緒に見て、その場で直していく開発のしかたです。持ち帰って作らないので、どう作ったかが全部見えます。'),
         array('2日で作ったあとも頼めますか？', 'ほかの業務もシステムにしたい、毎月相談したいという場合は、AI-IT顧問（月16時間・税別16万円）をご用意しています。'),
     );
+    array_splice($hub_faq, 2, 0, array_merge(array($COST_FAQ), $TIMING_FAQ));
     $ld = array(
         array('@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => array(
             array('@type' => 'ListItem', 'position' => 1, 'name' => 'Kurage App Store', 'item' => $BASE),
@@ -207,6 +242,11 @@ if ($e === '') {
     <?php echo kapp_2d_author('kapp-' . KAPP_2D_SLUG); ?>
   </section>
 
+  <section class="d2-sec">
+    <h2>100万〜300万円かかっていた開発が、2日・10万円に</h2>
+    <?php echo kapp_2d_cost(); ?>
+  </section>
+
   <section class="d2-sec d2-video">
     <h2>紹介動画（約40秒）</h2>
     <video src="https://kurage.exbridge.jp/pv/ai-2days-pv-40s.mp4" controls playsinline preload="metadata" poster="https://kurage.exbridge.jp/pv/ai-2days-pv-poster.jpg"></video>
@@ -234,6 +274,12 @@ if ($e === '') {
       <div class="d2-card"><h3><span class="n">2</span>バイブコーディングで、目の前で開発する</h3><p>AI に指示を出しながら、動く画面を一緒に見て、その場で直していく開発のしかた（バイブコーディング）です。持ち帰って作らないので、どう作ったかが全部見えます。</p></div>
       <div class="d2-card"><h3><span class="n">3</span>御社の置き場所に残る</h3><p>ホームページのレンタルサーバー、いまお使いのサーバー、新しく用意する Linux のマシンのどれかに入れます。ソースコードごと御社のものです。</p></div>
     </div>
+  </section>
+
+  <section class="d2-sec">
+    <h2>お支払いとご準備の時期</h2>
+    <p style="font-size:14.5px;line-height:1.9;margin:0 0 12px">1日目は当社の AI と環境で開発し、2日目に御社へ導入します。お支払いも、サーバーや AI のご契約も、1日目に動くものを見てからで間に合います。</p>
+    <?php echo kapp_2d_timing(); ?>
   </section>
 
   <section class="d2-sec">
@@ -265,6 +311,9 @@ $faq = array_merge($x['faq'], array(
     array('2日で、本当にできるのですか？', '土台になる ' . $x['product'] . ' はすでに動く製品なので、2日間は御社のデータと業務に合わせることに使えます。2日で持ち帰っていただくものは、このページの「2日で持ち帰るもの」のとおりです。'),
     array('どこに置けますか？', isset($x['faq_place']) ? $x['faq_place'] : '御社のホームページのレンタルサーバー（PHP 8.3 が使えるもの）、いまお使いのサーバー、新しく用意する Linux のマシンのどれかです。サーバーを持っていない場合は、ご相談のときに置き場所から決めます。'),
     array('料金に含まれないものは何ですか？', 'サーバーの費用、AI の利用料（Claude などの有料プラン）、8時間を超える作業です。8時間を超える分は、事前にお見積りします。'),
+    $COST_FAQ,
+    $TIMING_FAQ[0],
+    $TIMING_FAQ[1],
     array('どの地域で受けていますか？', '愛知県内の会社さま向けです。名古屋市外は Zoom を中心に対応します。'),
 ));
 $ld = array(
@@ -344,6 +393,11 @@ $demo = $app && !empty($app['demo_url']) && empty($x['no_demo']) ? $app['demo_ur
   <?php endif; ?>
 
   <section class="d2-sec">
+    <h2>100万〜300万円かかっていた開発が、2日・10万円に</h2>
+    <?php echo kapp_2d_cost(); ?>
+  </section>
+
+  <section class="d2-sec">
     <h2>2日間の進め方</h2>
     <p style="font-size:14.5px;line-height:1.9;margin:0 0 12px">仕様書を先に固めるのではなく、バイブコーディングで開発します。AI に作らせた画面を御社のデータで動かし、「ここはこうしたい」をその場で AI に直させる、をくり返します。</p>
     <div class="d2-days">
@@ -361,6 +415,7 @@ $demo = $app && !empty($app['demo_url']) && empty($x['no_demo']) ? $app['demo_ur
       <div class="d2-card"><h3>置き場所</h3><p><?php echo kapp_h(isset($x['need_place']) ? $x['need_place'] : 'ホームページのレンタルサーバー（PHP 8.3）、いまお使いのサーバー、新しく用意する Linux のマシンのどれか。'); ?></p></div>
       <div class="d2-card"><h3>AI のアカウント</h3><p>Claude など、MCP に対応した AI の有料プラン。御社のアカウントでつなぐので、使い方が社内に残ります。</p></div>
     </div>
+    <p class="d2-note" style="margin-top:8px">データは1日目にお持ちください。置き場所（サーバー）と AI のアカウントのご契約は、2日目の前日までで間に合います。1日目は当社の AI と環境で開発するためです。</p>
   </section>
 
   <section class="d2-sec">
@@ -371,7 +426,11 @@ $demo = $app && !empty($app['demo_url']) && empty($x['no_demo']) ? $app['demo_ur
       <tr><th>含むもの</th><td><?php echo kapp_h($x['product']); ?> のソースコード一式（MIT ライセンス）、御社のデータと業務に合わせた設定と改修、使い方と直し方のお伝え</td></tr>
       <tr><th>含まないもの</th><td>サーバーの費用、AI の利用料、8時間を超える作業（事前にお見積りします）</td></tr>
       <tr><th>対象</th><td>愛知県内の会社さま（名古屋市外は Zoom を中心に）</td></tr>
+      <tr><th>ご請求</th><td>1日目に請求書をお渡しします</td></tr>
+      <tr><th>お支払い</th><td>2日目の前日までにお願いします</td></tr>
     </table>
+    <h3 style="font-size:16px;margin:18px 0 10px">お支払いとご準備の時期</h3>
+    <?php echo kapp_2d_timing(); ?>
   </section>
 
   <section class="d2-sec d2-faq">
