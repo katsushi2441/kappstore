@@ -14,7 +14,7 @@ OUT = ROOT / 'public' / 'assets' / 'og' / 'ai-2days.png'
 b64 = lambda p, t: f'data:image/{t};base64,' + base64.b64encode(pathlib.Path(p).read_bytes()).decode()
 MASCOT = b64('/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png', 'png')
 BTM = b64('/home/kojima/work/kurage_web/images/bittensorman.webp', 'webp')
-CHIPS = ['BIツール', '受発注システム', 'AI-OCR', '見積管理', 'AI議事録', 'AIチャットボット', '勤怠管理', '顧客管理', 'AIタスク管理']
+CHIPS = ['BIツール', '受発注システム', 'AI-OCR', '見積管理', 'AI議事録', 'AIチャットボット', '勤怠管理', '顧客管理', 'AIタスク管理', 'LINE CRM']
 
 HTML = """<html><head><meta charset="utf-8"><style>
 *{margin:0;box-sizing:border-box}
