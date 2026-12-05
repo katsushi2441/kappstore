@@ -1,0 +1,118 @@
+{
+ "id": "ai-2days-hoikuen-pv-40s",
+ "name": "2日シリーズ第41弾 保育士の配置基準チェック（Kurage 勤怠 保育園版）40秒PV",
+ "width": 1920,
+ "height": 1080,
+ "narration": {
+  "reading": "保育士の配置基準、毎日、紙と頭で数えていませんか。クラゲ勤怠、保育園版は、顔で出勤と退勤を記録した、勤怠から、クラスごとの子どもの数に対して、保育士が足りているかを、十五分ごとに判定し、シフトの予定の段階で、足りなくなる時間を知らせます。この仕組みを、エンジニアと一緒に、二日で、保育園に合わせます。ソースコードごと、保育園に残ります。",
+  "delay": 1.0,
+  "must_hear": [
+   "配置基準",
+   "十五分"
+  ],
+  "file": "/home/kojima/work/kappstore/ai2days/hoikuen/narration.wav"
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-hoikuen-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "保育士の配置基準、紙と頭で数えていませんか",
+    "sub": "休憩・早番遅番・合同保育で追いきれない",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/hoikuen/caps/2d-haichi.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.06,
+   "origin": [
+    "40%",
+    "35%"
+   ],
+   "telop": {
+    "main": "配置基準を15分ごとに判定",
+    "sub": "Kurage 勤怠 保育園版"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/hoikuen/caps/2d-shift.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "30%",
+    "40%"
+   ],
+   "telop": {
+    "main": "シフトの予定で、不足を先に知る",
+    "sub": "早・中・遅・休を入れるだけ"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-hoikuen-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "顔打刻の勤怠から、そのまま判定",
+    "sub": "監査の記録も月次で残る",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/hoikuen/caps/2d-month.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "40%",
+    "30%"
+   ],
+   "telop": {
+    "main": "不足の日と時間帯を一覧に",
+    "sub": "クラスごとの充足率・CSV"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/hoikuen/caps/2d-ai.png",
+   "duration": 4.5,
+   "zoom_from": 1.05,
+   "zoom_to": 1.0,
+   "origin": [
+    "50%",
+    "30%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で園に",
+    "sub": "AI からも判定を読める・ソースコードごと園に残る"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "保育士の配置基準チェックを2日で\n— 2日シリーズ 第41弾",
+   "sub": "Kurage 勤怠 保育園版 のソースコード付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-hoikuen",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "保育士の配置基準、\n紙と頭で数えていませんか",
+  "sub": "配置基準チェックを2日で",
+  "badge": "2日シリーズ 第41弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-hoikuen-b-8s.mp4"
+ }
+}
