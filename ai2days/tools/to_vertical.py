@@ -16,5 +16,7 @@ for s in d["scenes"]:
 for s in d["scenes"]:
     if s["type"] == "endcard" and "を2日で\n— 2日シリーズ " in s.get("title", ""):   # 縦長は幅が狭いので「…を／2日で — 第N弾」
         s["title"] = s["title"].replace("を2日で\n— 2日シリーズ ", "を\n2日で — ")
+    elif s["type"] == "endcard" and "を自社サイトに2日で\n— 2日シリーズ " in s.get("title", ""):
+        s["title"] = s["title"].replace("を自社サイトに2日で\n— 2日シリーズ ", "を\n自社サイトに2日で — ")
 p.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 print(slug, "縦長:", [Path(s.get("file", "")).name for s in d["scenes"]])

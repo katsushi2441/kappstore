@@ -8,7 +8,7 @@
   "delay": 1.0,
   "must_hear": [
    "最低賃金",
-   "給与台帳"
+   "時給"
   ],
   "file": "/home/kojima/work/kappstore/ai2days/chingin/narration.wav"
  },
