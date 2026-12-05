@@ -1,0 +1,118 @@
+{
+ "id": "ai-2days-reserve-pv-40s",
+ "name": "2日シリーズ第18弾 予約システム（Kurage 予約・受付）40秒PV",
+ "width": 1920,
+ "height": 1080,
+ "narration": {
+  "reading": "電話の予約は紙の台帳、ネットの予約は別の画面。見比べながら空きを答えて、たまに予約が重なっていませんか。クラゲ、予約受付は、お客様がネットで予約でき、電話で受けた予約も、同じ台帳に入ります。同じ時間に、受けられる数を超えて予約が入ることはありません。電話で、明日の午後は空いていますか、と聞かれたら、エーアイに聞けば、空いている時間を答えます。この仕組みを、エンジニアと一緒に、二日で御社に合わせます。ソースコードごと、御社に残ります。",
+  "delay": 1.0,
+  "must_hear": [
+   "予約",
+   "台帳"
+  ],
+  "file": "/home/kojima/work/kappstore/ai2days/reserve/narration.wav"
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-reserve-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "電話は紙の台帳、ネットは別の画面",
+    "sub": "見比べながら空きを答えている",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/reserve/caps/2d-book.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.06,
+   "origin": [
+    "30%",
+    "40%"
+   ],
+   "telop": {
+    "main": "お客様はネットで4つの手順で予約",
+    "sub": "Kurage 予約・受付 — メニュー・日・時間・お名前"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/reserve/caps/2d-admin.png",
+   "duration": 6,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "60%",
+    "50%"
+   ],
+   "telop": {
+    "main": "電話予約も同じ台帳に",
+    "sub": "同じ時間に入れすぎない・ダブルブッキングなし"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-reserve-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "「明日の午後、空いてる？」はAIに",
+    "sub": "MCP で予約を読む（読むだけ）",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/reserve/caps/2d-ai.png",
+   "duration": 5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "35%",
+    "35%"
+   ],
+   "telop": {
+    "main": "空いている時間を、その場で",
+    "sub": "メールとキャンセルURLはAIに渡さない"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/reserve/caps/2d-admin.png",
+   "duration": 4.5,
+   "zoom_from": 1.05,
+   "zoom_to": 1.0,
+   "origin": [
+    "50%",
+    "30%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で御社に",
+    "sub": "月額・手数料なし・ソースコードごと御社に残る"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "予約システムを2日で\n— 2日シリーズ 第18弾",
+   "sub": "Kurage 予約・受付のソースコード付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-reserve",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "電話の予約と\nネットの予約を1つに",
+  "sub": "予約システムを2日で御社に — 空きはAIに",
+  "badge": "2日シリーズ 第18弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-reserve-b-8s.mp4"
+ }
+}
