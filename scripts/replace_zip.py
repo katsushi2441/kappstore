@@ -50,13 +50,19 @@ def main():
     rec = next((a for a in apps if a.get("id") == app_id), None)
     if not rec:
         sys.exit("台帳にありません: " + app_id)
-    old = get(ftp, REMOTE + "/files/" + rec["file"])
+    try:
+        old = get(ftp, REMOTE + "/files/" + rec["file"])
+    except ftplib.error_perm as ex:
+        # 配布ファイルがサーバーに無い（購入者がダウンロードできない状態）。同じ名前で置き直して直す（2026-12-05 kreserve で実際にあった）
+        print("  ！旧 zip がサーバーにありません:", ex)
+        old = b""
 
     stamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
     bdir = os.path.join(HERE, "..", "outputs", f"replace_{app_id}_{stamp}")
     os.makedirs(bdir, exist_ok=True)
     open(os.path.join(bdir, "apps.json"), "wb").write(raw)
-    open(os.path.join(bdir, rec["filename"]), "wb").write(old)
+    if old:
+        open(os.path.join(bdir, rec["filename"]), "wb").write(old)
 
     print(f"{rec['name']}\n  旧: {rec['filename']} {len(old)}B（台帳 {rec['filesize']}B）\n  新: {os.path.basename(zpath)} {len(new)}B")
     print("  退避:", os.path.relpath(bdir, os.path.join(HERE, "..")))
