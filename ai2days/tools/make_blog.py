@@ -31,17 +31,18 @@ if b.get("video"):
           f'  <video src="https://kurage.exbridge.jp/pv/ai-2days-{slug}-pv-40s.mp4" poster="https://kurage.exbridge.jp/pv/ai-2days-{slug}-pv-poster.jpg" controls playsinline preload="metadata" style="display:block;width:100%;height:auto"></video>',
           "</div>", "", f"第{no}弾の紹介動画です（音声が出ます）。", ""]
 L += ["## こんなことで困っていませんか", ""] + [f"**{t}。** {d}\n" for t, d in ep["pains"]]
-L += ["## 2日で持ち帰るもの", "", f"土台にするのは、当社の [{prod}](https://kappstore.exbridge.jp/app.php?id={ep['app']}{ref}) です。{b['base_note']}", ""]
+# OSS をカスタマイズする回（第51弾 leantime〜・2026-12-06）は当社の製品ではないので、base_line・ai_heading・need_ai を blog.json で上書きする（need_ai が "" なら AI のアカウントの行を出さない）
+L += ["## 2日で持ち帰るもの", "", b.get("base_line", f"土台にするのは、当社の [{prod}](https://kappstore.exbridge.jp/app.php?id={ep['app']}{ref}) です。") + b['base_note'], ""]
 L += [f"{i}. **{t}**：{d}" for i, (t, d) in enumerate(ep["gets"], 1)] + ["", f"## {prod} の画面", "", b["demo"], ""]
 for img, t, d in ep["shots"]:
     fn = os.path.basename(img); shutil.copy(os.path.join(PUB, img), os.path.join(A, fn))
     L += [f"![{prod}の{t}。{d.split('。')[0]}。](assets/{adir}/{fn})", "", f"**{t}**：{d}", ""]
-L += ["## AI から使えるところまで作る", ""] + [p + "\n" for p in b["ai"]]
+L += [f"## {b.get('ai_heading', 'AI から使えるところまで作る')}", ""] + [p + "\n" for p in b["ai"]]
 L += ["## 2日間の進め方", "", "仕様書を先に固めるのではなく、バイブコーディングで開発します。エンジニアが AI に指示を出し、AI に作らせた設定や画面を御社のデータで動かして、「ここはこうしたい」をその場で直していきます。持ち帰って作らないので、どう作ったかが全部見えます。", ""]
 for d, t, x in ep["days"]:
     L += [f"### {d}　{t}", "", x, ""]
 L += ["## 用意していただくもの", "", f"- **データ**：{ep['need_data']}", f"- **置き場所**：{ep.get('need_place', 'ホームページのレンタルサーバー（PHP 8.3）、いまお使いのサーバー、新しく用意する Linux のマシンのどれか。')}",
-      "- **AI のアカウント**：Claude など、MCP に対応した AI の有料プラン。御社のアカウントでつなぐので、使い方が社内に残ります。", "",
+      *([] if b.get("need_ai") == "" else [b.get("need_ai", "- **AI のアカウント**：Claude など、MCP に対応した AI の有料プラン。御社のアカウントでつなぐので、使い方が社内に残ります。")]), "",
       f"対象は愛知県内の会社さまです（名古屋市外は Zoom を中心に対応）。料金と、2日で持ち帰るものの細かい中身は、[第{no}弾のページ]({page})に書いています。", "", "## よくある質問", ""]
 for qq, a in ep["faq"] + b.get("extra_faq", []) + [["バイブコーディングで開発するとは、どういうことですか？", "AI に指示を出してプログラムを書かせ、動く画面を見ながらその場で直していく開発のしかたです。エンジニアが御社と一緒に画面を見ながら AI に指示を出すので、仕様書を先に固めなくても、御社の業務に合った形にその場で近づけられます。"]]:
     L += [f"### {qq}", "", a, ""]

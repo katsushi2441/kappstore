@@ -1,0 +1,118 @@
+{
+ "id": "ai-2days-leantime-pv-40s",
+ "name": "2日シリーズ第51弾 Leantimeの日本語導入・カスタマイズ 40秒PV 縦長（ショート兼用）",
+ "width": 1080,
+ "height": 1920,
+ "narration": {
+  "reading": "案件の工程表を、エクセルで追いかけていませんか。プロジェクト管理のオープンソース、リーンタイムを、日本語にして、御社のサーバーに置きます。部署と案件の分け方、今の工程表からの移行、優先度の言葉や、ほかのシステムとの連携まで、御社の要件に合わせて直します。エンジニアと一緒に、二日で、使える形にします。",
+  "delay": 1.0,
+  "must_hear": [
+   "工程表",
+   "日本語"
+  ],
+  "file": "/home/kojima/work/kappstore/ai2days/leantime/narration.wav"
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-leantime-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "案件の工程表、Excelで追いかけていませんか",
+    "sub": "誰が何をいつまでに、が開くたびに分からない",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/leantime/caps/sp-kanban.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "Leantimeを日本語で御社のサーバーに",
+    "sub": "プロジェクト管理のオープンソース"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/leantime/caps/sp-milestone.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "部署・案件・役割を御社の体制に",
+    "sub": "マイルストーンと担当・期限"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-leantime-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "御社の要件に合わせて直す",
+    "sub": "優先度の言葉・画面・ほかのシステムとの連携",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/leantime/caps/sp-csv.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "今の工程表からCSVで移行",
+    "sub": "Excel・Trello・Asana から"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/leantime/caps/sp-hub.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で使える形に",
+    "sub": "日本語導入キット付き・愛知県内"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "Leantimeのカスタマイズを\n2日で — 第51弾",
+   "sub": "Leantime 日本語導入キット付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-leantime",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "案件の工程表、\nExcelで追いかけていませんか",
+  "sub": "Leantimeのカスタマイズを2日で",
+  "badge": "2日シリーズ 第51弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-leantime-b-8s.mp4"
+ }
+}

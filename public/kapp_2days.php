@@ -22,11 +22,11 @@ $EPISODES = require __DIR__ . '/kapp_2days_episodes.php';   // 回の定義（ll
 $by = array(); foreach (kapp_apps_published() as $a) { $by[$a['id']] = $a; }
 
 /** 一緒につくる人と、土台のシステム（exbridge.jp/vibeblog/ の右上のプロフィール欄と同じ形・2026-12-03 ユーザー指示） */
-function kapp_2d_author($ref) {
+function kapp_2d_author($ref, $base = null) {   // $base: 土台が当社の製品でない回（OSS のカスタマイズ）は [名前, 下の行]
     $r = rawurlencode($ref);
     return '<aside class="d2-author" aria-label="一緒につくるエンジニア"><div class="d2-acards">'
         . '<a class="d2-acard" href="https://x.com/xb_bittensor" target="_blank" rel="noopener"><img src="https://kurage.exbridge.jp/images/bittensorman.webp" width="400" height="400" alt="BittensorMan（小嶋 篤）のアイコン" loading="eager"><span class="d2-arole">一緒につくるエンジニア</span><b>小嶋 篤</b><span class="d2-asub">BittensorMan ・ @xb_bittensor</span></a>'
-        . '<a class="d2-acard" href="https://kappstore.exbridge.jp/#ref=' . $r . '-author"><img class="d2-akg" src="https://kurage.exbridge.jp/images/kurage-mascot-cutout-300.webp" width="300" height="339" alt="Kurage のマスコットキャラクター" loading="eager"><span class="d2-arole">土台にするシステム</span><b>Kurage</b><span class="d2-asub">Kurage App Store</span></a>'
+        . '<a class="d2-acard" href="https://kappstore.exbridge.jp/#ref=' . $r . '-author"><img class="d2-akg" src="https://kurage.exbridge.jp/images/kurage-mascot-cutout-300.webp" width="300" height="339" alt="Kurage のマスコットキャラクター" loading="eager"><span class="d2-arole">土台にするシステム</span><b>' . kapp_h($base ? $base[0] : 'Kurage') . '</b><span class="d2-asub">' . kapp_h($base ? $base[1] : 'Kurage App Store') . '</span></a>'
         . '</div><p class="d2-abio">株式会社エクスブリッジ代表取締役。1995年から業務システムを作り、いまは名古屋で、AIを使って中小企業の業務システムを開発しています。当社の業務も、毎日 AI と一緒に回しています。</p>'
         . '<a class="d2-alink" href="https://kurage.exbridge.jp/#ref=' . $r . '-author">プロフィールと開発しているシステム<span>→</span></a>'
         . '<a class="d2-alink" href="https://exbridge.jp/profile.html#ref=' . $r . '-author">運営：株式会社エクスブリッジ（名古屋・2004年設立）<span>→</span></a></aside>';
@@ -261,7 +261,7 @@ if ($e === '') {
         <?php if ($app && !empty($app['image'])): ?><img src="<?php echo kapp_h('kapp_media/' . $app['image']); ?>" alt="<?php echo kapp_h($x['product']); ?>" loading="lazy"><?php endif; ?>
         <span class="d2-kicker" style="margin-bottom:6px">第<?php echo (int)$x['no']; ?>弾・<?php echo kapp_h($x['short']); ?></span>
         <h3><?php echo kapp_h($x['h1']); ?></h3>
-        <p><?php echo kapp_h($x['product']); ?> のソースコード付き</p>
+        <p><?php echo kapp_h(isset($x['src_line']) ? $x['src_line'] : $x['product'] . ' のソースコード付き'); ?></p>
       </a>
     <?php endforeach; ?>
     </div>
@@ -301,6 +301,7 @@ if ($e === '') {
 }
 
 // ---- 各回のページ ----
+// OSS をカスタマイズする回（第51弾 leantime から・2026-12-06）は、当社製品の MIT のソースではないので、src_line（「◯◯のソースコード付き」の代わり）と includes（料金表の「含むもの」）を回の定義で上書きする
 $x = $EPISODES[$e];
 $app = isset($by[$x['app']]) ? $by[$x['app']] : null;
 $canonical = $BASE . KAPP_2D_SLUG . '-' . $e;
@@ -319,7 +320,7 @@ $faq = array_merge($x['faq'], array(
 $ld = array(
     array('@context' => 'https://schema.org', '@type' => 'Service', 'name' => $x['title'], 'serviceType' => $x['short'], 'description' => $x['desc'], 'url' => $canonical,
           'provider' => $ld_org, 'areaServed' => array('@type' => 'AdministrativeArea', 'name' => '愛知県'),
-          'offers' => array('@type' => 'Offer', 'price' => '100000', 'priceCurrency' => 'JPY', 'description' => '税別。' . $PRICE_LINE . '。' . $x['product'] . ' のソースコード一式付き')),
+          'offers' => array('@type' => 'Offer', 'price' => '100000', 'priceCurrency' => 'JPY', 'description' => '税別。' . $PRICE_LINE . '。' . (isset($x['src_line']) ? $x['src_line'] : $x['product'] . ' のソースコード一式付き'))),
     array('@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => array(
         array('@type' => 'ListItem', 'position' => 1, 'name' => 'Kurage App Store', 'item' => $BASE),
         array('@type' => 'ListItem', 'position' => 2, 'name' => $series_name, 'item' => $BASE . KAPP_2D_SLUG),
@@ -349,7 +350,7 @@ $demo = $app && !empty($app['demo_url']) && empty($x['no_demo']) ? $app['demo_ur
     <p class="d2-vibe">2日間は、エンジニアが<b>バイブコーディング</b>で開発します。<?php echo kapp_h($x['product']); ?> を土台に、AI に指示を出しながら、動く画面を御社と一緒に見て、その場で直していきます。</p>
     <div class="d2-price">
       <div><small>時間</small><b>1日4時間×2日</b><small>計8時間</small></div>
-      <div><small>料金</small><b>100,000円</b><small>税別・<?php echo kapp_h($x['product']); ?> のソースコード付き</small></div>
+      <div><small>料金</small><b>100,000円</b><small>税別・<?php echo kapp_h(isset($x['src_line']) ? $x['src_line'] : $x['product'] . ' のソースコード付き'); ?></small></div>
       <div><small>対象</small><b>愛知県内</b><small>名古屋市外は Zoom を中心に</small></div>
     </div>
     <div class="d2-cta">
@@ -358,7 +359,7 @@ $demo = $app && !empty($app['demo_url']) && empty($x['no_demo']) ? $app['demo_ur
       <a class="sub" href="<?php echo kapp_h('app.php?id=' . $x['app'] . '#ref=kapp-' . $kind); ?>"><?php echo kapp_h($x['product']); ?> の製品ページ</a>
     </div>
     </div>
-    <?php echo kapp_2d_author('kapp-' . $kind); ?>
+    <?php echo kapp_2d_author('kapp-' . $kind, isset($x['base_card']) ? $x['base_card'] : null); ?>
   </section>
 
   <?php if (!empty($x['video'])): ?>
@@ -429,7 +430,7 @@ $demo = $app && !empty($app['demo_url']) && empty($x['no_demo']) ? $app['demo_ur
     <table class="d2-tbl">
       <tr><th>料金</th><td>100,000円（税別）</td></tr>
       <tr><th>時間</th><td>1日4時間×2日（計8時間）</td></tr>
-      <tr><th>含むもの</th><td><?php echo kapp_h($x['product']); ?> のソースコード一式（MIT ライセンス）、御社のデータと業務に合わせた設定と改修、使い方と直し方のお伝え</td></tr>
+      <tr><th>含むもの</th><td><?php echo kapp_h(isset($x['includes']) ? $x['includes'] : $x['product'] . ' のソースコード一式（MIT ライセンス）、御社のデータと業務に合わせた設定と改修、使い方と直し方のお伝え'); ?></td></tr>
       <tr><th>含まないもの</th><td>サーバーの費用、AI の利用料、8時間を超える作業（事前にお見積りします）</td></tr>
       <tr><th>対象</th><td>愛知県内の会社さま（名古屋市外は Zoom を中心に）</td></tr>
       <tr><th>ご請求</th><td>1日目に請求書をお渡しします</td></tr>
