@@ -60,6 +60,20 @@ $TOPICS = array(
 
 $data = @json_decode((string)@file_get_contents(__DIR__ . '/kapp_data/news.json'), true);
 $items = ($data && isset($data['items'])) ? $data['items'] : array();
+// 見出しに合う「2日でつくる」シリーズの回を1行（2026-12-06 ユーザー指示「ニュースに関連するものに２日でつくるシリーズのリンクを」）。
+// 語の表は kpayload/scripts/ai2days.ts の NEWS_TO_EPISODE を書き出した kapp_2days_news_rules.json（ここに語を書き写さない）。当たらなければ何も出さない
+function kn_2days_line($headline) {
+    static $rules = null; static $shown = array();   // 同じ回はページの中で最初の1回だけ（話題別のページで全部の見出しに同じ行が並ばないよう）
+    if ($rules === null) { $j = @file_get_contents(__DIR__ . '/kapp_2days_news_rules.json'); $rules = $j ? (json_decode($j, true) ?: array()) : array(); }
+    foreach ($rules as $r) {
+        if (@preg_match('/' . $r[0] . '/u', (string)$headline)) {
+            if (isset($shown[$r[1]])) { return ''; }
+            $shown[$r[1]] = true;
+            return '<div style="font-size:12.5px;margin-top:3px">2日でつくる：<a href="ai-2days-' . kapp_h($r[1]) . '#ref=kapp-news-2days-' . kapp_h($r[1]) . '" style="font-weight:700">' . kapp_h($r[3]) . 'を、エンジニアと一緒に2日で（第' . (int)$r[2] . '弾）</a></div>';
+        }
+    }
+    return '';
+}
 $by = array(); foreach (kapp_apps_published() as $a) { $by[$a['id']] = $a; }
 
 function kn_not_found() {
@@ -183,6 +197,7 @@ function kn_app_cards($ids, $by, $ref) {
       <div style="font-size:15px;font-weight:700;line-height:1.6;margin:3px 0"><?php if ($x['ex'] !== ''): ?><a href="<?php echo kapp_h($x['ex']); ?>"><?php echo kapp_h($x['headline']); ?></a><?php elseif ($x['url'] !== ''): ?><a href="<?php echo kapp_h($x['url']); ?>" target="_blank" rel="noopener nofollow"><?php echo kapp_h($x['headline']); ?></a><?php else: echo kapp_h($x['headline']); endif; ?></div>
       <?php if ($x['ex'] !== ''): ?><div style="font-size:12.5px;color:#5b6b70">関係する国会の記録つき<?php if ($x['url'] !== ''): ?>　／　<a href="<?php echo kapp_h($x['url']); ?>" target="_blank" rel="noopener nofollow">元の記事を読む（<?php echo kapp_h($x['source'] !== '' ? $x['source'] : '報道'); ?>）</a><?php endif; ?></div><?php endif; ?>
       <?php echo kapp_news_app_line(isset($x['apps']) ? $x['apps'] : array(), $by, 'news-item'); ?>
+      <?php echo kn_2days_line($x['headline']); ?>
     </article>
   <?php endforeach; ?>
   <?php if (!$list): ?><p class="empty-note">まだありません。</p><?php endif; ?>
