@@ -15,6 +15,10 @@ OUT = ROOT / 'public' / 'assets' / 'og'
 b64 = lambda p, t: f'data:image/{t};base64,' + base64.b64encode(pathlib.Path(p).read_bytes()).decode()
 MASCOT = b64('/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png', 'png')
 CHIPS = ['BIツール', '受発注', 'AI-OCR', '見積管理', 'AI議事録', 'チャットボット', '勤怠管理', '顧客管理', 'AIタスク管理', 'LINE CRM']
+# 回が増えたら（第11弾〜・2026-12-05）、チップは最初の10回のまま「ほか◯種類」を足す。回の数は回の定義ファイルから数える
+import re as _re
+N_EPISODES = len(_re.findall(r"'no' => \d+", (ROOT / 'public' / 'kapp_2days_episodes.php').read_text(encoding='utf-8')))
+MORE = f'<span>ほか{N_EPISODES - len(CHIPS)}種類</span>' if N_EPISODES > len(CHIPS) else ''   # スマホ版だけ（横長はボタンに数が出る）
 
 CSS = """*{margin:0;box-sizing:border-box}
 body{overflow:hidden;font-family:"Noto Sans CJK JP",sans-serif;position:relative;color:#fff;
@@ -47,7 +51,7 @@ body{{width:1200px;height:400px}}
 <div class="c h">AI業務システムを、<em>2日で</em>。</div>
 <div class="c s">これまで <s>100万〜300万円</s> かかっていた開発が、<b>1日4時間×2日・10万円（税別）</b></div>
 <div class="c chips">__CHIPS__</div>
-<div class="btn">10種類から選べる → ソースコード付き</div>
+<div class="btn">__N__種類から選べる → ソースコード付き</div>
 <img class="m" src="{MASCOT}"></body></html>"""
 
 SP = f"""<html><head><meta charset="utf-8"><style>{CSS}
@@ -62,7 +66,7 @@ body{{width:720px;height:600px}}
 <div class="c k">エンジニアと一緒に、目の前でつくる</div>
 <div class="c h">AI業務システムを<br><em>2日で</em>。</div>
 <div class="c s"><s>100万〜300万円</s> の開発が<br><b>2日・10万円（税別）</b>・ソースコード付き</div>
-<div class="c chips">__CHIPS__</div>
+<div class="c chips">__CHIPS____MORE__</div>
 <img class="m" src="{MASCOT}"></body></html>"""
 
 
@@ -73,7 +77,7 @@ def main():
         b = p.chromium.launch()
         for html, (w, hgt), name in ((WIDE, (1200, 400), 'ai-2days-banner.png'), (SP, (720, 600), 'ai-2days-banner-sp.png')):
             pg = b.new_page(viewport={'width': w, 'height': hgt})
-            pg.set_content(html.replace('__CHIPS__', chips))
+            pg.set_content(html.replace('__CHIPS__', chips).replace('__N__', str(N_EPISODES)).replace('__MORE__', MORE))
             pg.wait_for_timeout(300)
             pg.screenshot(path=str(OUT / name))
             print('→', OUT / name)

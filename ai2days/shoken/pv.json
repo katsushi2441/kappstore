@@ -1,0 +1,118 @@
+{
+ "id": "ai-2days-shoken-pv-40s",
+ "name": "2日シリーズ第15弾 商圏分析（Kurage 商圏分析）40秒PV",
+ "width": 1920,
+ "height": 1080,
+ "narration": {
+  "reading": "新しいお店の候補地。地図に円を描いて、統計の表を手で拾っていませんか。クラゲ、商圏分析は、住所を入れるだけで、道路に沿って歩いて十分、車で十分で届く範囲の、人口、世帯数、事業所の数を出します。候補地ごとに同じ物差しで、そのまま比べられます。エーアイに、この二つの候補地を比べて、と聞けば、実際の統計で答えます。この仕組みを、エンジニアと一緒に、二日で、御社のサーバーに用意します。ソースコードごと、御社に残ります。",
+  "delay": 1.0,
+  "must_hear": [
+   "候補地",
+   "人口"
+  ],
+  "file": "/home/kojima/work/kappstore/ai2days/shoken/narration.wav"
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-shoken-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "候補地のたび、地図と統計を手で？",
+    "sub": "円で描いた商圏は、実際の道とずれる",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/shoken/caps/2d-walk.png",
+   "duration": 7.0,
+   "zoom_from": 1.0,
+   "zoom_to": 1.06,
+   "origin": [
+    "40%",
+    "60%"
+   ],
+   "telop": {
+    "main": "住所ひとつで、徒歩10分圏の人口",
+    "sub": "Kurage 商圏分析 — 道路に沿った到達圏 × 国勢調査"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/shoken/caps/2d-car.png",
+   "duration": 5.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "60%",
+    "60%"
+   ],
+   "telop": {
+    "main": "車10分圏も、同じ物差しで",
+    "sub": "名古屋駅：人口 約20万人・昼間の働き手 約51万人"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/shoken/caps/2d-sakae.png",
+   "duration": 3.5,
+   "zoom_from": 1.02,
+   "zoom_to": 1.08,
+   "origin": [
+    "30%",
+    "60%"
+   ],
+   "telop": {
+    "main": "候補地どうしを、そのまま比べる",
+    "sub": "世帯数・事業所数・年齢構成"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-shoken-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "AIに聞けば、実際の統計で答える",
+    "sub": "「この2つの候補地を比べて」— MCP（読むだけ）",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/shoken/caps/2d-walk.png",
+   "duration": 6,
+   "zoom_from": 1.06,
+   "zoom_to": 1.0,
+   "origin": [
+    "70%",
+    "50%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で御社に",
+    "sub": "データの利用料も月額もなし・ソースコードごと御社に残る"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "商圏分析を2日で\n— 2日シリーズ 第15弾",
+   "sub": "Kurage 商圏分析のソースコード付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-shoken",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "候補地のたび、\n地図と統計を手で？",
+  "sub": "商圏分析を2日で御社に — 徒歩10分圏の人口",
+  "badge": "2日シリーズ 第15弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-shoken-b-8s.mp4"
+ }
+}

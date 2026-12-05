@@ -1,0 +1,25 @@
+<html><head><meta charset="utf-8"><style>body{margin:0;background:#1e1f24;font-family:"Noto Sans Mono CJK JP",monospace;color:#e6e6e6}
+.win{margin:40px auto 0;width:1240px;background:#1a1b20;border:1px solid #3a3b42;border-radius:14px;overflow:hidden}
+.bar{height:38px;background:#2a2b31;display:flex;align-items:center;padding:0 16px;gap:8px;color:#9aa0aa;font-size:16px}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block}.body{padding:18px 30px;font-size:19px;line-height:1.5;white-space:pre-wrap}
+.c{color:#8fd3a0}.c:before{content:"$ ";color:#d97757}.r{color:#b7bcc6;margin:2px 0 12px}.ng{color:#ff8f8f}</style></head><body><div class="win"><div class="bar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span>&nbsp; 端末 — AI が叩くのと同じコマンド（デモの設定）</div><div class="body"><div class="c">php kdbagent.php select members --search スタンダード</div><div class="r">{
+    &quot;ok&quot;: true,
+    &quot;table&quot;: &quot;members&quot;,
+    &quot;count&quot;: 2,
+    &quot;rows&quot;: [
+        {
+            &quot;id&quot;: 3,
+            &quot;name&quot;: &quot;鈴木一郎&quot;,
+            &quot;email&quot;: &quot;ichiro@example.jp&quot;,
+            &quot;plan&quot;: &quot;スタンダード&quot;,
+            &quot;joined&quot;: &quot;2026-07-02&quot;,
+            &quot;note&quot;: &quot;要フォロー&quot;
+        },
+        {
+    …</div><div class="c">php kdbagent.php delete members --id 1</div><div class="r ng">{
+    &quot;ok&quot;: false,
+    &quot;error&quot;: &quot;この表は削除が許可されていません&quot;
+}</div><div class="c">php kdbagent.php update inventory --id 1 --set qty=12</div><div class="r">{
+    &quot;ok&quot;: true,
+    &quot;updated&quot;: 1
+}</div></div></div></body></html>

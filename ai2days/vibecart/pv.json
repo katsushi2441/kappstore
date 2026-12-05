@@ -1,0 +1,118 @@
+{
+ "id": "ai-2days-vibecart-pv-40s",
+ "name": "2日シリーズ第13弾 ECサイト構築（Kurage Vibe-Cart）40秒PV",
+ "width": 1920,
+ "height": 1080,
+ "narration": {
+  "reading": "モールの手数料と、ネットショップの毎月の料金。注文のたびのメールと、入金の確認。手作業で回していませんか。クラゲ、バイブカートは、商品、受注、在庫、納品書や請求書まで入った、自社のネットショップです。受注、入金、発送の進み具合と、それぞれのメールが、一つの画面で回ります。エーアイに、今日まだ発送していない注文は、と聞けば、受注を調べて答えます。この仕組みを、エンジニアと一緒に、二日で、御社のレンタルサーバーに立ち上げます。ソースコードごと、御社に残ります。",
+  "delay": 1.0,
+  "must_hear": [
+   "ネットショップ",
+   "受注"
+  ],
+  "file": "/home/kojima/work/kappstore/ai2days/vibecart/narration.wav"
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-vibecart-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "手数料と月額、注文のたびの手作業",
+    "sub": "お礼・振込先・発送のメールを1通ずつ",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/vibecart/caps/2d-shop.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.06,
+   "origin": [
+    "50%",
+    "30%"
+   ],
+   "telop": {
+    "main": "自社のネットショップを、自社のサーバーに",
+    "sub": "Kurage Vibe-Cart — 当社の通販サイト X-Direct もこれで動く"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/vibecart/caps/2d-orders.png",
+   "duration": 6.0,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "70%",
+    "70%"
+   ],
+   "telop": {
+    "main": "受注・入金・発送とメールが1画面で",
+    "sub": "チェックした注文にまとめてメール（画面の注文は架空）"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/vibecart/caps/2d-products.png",
+   "duration": 3.5,
+   "zoom_from": 1.02,
+   "zoom_to": 1.08,
+   "origin": [
+    "40%",
+    "40%"
+   ],
+   "telop": {
+    "main": "商品の登録も、価格の一括改定も",
+    "sub": "在庫・納品書・請求書の PDF まで入っている"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-vibecart-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "AIに聞けば、受注を調べて答える",
+    "sub": "「今日まだ発送していない注文は？」— MCP",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/vibecart/caps/2d-price.png",
+   "duration": 6,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "30%",
+    "30%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で御社に",
+    "sub": "モールの手数料も月額もなし・ソースコードごと御社に残る"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "ECサイト構築を2日で\n— 2日シリーズ 第13弾",
+   "sub": "Kurage Vibe-Cart のソースコード付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-vibecart",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "手数料と月額、\n注文のたびの手作業",
+  "sub": "ECサイト構築を2日で御社に — 自社のネットショップ",
+  "badge": "2日シリーズ 第13弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-vibecart-b-8s.mp4"
+ }
+}

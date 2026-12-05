@@ -1,0 +1,118 @@
+{
+ "id": "ai-2days-dbagent-pv-40s",
+ "name": "2日シリーズ第14弾 会員管理（Kurage DB Agent）40秒PV",
+ "width": 1920,
+ "height": 1080,
+ "narration": {
+  "reading": "会員や在庫の台帳を、共有フォルダのエクセルで管理していませんか。誰かがファイルを開いていると書き込めず、どれが最新かも分かりません。クラゲ、ディービーエージェントは、台帳をデータベースに移し、見せる列と、追加、更新、削除をしてよいかを、表ごとに決めた画面にします。同じ決まりが、エーアイにも効きます。要フォローの会員は、と頼んでも、決めた範囲の外には触れません。この仕組みを、エンジニアと一緒に、二日で、御社の台帳に合わせます。ソースコードごと、御社に残ります。",
+  "delay": 1.0,
+  "must_hear": [
+   "台帳",
+   "範囲"
+  ],
+  "file": "/home/kojima/work/kappstore/ai2days/dbagent/narration.wav"
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-dbagent-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "台帳のExcel、どれが最新？",
+    "sub": "開いていると書き込めず、コピーが増えていく",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/dbagent/caps/2d-members.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.06,
+   "origin": [
+    "40%",
+    "40%"
+   ],
+   "telop": {
+    "main": "台帳を、見せる範囲を決めた画面に",
+    "sub": "Kurage DB Agent — 見せる列・直せる列を表ごとに"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/dbagent/caps/2d-edit.png",
+   "duration": 5.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "40%",
+    "80%"
+   ],
+   "telop": {
+    "main": "直してよい列だけを編集",
+    "sub": "誰が・いつ・何を変えたかを記録"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/dbagent/caps/2d-term.png",
+   "duration": 4.0,
+   "zoom_from": 1.02,
+   "zoom_to": 1.08,
+   "origin": [
+    "40%",
+    "70%"
+   ],
+   "telop": {
+    "main": "AIにも同じ決まりが効く",
+    "sub": "削除を許していない表は「許可されていません」"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-dbagent-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "AIに頼んでも、範囲の外には触れない",
+    "sub": "「要フォローの会員は？」— MCP で読み書き",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/dbagent/caps/2d-inventory.png",
+   "duration": 6,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "40%",
+    "40%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で御社に",
+    "sub": "ソースコードごと御社に残る"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "会員管理システムを2日で\n— 2日シリーズ 第14弾",
+   "sub": "Kurage DB Agent のソースコード付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-dbagent",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "台帳のExcel、\nどれが最新？",
+  "sub": "会員管理システムを2日で御社に — AIも使える台帳",
+  "badge": "2日シリーズ 第14弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-dbagent-b-8s.mp4"
+ }
+}

@@ -1,0 +1,118 @@
+{
+ "id": "ai-2days-memo-pv-40s",
+ "name": "2日シリーズ第12弾 共有メモ（Kurage Memo）40秒PV",
+ "width": 1920,
+ "height": 1080,
+ "narration": {
+  "reading": "あのメモ、どこに書いたっけ。ふせん、ノート、スマホに散らばった仕事のメモを、探していませんか。クラゲ、メモは、社内のメモを、御社のサーバーの一か所にまとめます。書いた端から自動で保存され、上の検索欄で、すぐに見つかります。メモのアドレスをエーアイに貼れば、中身を読んで、返信の下書きを作ります。メモに登録して、と頼めば、新しいメモになります。この仕組みを、エンジニアと一緒に、二日で、御社に合わせます。ソースコードごと、御社に残ります。",
+  "delay": 1.0,
+  "must_hear": [
+   "メモ",
+   "検索"
+  ],
+  "file": "/home/kojima/work/kappstore/ai2days/memo/narration.wav"
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-memo-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "あのメモ、どこに書いたっけ？",
+    "sub": "付箋・ノート・スマホに散らばった仕事のメモ",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/memo/caps/01-list.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.06,
+   "origin": [
+    "20%",
+    "35%"
+   ],
+   "telop": {
+    "main": "社内のメモを、自社サーバーの1か所に",
+    "sub": "Kurage Memo — 1行目が題名・自動で保存"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/memo/caps/02-url.png",
+   "duration": 5.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "50%",
+    "20%"
+   ],
+   "telop": {
+    "main": "上の検索欄で、すぐ見つかる",
+    "sub": "開いたメモには、決まったURLが付く"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/memo/caps/03-ai-get.png",
+   "duration": 4.0,
+   "zoom_from": 1.02,
+   "zoom_to": 1.08,
+   "origin": [
+    "40%",
+    "35%"
+   ],
+   "telop": {
+    "main": "URLをAIに貼れば、読んで返信案",
+    "sub": "MCP でメモを読み書き"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-memo-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "「メモに登録して」で、新しいメモに",
+    "sub": "AIからの削除は既定でできない",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/memo/caps/05-created.png",
+   "duration": 6,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "60%",
+    "40%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で御社に",
+    "sub": "部署で使う置き場も足す・ソースコードごと御社に残る"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "共有メモを2日で\n— 2日シリーズ 第12弾",
+   "sub": "Kurage Memo のソースコード付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-memo",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "あのメモ、\nどこに書いたっけ？",
+  "sub": "共有メモを2日で御社に — AIが読み書き",
+  "badge": "2日シリーズ 第12弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-memo-b-8s.mp4"
+ }
+}

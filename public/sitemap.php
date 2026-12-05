@@ -52,7 +52,8 @@ if ($sd && !empty($sd['items'])) {
     }
 }
 // 「2日(8時間)でエンジニアと一緒につくる AI業務システム」シリーズ（2026-12-03）。回を足したら配列にも足す
-foreach (array('ai-2days', 'ai-2days-bi', 'ai-2days-weborder', 'ai-2days-ocr', 'ai-2days-orderdesk', 'ai-2days-aimom', 'ai-2days-chatbot', 'ai-2days-kintai', 'ai-2days-crm', 'ai-2days-mail', 'ai-2days-line') as $su) {
+// 回の一覧は kapp_2days_episodes.php から作る（2026-12-05 第11弾から。手で足し忘れない）
+foreach (array_merge(array('ai-2days'), array_map(function ($k) { return 'ai-2days-' . $k; }, array_keys(require __DIR__ . '/kapp_2days_episodes.php'))) as $su) {
     echo "  <url><loc>{$base}{$su}</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>\n";
 }
 echo '</urlset>';

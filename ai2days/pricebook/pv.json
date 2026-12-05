@@ -1,0 +1,118 @@
+{
+ "id": "ai-2days-pricebook-pv-40s",
+ "name": "2日シリーズ第11弾 価格管理（Kurage Price Book）40秒PV",
+ "width": 1920,
+ "height": 1080,
+ "narration": {
+  "reading": "メーカーから新しい価格表が届くたび、値段をひとつずつ見直していませんか。クラゲ、プライスブックは、価格表を取り込み、メーカーごとに決めた計算の式と、いま売っている値段を突き合わせます。式より安い値段、定価を超えた値段、価格表から消えた品が、見直したほうがいい商品として並びます。エーアイに、この商品の値付けは合っている、と聞けば、価格表と式を調べて答えます。値段を変えるのは、人が承認したときだけです。この仕組みを、エンジニアと一緒に、二日で、御社の価格表に合わせます。ソースコードごと、御社に残ります。",
+  "delay": 1.0,
+  "must_hear": [
+   "価格表",
+   "値付け"
+  ],
+  "file": "/home/kojima/work/kappstore/ai2days/pricebook/narration.wav"
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-pricebook-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "価格改定のたび、売価を1行ずつ？",
+    "sub": "メーカーごとに掛け率も丸め方も違う",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/pricebook/caps/2d-makers.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.06,
+   "origin": [
+    "35%",
+    "40%"
+   ],
+   "telop": {
+    "main": "メーカーごとの売価の式で点検",
+    "sub": "Kurage Price Book — 売価＝仕切×掛ける数＋足す額"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/pricebook/caps/2d-proposals.png",
+   "duration": 6.0,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "55%",
+    "40%"
+   ],
+   "telop": {
+    "main": "直すべき売価が、案として並ぶ",
+    "sub": "式より安い・定価超え・価格表から消えた品"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/pricebook/caps/2d-dashboard.png",
+   "duration": 3.5,
+   "zoom_from": 1.02,
+   "zoom_to": 1.08,
+   "origin": [
+    "50%",
+    "50%"
+   ],
+   "telop": {
+    "main": "どこから手を付けるか一目で",
+    "sub": "承認を待つ案を、種類ごとに数える"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-pricebook-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "AIに聞けば、価格表と式を調べて答える",
+    "sub": "売価を変えるのは、人が承認したときだけ",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/pricebook/caps/2d-pricelist.png",
+   "duration": 6,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "30%",
+    "35%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で御社に",
+    "sub": "ソースコードごと御社に残る"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "価格管理を2日で\n— 2日シリーズ 第11弾",
+   "sub": "Kurage Price Book のソースコード付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-pricebook",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "価格改定のたび、\n売価を1行ずつ？",
+  "sub": "価格管理を2日で御社に — 掛け率の式で点検",
+  "badge": "2日シリーズ 第11弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-pricebook-b-8s.mp4"
+ }
+}

@@ -15,6 +15,10 @@ b64 = lambda p, t: f'data:image/{t};base64,' + base64.b64encode(pathlib.Path(p).
 MASCOT = b64('/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png', 'png')
 BTM = b64('/home/kojima/work/kurage_web/images/bittensorman.webp', 'webp')
 CHIPS = ['BIツール', '受発注システム', 'AI-OCR', '見積管理', 'AI議事録', 'AIチャットボット', '勤怠管理', '顧客管理', 'AIタスク管理', 'LINE CRM']
+# 回が増えたら（第11弾〜・2026-12-05）、チップは最初の10回のまま「ほか◯種類」を足す。回の数は回の定義ファイルから数える
+import re as _re
+N_EPISODES = len(_re.findall(r"'no' => \d+", (ROOT / 'public' / 'kapp_2days_episodes.php').read_text(encoding='utf-8')))
+
 
 HTML = """<html><head><meta charset="utf-8"><style>
 *{margin:0;box-sizing:border-box}
@@ -43,14 +47,14 @@ body{width:1200px;height:630px;overflow:hidden;font-family:"Noto Sans CJK JP",sa
 <div class="s">これまで <s>100万〜300万円</s> かかっていた開発が</div>
 <div class="s2">2日・10万円<small>（税別）</small>に</div>
 <div class="chips">__CHIPS__</div>
-<div class="u">kappstore.exbridge.jp/ai-2days</div>
+<div class="u">kappstore.exbridge.jp/ai-2days　<b style="color:#0a5f58">全__N__種類から選べる</b></div>
 <img class="p" src="__BTM__"><div class="pl">一緒につくる<br>エンジニア</div>
 <img class="m" src="__M__"></body></html>"""
 
 
 def main():
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    html = (HTML.replace('__CHIPS__', ''.join(f'<span>{c}</span>' for c in CHIPS))
+    html = (HTML.replace('__N__', str(N_EPISODES)).replace('__CHIPS__', ''.join(f'<span>{c}</span>' for c in CHIPS))
             .replace('__BTM__', BTM).replace('__M__', MASCOT))
     with sync_playwright() as p:
         b = p.chromium.launch()
