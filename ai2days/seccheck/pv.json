@@ -1,0 +1,118 @@
+{
+ "id": "ai-2days-seccheck-pv-40s",
+ "name": "2日シリーズ第29弾 ホームページの守りの診断（Kurage Security Check）40秒PV",
+ "width": 1920,
+ "height": 1080,
+ "narration": {
+  "reading": "自社のホームページ、外からどう見えているか、分かりますか。クラゲ、セキュリティチェックは、ユーアールエルを入れるだけで、証明書の期限や、古いピーエイチピー、ワードプレスなど、外から見える守りの弱さを調べ、直し方を重い順に並べます。攻撃に近い検査はしません。診断書にまとめて、お客様への説明にも使えます。この仕組みを、エンジニアと一緒に、二日で、御社に合わせます。ソースコードごと、御社に残ります。",
+  "delay": 1.0,
+  "must_hear": [
+   "証明書",
+   "診断書"
+  ],
+  "file": "/home/kojima/work/kappstore/ai2days/seccheck/narration.wav"
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-seccheck-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "自社のサイト、外からどう見える？",
+    "sub": "証明書の期限も、PHPの版も分からない",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/seccheck/caps/2d-top.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.06,
+   "origin": [
+    "40%",
+    "35%"
+   ],
+   "telop": {
+    "main": "URLを入れるだけで診断",
+    "sub": "Kurage Security Check"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/seccheck/caps/2d-result.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "30%",
+    "40%"
+   ],
+   "telop": {
+    "main": "4つの分野で点数に",
+    "sub": "暗号化・守りの指示・古い部品・入力欄"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-seccheck-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "診断書で、お客様に説明",
+    "sub": "攻撃に近い検査はしない",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/seccheck/caps/2d-findings.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "40%",
+    "30%"
+   ],
+   "telop": {
+    "main": "直すことを重い順に",
+    "sub": "見えた値と直し方つき"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/seccheck/caps/2d-ai.png",
+   "duration": 4.5,
+   "zoom_from": 1.05,
+   "zoom_to": 1.0,
+   "origin": [
+    "50%",
+    "30%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で御社に",
+    "sub": "診断の回数ごとの料金なし・ソースコードごと御社に残る"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "脆弱性診断を2日で\n— 2日シリーズ 第29弾",
+   "sub": "Kurage Security Check のソースコード付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-seccheck",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "自社のサイト、\n外からどう見える？",
+  "sub": "ホームページの守りの診断を2日で御社に",
+  "badge": "2日シリーズ 第29弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-seccheck-b-8s.mp4"
+ }
+}
