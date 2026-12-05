@@ -1,0 +1,118 @@
+{
+ "id": "ai-2days-adcheck-pv-40s",
+ "name": "2日シリーズ第39弾 広告表現チェック（Kurage 広告表現チェック）40秒PV",
+ "width": 1920,
+ "height": 1080,
+ "narration": {
+  "reading": "ホームページの、地域ナンバーワンや、業界最安の表示、根拠を説明できますか。クラゲ、広告表現チェックは、URLを入れるだけで、サイトを見て回り、確かめたほうがよい表現を、景品表示法や、業種の決まりに照らして、根拠と直し方つきで一覧にします。判定は決まりだけで行います。この仕組みを、エンジニアと一緒に、二日で、御社に合わせます。",
+  "delay": 1.0,
+  "must_hear": [
+   "景品表示法",
+   "根拠"
+  ],
+  "file": "/home/kojima/work/kappstore/ai2days/adcheck/narration.wav"
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-adcheck-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "「No.1」「最安」の根拠、説明できますか",
+    "sub": "注記が無いと不当表示を問われることも",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/adcheck/caps/2d-result.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.06,
+   "origin": [
+    "40%",
+    "35%"
+   ],
+   "telop": {
+    "main": "URL を入れるだけで点検",
+    "sub": "Kurage 広告表現チェック"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/adcheck/caps/2d-detail.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "30%",
+    "40%"
+   ],
+   "telop": {
+    "main": "根拠と直し方つきで一覧に",
+    "sub": "景品表示法・特定商取引法・業種の許可"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-adcheck-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "判定は決まりだけ",
+    "sub": "同じサイトなら、いつでも同じ結果",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/adcheck/caps/2d-top.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "40%",
+    "30%"
+   ],
+   "telop": {
+    "main": "業種を自動で判定",
+    "sub": "業種の決まりはファイルを足して増やせる"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/adcheck/caps/2d-ai.png",
+   "duration": 4.5,
+   "zoom_from": 1.05,
+   "zoom_to": 1.0,
+   "origin": [
+    "50%",
+    "30%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で御社に",
+    "sub": "AI からも点検を呼べる・ソースコードごと御社に残る"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "広告表現チェックを2日で\n— 2日シリーズ 第39弾",
+   "sub": "Kurage 広告表現チェック のソースコード付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-adcheck",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "「No.1」「最安」の根拠、\n説明できますか",
+  "sub": "広告表現チェックを2日で",
+  "badge": "2日シリーズ 第39弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-adcheck-b-8s.mp4"
+ }
+}
