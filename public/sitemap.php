@@ -53,7 +53,12 @@ if ($sd && !empty($sd['items'])) {
 }
 // 「2日(8時間)でエンジニアと一緒につくる AI業務システム」シリーズ（2026-12-03）。回を足したら配列にも足す
 // 回の一覧は kapp_2days_episodes.php から作る（2026-12-05 第11弾から。手で足し忘れない）
-foreach (array_merge(array('ai-2days'), array_map(function ($k) { return 'ai-2days-' . $k; }, array_keys(require __DIR__ . '/kapp_2days_episodes.php'))) as $su) {
-    echo "  <url><loc>{$base}{$su}</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>\n";
+// lastmod は回ごとの実際の更新日: 回の画像フォルダ（assets/2days/<回>/）の中でいちばん新しいファイルの日付（2026-12-06〜。一律の日付をやめた）
+$d2_eps = require __DIR__ . '/kapp_2days_episodes.php'; $d2_all = '2026-12-03';
+$d2_mod = function ($k) { $t = 0; foreach (glob(__DIR__ . '/assets/2days/' . $k . '/*') ?: array() as $f) { $t = max($t, (int)@filemtime($f)); } return $t ? date('Y-m-d', $t) : '2026-12-03'; };
+$d2_rows = array();
+foreach (array_keys($d2_eps) as $k) { $m = $d2_mod($k); if (!empty($d2_eps[$k]['video']['date']) && $d2_eps[$k]['video']['date'] > $m) { $m = $d2_eps[$k]['video']['date']; } $d2_rows['ai-2days-' . $k] = $m; if ($m > $d2_all) { $d2_all = $m; } }
+foreach (array('ai-2days' => $d2_all) + $d2_rows as $su => $m) {
+    echo "  <url><loc>{$base}{$su}</loc><lastmod>{$m}</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>\n";
 }
 echo '</urlset>';

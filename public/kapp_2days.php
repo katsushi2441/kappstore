@@ -328,6 +328,12 @@ $ld = array(
         return array('@type' => 'Question', 'name' => $qa[0], 'acceptedAnswer' => array('@type' => 'Answer', 'text' => $qa[1]));
     }, $faq)),
 );
+// 紹介動画（PV）があれば VideoObject（動画検索に出す・2026-12-06）。日付は kpv 台帳の登録日
+if (!empty($x['video']['date'])) {
+    $ld[] = array('@context' => 'https://schema.org', '@type' => 'VideoObject', 'name' => $x['video']['label'], 'description' => isset($x['seo_desc']) ? $x['seo_desc'] : $x['desc'],
+        'thumbnailUrl' => $x['video']['poster'], 'contentUrl' => $x['video']['src'], 'uploadDate' => $x['video']['date'] . 'T09:00:00+09:00',
+        'duration' => 'PT' . (int)(isset($x['video']['secs']) ? $x['video']['secs'] : 40) . 'S', 'inLanguage' => 'ja', 'publisher' => $ld_org);
+}
 kapp_head($title, isset($x['seo_desc']) ? $x['seo_desc'] : $x['desc'], $canonical, false, json_encode($ld, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), $app && !empty($app['image']) ? $BASE . 'kapp_media/' . $app['image'] : '');
 kapp_header($series_name, $logged_in, $user, $is_seller, $is_admin);
 echo $css;
