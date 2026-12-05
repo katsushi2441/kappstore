@@ -1,0 +1,4 @@
+mcp 29 1 0
+screen rows 29
+ok
+sp: ['sp-ai.png', 'sp-interview.png', 'sp-sheet.png', 'sp-top.png']
