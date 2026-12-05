@@ -1,0 +1,118 @@
+{
+ "id": "ai-2days-architect-pv-40s",
+ "name": "2日シリーズ第22弾 要件定義書（Kurage Architect）40秒PV",
+ "width": 1920,
+ "height": 1080,
+ "narration": {
+  "reading": "システムを頼みたいのに、何を作りたいかを、書いた資料が用意できない。打ち合わせを重ねても、見積もりがぶれていませんか。クラゲ、アーキテクトは、エーアイと会話するだけで、目的や、やりたいこと、使うデータまで整理して、要件定義書をつくります。まだ決まっていないことは、先に決めるものから順に並びます。会話は、社内に置いたエーアイで処理できます。この仕組みを、エンジニアと一緒に、二日で、御社に合わせます。ソースコードごと、御社に残ります。",
+  "delay": 1.0,
+  "must_hear": [
+   "要件定義書",
+   "会話"
+  ],
+  "file": "/home/kojima/work/kappstore/ai2days/architect/narration.wav"
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-architect-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "何を作りたいか、書けない",
+    "sub": "打ち合わせを重ねても、見積もりがぶれる",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/architect/caps/2d-chat.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.06,
+   "origin": [
+    "40%",
+    "35%"
+   ],
+   "telop": {
+    "main": "AIと会話して、要件定義書に",
+    "sub": "Kurage Architect"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/architect/caps/2d-questions.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "30%",
+    "40%"
+   ],
+   "telop": {
+    "main": "まだ決まっていないことが並ぶ",
+    "sub": "先に決めるものから順に"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-architect-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "会話は社内のAIで",
+    "sub": "考えているシステムの中身が社外に出ない",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/architect/caps/2d-ai.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "40%",
+    "30%"
+   ],
+   "telop": {
+    "main": "MCP で要件と未決事項を読む",
+    "sub": "AIは読むだけ・書き換えない"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/architect/caps/2d-chat.png",
+   "duration": 4.5,
+   "zoom_from": 1.05,
+   "zoom_to": 1.0,
+   "origin": [
+    "50%",
+    "30%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で御社に",
+    "sub": "設計の数ごとの料金なし・ソースコードごと御社に残る"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "要件定義書を2日で\n— 2日シリーズ 第22弾",
+   "sub": "Kurage Architect のソースコード付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-architect",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "何を作りたいか、\n書けない",
+  "sub": "要件定義書を2日で御社に — AIと会話で",
+  "badge": "2日シリーズ 第22弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-architect-b-8s.mp4"
+ }
+}
