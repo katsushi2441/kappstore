@@ -5,6 +5,7 @@ blog.json: file・date・title・title_aixsns・title_hatena・title_blogger・t
   base_note（「土台にするのは…」の後ろの文）・demo（デモの URL と入り方の文）・ai（「AI から使えるところまで作る」の段落の配列）・
   extra_faq（[問,答] の配列・回の FAQ の後ろに足す）・related（最後の段落）。PV ができたら video: true で動画を入れる。"""
 import json, os, shutil, subprocess, sys
+from pathlib import Path
 slug = sys.argv[1]
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUB = os.path.join(os.path.dirname(HERE), "public")
@@ -24,7 +25,9 @@ L += [p + "\n" for p in b["intro"]]
 L += [f"- [{ep['short']}を2日でつくる（第{no}弾のページ）]({page})",
       f"- [2日(8時間)でエンジニアと一緒につくる AI業務システム（シリーズの一覧）](https://kappstore.exbridge.jp/ai-2days{ref})", ""]
 if b.get("video"):
-    L += ['<div style="width:100%;max-width:960px;margin:16px auto;border-radius:10px;overflow:hidden;background:#f6f5f0">',
+    _pv = json.loads((Path(__file__).resolve().parents[1] / slug / "pv.json").read_text(encoding="utf-8"))
+    _mw = "360px" if _pv.get("height", 0) > _pv.get("width", 1) else "960px"   # 縦長（12/5〜）は細く中央に
+    L += [f'<div style="width:100%;max-width:{_mw};margin:16px auto;border-radius:10px;overflow:hidden;background:#f6f5f0">',
           f'  <video src="https://kurage.exbridge.jp/pv/ai-2days-{slug}-pv-40s.mp4" poster="https://kurage.exbridge.jp/pv/ai-2days-{slug}-pv-poster.jpg" controls playsinline preload="metadata" style="display:block;width:100%;height:auto"></video>',
           "</div>", "", f"第{no}弾の紹介動画です（音声が出ます）。", ""]
 L += ["## こんなことで困っていませんか", ""] + [f"**{t}。** {d}\n" for t, d in ep["pains"]]
