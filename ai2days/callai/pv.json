@@ -1,0 +1,118 @@
+{
+ "id": "ai-2days-callai-pv-40s",
+ "name": "2日シリーズ第27弾 電話のAI分析（Kurage 通話AI分析）40秒PV",
+ "width": 1920,
+ "height": 1080,
+ "narration": {
+  "reading": "電話で断られた理由、担当にしか分からないままになっていませんか。クラゲ、通話エーアイ分析は、電話の文字起こしを毎朝読んで、注文が取れたか、断られたか、その理由と、電話で言えていないことをまとめます。折り返していない不在着信も、毎朝ラインで届きます。料金の目安を伝えたかどうかで、注文の取れ方がどれだけ違うのかも、数字で分かります。この仕組みを、エンジニアと一緒に、二日で、御社に合わせます。ソースコードごと、御社に残ります。",
+  "delay": 1.0,
+  "must_hear": [
+   "断られた",
+   "折り返し"
+  ],
+  "file": "/home/kojima/work/kappstore/ai2days/callai/narration.wav"
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-callai-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "断られた理由が、分からない",
+    "sub": "録音を全部聞く時間はない",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/callai/caps/2d-dashboard.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.06,
+   "origin": [
+    "40%",
+    "35%"
+   ],
+   "telop": {
+    "main": "電話の結果を、毎朝まとめる",
+    "sub": "Kurage 通話AI分析"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/callai/caps/2d-lost.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "30%",
+    "40%"
+   ],
+   "telop": {
+    "main": "失注の理由と、言えていないこと",
+    "sub": "言った電話と言わなかった電話の成約率"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-callai-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "折り返し漏れも、毎朝LINEへ",
+    "sub": "不在着信をそのままにしない",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/callai/caps/2d-call.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "40%",
+    "30%"
+   ],
+   "telop": {
+    "main": "判定は決まった言葉で",
+    "sub": "決め手になった言葉が残る"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/callai/caps/2d-ai.png",
+   "duration": 4.5,
+   "zoom_from": 1.05,
+   "zoom_to": 1.0,
+   "origin": [
+    "50%",
+    "30%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で御社に",
+    "sub": "件数ごとの料金なし・ソースコードごと御社に残る"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "電話のAI分析を2日で\n— 2日シリーズ 第27弾",
+   "sub": "Kurage 通話AI分析のソースコード付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-callai",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "断られた理由が、\n分からない",
+  "sub": "電話のAI分析を2日で御社に — 失注の理由と折り返し漏れ",
+  "badge": "2日シリーズ 第27弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-callai-b-8s.mp4"
+ }
+}
