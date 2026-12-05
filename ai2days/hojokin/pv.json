@@ -1,0 +1,118 @@
+{
+ "id": "ai-2days-hojokin-pv-40s",
+ "name": "2日シリーズ第35弾 補助金検索（Kurage 補助金ナビ）40秒PV",
+ "width": 1920,
+ "height": 1080,
+ "narration": {
+  "reading": "会社に合う補助金を探すたびに、いくつものサイトを見て回っていませんか。クラゲ、補助金ナビは、国の公開データを毎日取り込み、地域や業種、従業員の数を選ぶだけで、いま応募できる補助金を、地元のものから、締め切りの近い順に並べます。この仕組みを、エンジニアと一緒に、二日で、御社に合わせます。ソースコードごと、御社に残ります。",
+  "delay": 1.0,
+  "must_hear": [
+   "補助金",
+   "締め切り"
+  ],
+  "file": "/home/kojima/work/kappstore/ai2days/hojokin/narration.wav"
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-hojokin-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "合う補助金、毎回探していませんか",
+    "sub": "国・県・市の公募がばらばら",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/hojokin/caps/2d-top.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.06,
+   "origin": [
+    "40%",
+    "35%"
+   ],
+   "telop": {
+    "main": "地域・業種・従業員数を選ぶだけ",
+    "sub": "Kurage 補助金ナビ"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/hojokin/caps/2d-result.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "30%",
+    "40%"
+   ],
+   "telop": {
+    "main": "いま応募できる補助金を",
+    "sub": "地元のものから、締切の近い順に"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-hojokin-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "顧問先への案内もすぐ",
+    "sub": "Jグランツの公開データを毎日取り込み",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/hojokin/caps/2d-detail.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "40%",
+    "30%"
+   ],
+   "telop": {
+    "main": "補助率・上限額・受付期間",
+    "sub": "取り込んだ値をそのまま（AIに書かせない）"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/hojokin/caps/2d-ai.png",
+   "duration": 4.5,
+   "zoom_from": 1.05,
+   "zoom_to": 1.0,
+   "origin": [
+    "50%",
+    "30%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で御社に",
+    "sub": "検索の件数ごとの料金なし・ソースコードごと御社に残る"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "補助金検索を2日で\n— 2日シリーズ 第35弾",
+   "sub": "Kurage 補助金ナビ のソースコード付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-hojokin",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "合う補助金、\n毎回探していませんか",
+  "sub": "会社の条件で絞れる補助金検索を2日で",
+  "badge": "2日シリーズ 第35弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-hojokin-b-8s.mp4"
+ }
+}
