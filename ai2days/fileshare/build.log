@@ -1,0 +1,10 @@
+  narration 34.9秒
+  narration 収まり OK 35.9/41.5秒
+  compose OK 総尺41.5秒 / 7シーン
+  render OK /home/kojima/work/kpvgen/outputs/ai-2days-fileshare-pv-40s/ai-2days-fileshare-pv-40s.mp4 (21306KB)
+  verify 尺41.5秒 / 1920,1080
+  verify 聴き取りOK: ['ファイル', '記録']
+  poster OK /home/kojima/work/kpvgen/outputs/ai-2days-fileshare-pv-40s/poster.jpg
+完成: /home/kojima/work/kpvgen/outputs/ai-2days-fileshare-pv-40s/ai-2days-fileshare-pv-40s.mp4
+exit=0
+exit=0
