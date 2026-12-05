@@ -1,0 +1,118 @@
+{
+ "id": "ai-2days-torihiki-pv-40s",
+ "name": "2日シリーズ第31弾 インボイス登録番号の一括確認（Kurage 取引先チェック）40秒PV",
+ "width": 1920,
+ "height": 1080,
+ "narration": {
+  "reading": "取引先のインボイスの登録番号、一社ずつ、国税庁のサイトで調べていませんか。クラゲ、取引先チェックは、取引先の一覧を貼るだけで、国税庁の公表データとまとめて照らし合わせ、登録の取り消しや失効、合併や清算で閉じた会社を見つけて、確かめが要る取引先を上に並べます。この仕組みを、エンジニアと一緒に、二日で、御社に合わせます。ソースコードごと、御社に残ります。",
+  "delay": 1.0,
+  "must_hear": [
+   "取引先",
+   "国税庁"
+  ],
+  "file": "/home/kojima/work/kappstore/ai2days/torihiki/narration.wav"
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-torihiki-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "登録番号を、1社ずつ調べている",
+    "sub": "取引先が百社あると、毎月は続かない",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/torihiki/caps/2d-top.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.06,
+   "origin": [
+    "40%",
+    "35%"
+   ],
+   "telop": {
+    "main": "取引先の一覧を貼るだけ",
+    "sub": "Kurage 取引先チェック"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/torihiki/caps/2d-result.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "30%",
+    "40%"
+   ],
+   "telop": {
+    "main": "国税庁の公表データとまとめて照合",
+    "sub": "取消・失効・登記の閉鎖を見つける"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-torihiki-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "確かめが要る取引先が上に",
+    "sub": "同じ名前の会社は候補を並べる",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/torihiki/caps/2d-table.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "40%",
+    "30%"
+   ],
+   "telop": {
+    "main": "1社ずつの状態が分かる",
+    "sub": "登録番号・登録日・閉鎖の理由・商号の変更"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/torihiki/caps/2d-ai.png",
+   "duration": 4.5,
+   "zoom_from": 1.05,
+   "zoom_to": 1.0,
+   "origin": [
+    "50%",
+    "30%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で御社に",
+    "sub": "照合の件数ごとの料金なし・ソースコードごと御社に残る"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "インボイス登録番号の確認を2日で\n— 2日シリーズ 第31弾",
+   "sub": "Kurage 取引先チェック のソースコード付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-torihiki",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "登録番号を、\n1社ずつ調べている",
+  "sub": "インボイスの一括確認を2日で御社に",
+  "badge": "2日シリーズ 第31弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-torihiki-b-8s.mp4"
+ }
+}
