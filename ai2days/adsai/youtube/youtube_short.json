@@ -1,0 +1,53 @@
+{
+  "kind": "youtube#video",
+  "etag": "utV59Ul6NtUAiioT7Dgn0Zl1Jlw",
+  "id": "MF4ccayx4N0",
+  "snippet": {
+    "publishedAt": "2026-12-05T13:18:30Z",
+    "channelId": "UCL2iSxgzwm5frZNjIfiTauA",
+    "title": "Google広告の日報を2日で作る｜成果ゼロの検索語を毎朝LINEへ #Shorts - Ernie Kurage Wan Hyperframes Ollama Claude",
+    "description": "「2日(8時間)でエンジニアと一緒につくる AI業務システム」第28弾、Google広告の日報（Kurage 広告AI分析）のショート動画です。Google広告の実績を毎朝取り込み、お金だけ使って成果の出ない検索語や、予算が足りずに逃している表示を見つけて、毎朝LINEで届けます。除外や予算の変更は、承認したものだけを実行します。この仕組みを、エンジニアと一緒に2日で御社に合わせます。ソースコードごと御社に残ります。経営者向け・愛知県内。\n\n▼第28弾 Google広告の日報のページ\nhttps://kappstore.exbridge.jp/ai-2days-adsai#ref=youtube-short-ai-2days-adsai\n\n株式会社エクスブリッジ（名古屋）\n映像生成: MiniMax H3（セルフホスト）\n\n#Shorts #Google広告 #広告運用",
+    "thumbnails": {
+      "default": {
+        "url": "https://i.ytimg.com/vi/MF4ccayx4N0/default.jpg",
+        "width": 120,
+        "height": 90
+      },
+      "medium": {
+        "url": "https://i.ytimg.com/vi/MF4ccayx4N0/mqdefault.jpg",
+        "width": 320,
+        "height": 180
+      },
+      "high": {
+        "url": "https://i.ytimg.com/vi/MF4ccayx4N0/hqdefault.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    "channelTitle": "AI思考の社会と音楽 / BittensorMan",
+    "tags": [
+      "AI業務システム",
+      "Google広告",
+      "Kurage 広告AI分析",
+      "Shorts",
+      "リスティング広告",
+      "名古屋",
+      "広告運用",
+      "愛知"
+    ],
+    "categoryId": "28",
+    "liveBroadcastContent": "none",
+    "localized": {
+      "title": "Google広告の日報を2日で作る｜成果ゼロの検索語を毎朝LINEへ #Shorts - Ernie Kurage Wan Hyperframes Ollama Claude",
+      "description": "「2日(8時間)でエンジニアと一緒につくる AI業務システム」第28弾、Google広告の日報（Kurage 広告AI分析）のショート動画です。Google広告の実績を毎朝取り込み、お金だけ使って成果の出ない検索語や、予算が足りずに逃している表示を見つけて、毎朝LINEで届けます。除外や予算の変更は、承認したものだけを実行します。この仕組みを、エンジニアと一緒に2日で御社に合わせます。ソースコードごと御社に残ります。経営者向け・愛知県内。\n\n▼第28弾 Google広告の日報のページ\nhttps://kappstore.exbridge.jp/ai-2days-adsai#ref=youtube-short-ai-2days-adsai\n\n株式会社エクスブリッジ（名古屋）\n映像生成: MiniMax H3（セルフホスト）\n\n#Shorts #Google広告 #広告運用"
+    }
+  },
+  "status": {
+    "uploadStatus": "uploaded",
+    "privacyStatus": "public",
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true,
+    "selfDeclaredMadeForKids": false
+  }
+}

@@ -11,3 +11,4 @@ __pycache__/
 public/simpletrack_config.php
 apps_live.json
 apps_new*.json
+ai2days/*/youtube/*.mp4
