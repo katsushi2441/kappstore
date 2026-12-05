@@ -1,0 +1,68 @@
+To https://github.com/katsushi2441/vwork.git
+   ebd19ae..282dc2d  main -> main
+  業種×業務のページへのリンク: 527本中 ブログからのリンクが0本のページ 0
+  ！トップ画像の生成に失敗:   ！作れない 数字の画像に入りきらない: 2026-12-05-juyo-jikou-setsumei-hazard-map-2days-kurage-jusetsu stat=None label=(46, 'auto-phrase') title=(30, 'auto-phrase')
+
+本文の画像: 361枚を assets/ へ
+検索用ファイル: 523本
+vibeblog: 記事523ページ + index/feed/sitemap（移した記事の案内 62本）
+  元は534本。本文が同一の重複11本を1本にまとめた
+  canonical-map.json: 534件（GitHub側の向け替え用・sitemapには入れない）
+  titleが全角32を超えたまま: 48本
+  descriptionが空: 0本
+npm notice
+npm notice New major version of npm available! 10.8.2 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+== exbridge.jp: vibeblog/ ==
+作った 0件・累計 579件
+llms.txt: 577本 → /home/kojima/work/kpayload/dist/vibeblog/llms.txt
+  dist/vibeblog → exbridge_jp/vibeblog 同期
+トップ画像: 無かった・作り直した 0枚を配置
+  看板に2日シリーズのボタン: 587ページに追加
+vibeblog: 956件中 変わった・新しい 110件
+   vibeblog/2026-05-29-horizon-kurage-pipeline.html
+   vibeblog/2026-05-31-kurage-wan21-video-pipeline.html
+   vibeblog/2026-06-10-kgrowth-gsc-accesslog-pipeline.html
+   vibeblog/2026-06-11-kuragevp-public-api-incident.html
+   vibeblog/2026-06-19-kargov-fusion-pipeline.html
+   vibeblog/2026-06-24-kurage-montage-business-video.html
+   vibeblog/2026-07-04-ksnsposter-youtube-mcp-upload.html
+   vibeblog/2026-07-05-hermes-agent-seo-loop-notes.html
+   vibeblog/2026-07-15-proper-noun-seo-local-llm.html
+   vibeblog/2026-07-29-karchitect-for-executives.html
+   vibeblog/2026-08-03-kgeo-exbridge-geo-improvement.html
+   vibeblog/2026-08-03-kgeo-geo-audit-workspace.html
+   vibeblog/2026-08-05-what-is-vibe-prototyping.html
+   vibeblog/2026-08-06-vibe-prototype-service.html
+   vibeblog/2026-08-07-ai-crawler-invisible-in-ga4.html
+   vibeblog/2026-08-07-zabbix-memory-incident.html
+   vibeblog/2026-08-10-kreserve.html
+   vibeblog/2026-08-15-multi-lp-media-mesh.html
+   vibeblog/2026-08-16-zabbix-ai-incident-ops.html
+   vibeblog/2026-08-19-kaima-ai-ocr-meishi.html
+   vibeblog/2026-08-21-plane-jp-aeo-geo.html
+   vibeblog/2026-08-22-payload-cms-oss-catalog-seo-aeo-geo.html
+   vibeblog/2026-08-25-whop-shutten-shien.html
+   vibeblog/2026-08-28-kdbagent-declare.html
+   vibeblog/2026-08-31-kseo-japanese-seo.html
+   vibeblog/2026-09-01-kshoken-launch.html
+   vibeblog/2026-09-01-shoken-bunseki-qgis-free.html
+   vibeblog/2026-09-05-gis-oss-business-applications.html
+   vibeblog/2026-09-05-khazard-hazard-map.html
+   vibeblog/2026-09-11-company-leaflet-advised-by-owners.html
+送信 110 件（1接続）
+[1/4] 原稿を commit & push（main）
+  main: push完了
+[2/4] /vibeblog/ を作って送る（kpayload build-vibeblog.ts → deploy.sh vibeblog）
+[3/4] 公開確認
+  公開確認: HTTP 200 (https://exbridge.jp/vibeblog/2026-12-05-hoikushi-haichi-kijun-2days-kurage-kintai-hoiku.html)
+  インデックス送信
+  IndexNow: HTTP 200 2件
+  Google にサイトマップ送り直し 19/19本
+[4/4] AIxSNS告知
+  AIxSNS投稿ID: 16231
+
+完了: https://exbridge.jp/vibeblog/2026-12-05-hoikushi-haichi-kijun-2days-kurage-kintai-hoiku.html
+exit=0
