@@ -1,0 +1,118 @@
+{
+ "id": "ai-2days-hrpost-pv-40s",
+ "name": "2日シリーズ第21弾 引き継ぎ書（Kurage HR Post）40秒PV",
+ "width": 1920,
+ "height": 1080,
+ "narration": {
+  "reading": "異動や退職のたびに、前の担当が慌てて引き継ぎ書を書いていませんか。クラゲ、エイチアール、ポストは、品質管理責任者のような役目ごとに、仕事の中身と目標、日々の記録を残します。担当が代わっても、記録は役目に残るので、次の担当は、前の人の記録を読むだけで仕事が分かります。担当がいない役目は、一覧の上に出ます。エーアイに聞けば、引き継ぎで大事なことを、記録から読み出します。この仕組みを、エンジニアと一緒に、二日で御社に合わせます。ソースコードごと、御社に残ります。",
+  "delay": 1.0,
+  "must_hear": [
+   "引き継ぎ書",
+   "記録"
+  ],
+  "file": "/home/kojima/work/kappstore/ai2days/hrpost/narration.wav"
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-hrpost-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "引き継ぎ書、また一から？",
+    "sub": "前の担当の記録が残っていない",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/hrpost/caps/2d-home.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.06,
+   "origin": [
+    "40%",
+    "35%"
+   ],
+   "telop": {
+    "main": "役目ごとに、職務と目標の記録",
+    "sub": "Kurage HR Post"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/hrpost/caps/2d-post.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "30%",
+    "40%"
+   ],
+   "telop": {
+    "main": "担当が代わっても、記録は職に残る",
+    "sub": "後任は前任の記録を読むだけ"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-hrpost-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "引き継ぎで大事なことは、AIに聞く",
+    "sub": "記録から要点を読み出す",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/hrpost/caps/2d-ai.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "40%",
+    "30%"
+   ],
+   "telop": {
+    "main": "MCP で職と記録を読む",
+    "sub": "AIは読むだけ・書き換えない"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/hrpost/caps/2d-home.png",
+   "duration": 4.5,
+   "zoom_from": 1.05,
+   "zoom_to": 1.0,
+   "origin": [
+    "50%",
+    "30%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で御社に",
+    "sub": "人数ごとの料金なし・ソースコードごと御社に残る"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "引き継ぎ書を2日で\n— 2日シリーズ 第21弾",
+   "sub": "Kurage HR Post のソースコード付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-hrpost",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "引き継ぎ書、\nまた一から？",
+  "sub": "引き継ぎ書を2日で御社に — 職ごとに記録が残る",
+  "badge": "2日シリーズ 第21弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-hrpost-b-8s.mp4"
+ }
+}

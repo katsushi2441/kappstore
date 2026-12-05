@@ -1,0 +1,9 @@
+  narration 35.1秒
+  narration 収まり OK 36.1/40.5秒
+  compose OK 総尺40.5秒 / 7シーン
+  render OK /home/kojima/work/kpvgen/outputs/ai-2days-vibecart-pv-40s/ai-2days-vibecart-pv-40s.mp4 (21581KB)
+  verify 尺40.5秒 / 1920,1080
+  verify 聴き取りOK: ['ネットショップ', '受注']
+  poster OK /home/kojima/work/kpvgen/outputs/ai-2days-vibecart-pv-40s/poster.jpg
+完成: /home/kojima/work/kpvgen/outputs/ai-2days-vibecart-pv-40s/ai-2days-vibecart-pv-40s.mp4
+exit=0
