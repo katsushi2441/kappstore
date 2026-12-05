@@ -1,0 +1,9 @@
+  narration 32.9秒
+  narration 収まり OK 33.9/40.5秒
+  compose OK 総尺40.5秒 / 7シーン
+  render OK /home/kojima/work/kpvgen/outputs/ai-2days-reserve-pv-40s/ai-2days-reserve-pv-40s.mp4 (15821KB)
+  verify 尺40.5秒 / 1920,1080
+  verify 聴き取りOK: ['予約', '台帳']
+  poster OK /home/kojima/work/kpvgen/outputs/ai-2days-reserve-pv-40s/poster.jpg
+完成: /home/kojima/work/kpvgen/outputs/ai-2days-reserve-pv-40s/ai-2days-reserve-pv-40s.mp4
+exit=0
