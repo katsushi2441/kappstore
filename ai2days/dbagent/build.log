@@ -1,0 +1,9 @@
+  narration 34.6秒
+  narration 収まり OK 35.6/40.5秒
+  compose OK 総尺40.5秒 / 7シーン
+  render OK /home/kojima/work/kpvgen/outputs/ai-2days-dbagent-pv-40s/ai-2days-dbagent-pv-40s.mp4 (16055KB)
+  verify 尺40.5秒 / 1920,1080
+  verify 聴き取りOK: ['台帳', '範囲']
+  poster OK /home/kojima/work/kpvgen/outputs/ai-2days-dbagent-pv-40s/poster.jpg
+完成: /home/kojima/work/kpvgen/outputs/ai-2days-dbagent-pv-40s/ai-2days-dbagent-pv-40s.mp4
+exit=0
