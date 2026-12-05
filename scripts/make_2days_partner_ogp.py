@@ -15,7 +15,7 @@ W = pathlib.Path('/home/kojima/work')
 b64 = lambda p: 'data:image/png;base64,' + base64.b64encode(pathlib.Path(p).read_bytes()).decode()
 LOGO = b64(W / 'exbridge_jp/images/logo-mark-128.png')
 MASCOT = b64(W / 'kurage_web/images/kurage-mascot-cutout.png')
-CHIPS = ['受発注', 'AI-OCR', '議事録', 'LINE CRM', '補助金検索', '最低賃金']
+CHIPS = ['BIツール', '受発注', 'AI-OCR', 'LINE CRM', '営業支援(SFA)', '商圏GIS']   # 主なシステム（2026-12-06 ユーザー指示。議事録・補助金検索は推さない）
 N = len(re.findall(r"'no' => \d+", (ROOT / 'public/kapp_2days_episodes.php').read_text(encoding='utf-8')))
 
 CSS = """*{margin:0;box-sizing:border-box}

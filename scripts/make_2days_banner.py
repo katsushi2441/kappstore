@@ -14,7 +14,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / 'public' / 'assets' / 'og'
 b64 = lambda p, t: f'data:image/{t};base64,' + base64.b64encode(pathlib.Path(p).read_bytes()).decode()
 MASCOT = b64('/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png', 'png')
-CHIPS = ['BIツール', '受発注', 'AI-OCR', '見積管理', 'AI議事録', 'チャットボット', '勤怠管理', '顧客管理', 'AIタスク管理', 'LINE CRM']
+CHIPS = ['BIツール', '受発注', 'AI-OCR', 'LINE CRM', '営業支援(SFA)', '商圏GIS']   # 主なシステム（2026-12-06 ユーザー指示。議事録は推さない）
 # 回が増えたら（第11弾〜・2026-12-05）、チップは最初の10回のまま「ほか◯種類」を足す。回の数は回の定義ファイルから数える
 import re as _re
 N_EPISODES = len(_re.findall(r"'no' => \d+", (ROOT / 'public' / 'kapp_2days_episodes.php').read_text(encoding='utf-8')))
