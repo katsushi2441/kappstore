@@ -1,0 +1,10 @@
+  narration 24.1秒
+  narration 収まり OK 25.1/40.5秒
+  compose OK 総尺40.5秒 / 7シーン
+  render OK /home/kojima/work/kpvgen/outputs/ai-2days-nyusatsu-pv-40s/ai-2days-nyusatsu-pv-40s.mp4 (21092KB)
+  verify 尺40.5秒 / 1080,1920
+  verify 聴き取りOK: ['入札', 'キーワード']
+  poster OK /home/kojima/work/kpvgen/outputs/ai-2days-nyusatsu-pv-40s/poster.jpg
+完成: /home/kojima/work/kpvgen/outputs/ai-2days-nyusatsu-pv-40s/ai-2days-nyusatsu-pv-40s.mp4
+rc=0
+exit=0
