@@ -1,0 +1,118 @@
+{
+ "id": "ai-2days-kirinuki-pv-40s",
+ "name": "2日シリーズ第26弾 切り抜き動画（Kurage 切り抜き）40秒PV",
+ "width": 1920,
+ "height": 1080,
+ "narration": {
+  "reading": "撮ったままの動画が、長いまま、誰にも見られていませんか。クラゲ、切り抜きは、動画を入れるだけで、エーアイが面白いところを選び、テロップ付きのダイジェストと、縦のショート動画を作ります。選んだ場所やテロップは、画面で直して作り直せます。文字起こしもエーアイも社内で動くので、動画を社外に出しません。この仕組みを、エンジニアと一緒に、二日で、御社に合わせます。ソースコードごと、御社に残ります。",
+  "delay": 1.0,
+  "must_hear": [
+   "切り抜き",
+   "ショート"
+  ],
+  "file": "/home/kojima/work/kappstore/ai2days/kirinuki/narration.wav"
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-kirinuki-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "撮った動画が、長いまま",
+    "sub": "編集する時間もお金もない",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/kirinuki/caps/2d-top.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.06,
+   "origin": [
+    "40%",
+    "35%"
+   ],
+   "telop": {
+    "main": "動画を入れて、押すだけ",
+    "sub": "Kurage 切り抜き"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/kirinuki/caps/2d-result.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "60%",
+    "30%"
+   ],
+   "telop": {
+    "main": "テロップ付きのダイジェストとショート",
+    "sub": "面白いところはAIが選ぶ"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-kirinuki-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "縦のショートが、すぐ出せる",
+    "sub": "話す人が真ん中に来るよう切り取り",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/kirinuki/caps/2d-edit.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "60%",
+    "40%"
+   ],
+   "telop": {
+    "main": "選んだ場所とテロップを直せる",
+    "sub": "動画は社外に出さない"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/kirinuki/caps/2d-ai.png",
+   "duration": 4.5,
+   "zoom_from": 1.05,
+   "zoom_to": 1.0,
+   "origin": [
+    "50%",
+    "30%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で御社に",
+    "sub": "本数ごとの料金なし・ソースコードごと御社に残る"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "切り抜き動画を2日で\n— 2日シリーズ 第26弾",
+   "sub": "Kurage 切り抜きのソースコード付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-kirinuki",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "撮った動画が、\n長いまま",
+  "sub": "切り抜き動画を2日で御社に — AIでショートも",
+  "badge": "2日シリーズ 第26弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-kirinuki-b-8s.mp4"
+ }
+}
