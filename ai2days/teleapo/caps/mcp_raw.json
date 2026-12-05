@@ -1,0 +1,284 @@
+{
+ "lists": {
+  "lists": [
+   {
+    "id": 3,
+    "name": "既存問い合わせ",
+    "kind": "WEB",
+    "added_on": "2026-11-15",
+    "total": 25,
+    "counts": {
+     "未着手": 25
+    }
+   },
+   {
+    "id": 2,
+    "name": "展示会名刺 2026秋",
+    "kind": "展示会",
+    "added_on": "2026-11-15",
+    "total": 60,
+    "counts": {
+     "不通": 10,
+     "顧客": 3,
+     "見込み": 3,
+     "未着手": 27,
+     "断り": 7,
+     "再コール": 10
+    }
+   },
+   {
+    "id": 1,
+    "name": "製造業（愛知・岐阜）",
+    "kind": "購入リスト",
+    "added_on": "2026-11-15",
+    "total": 120,
+    "counts": {
+     "不通": 20,
+     "顧客": 7,
+     "見込み": 6,
+     "未着手": 54,
+     "断り": 13,
+     "再コール": 20
+    }
+   }
+  ]
+ },
+ "recalls": {
+  "date": "2026-12-05",
+  "targets": [
+   {
+    "id": 22,
+    "list_id": 1,
+    "company": "株式会社東海印刷",
+    "contact": "中村 一郎",
+    "phone": "052-221-1777",
+    "pref": "愛知県",
+    "addr": "名古屋市中村区名駅2-10-4",
+    "industry": "飲食",
+    "status": "再コール",
+    "assignee": "鈴木（営業）",
+    "next_call": "2026-12-04 10:00",
+    "last_call": "2026-11-25 10:33",
+    "last_result": "再コール",
+    "call_count": 1,
+    "customer_id": null,
+    "note": ""
+   },
+   {
+    "id": 142,
+    "list_id": 2,
+    "company": "株式会社東海印刷",
+    "contact": "中村 一郎",
+    "phone": "052-341-6217",
+    "pref": "愛知県",
+    "addr": "名古屋市中村区名駅2-10-7",
+    "industry": "飲食",
+    "status": "再コール",
+    "assignee": "鈴木（営業）",
+    "next_call": "2026-12-04 10:00",
+    "last_call": "2026-11-25 10:33",
+    "last_result": "再コール",
+    "call_count": 1,
+    "customer_id": null,
+    "note": ""
+   },
+   {
+    "id": 16,
+    "list_id": 1,
+    "company": "株式会社松風不動産",
+    "contact": "田中 一郎",
+    "phone": "058-215-1555",
+    "pref": "岐阜県",
+    "addr": "岐阜市神田町1-4-7",
+    "industry": "小売",
+    "status": "再コール",
+    "assignee": "鈴木（営業）",
+    "next_call": "2026-12-04 11:00",
+    "last_call": "2026-11-25 11:15",
+    "last_result": "再コール",
+    "call_count": 1,
+    "customer_id": null,
+    "note": ""
+   },
+   {
+    "id": 136,
+    "list_id": 2,
+    "company": "株式会社松風不動産",
+    "contact": "田中 一郎",
+    "phone": "058-335-5995",
+    "pref": "岐阜県",
+    "addr": "岐阜市神田町1-4-1",
+    "industry": "小売",
+    "status": "再コール",
+    "assignee": "鈴木（営業）",
+    "next_call": "2026-12-04 11:00",
+    "last_call": "2026-11-25 11:15",
+    "last_result": "再コール",
+    "call_count": 1,
+    "customer_id": null,
+    "note": ""
+   },
+   {
+    "id": 10,
+    "list_id": 1,
+    "company": "株式会社北星物流",
+    "contact": "林 一郎",
+    "phone": "0568-209-1333",
+    "pref": "愛知県",
+    "addr": "春日井市鳥居松町5-10-1",
+    "industry": "卸売",
+    "status": "再コール",
+    "assignee": "鈴木（営業）",
+    "next_call": "2026-12-04 12:00",
+    "last_call": "2026-11-25 12:57",
+    "last_result": "再コール",
+    "call_count": 1,
+    "customer_id": null,
+    "note": ""
+   },
+   {
+    "id": 52,
+    "list_id": 1,
+    "company": "株式会社青葉興業",
+    "contact": "中村 一郎",
+    "phone": "052-251-2887",
+    "pref": "愛知県",
+    "addr": "名古屋市中村区名駅2-4-7",
+    "industry": "運輸",
+    "status": "再コール",
+    "assignee": "鈴木（営業）",
+    "next_call": "2026-12-04 12:00",
+    "last_call": "2026-11-25 12:03",
+    "last_result": "再コール",
+    "call_count": 1,
+    "customer_id": null,
+    "note": ""
+   },
+   {
+    "id": 130,
+    "list_id": 2,
+    "company": "株式会社北星物流",
+    "contact": "林 一郎",
+    "phone": "0568-329-5773",
+    "pref": "愛知県",
+    "addr": "春日井市鳥居松町5-10-4",
+    "industry": "卸売",
+    "status": "再コール",
+    "assignee": "鈴木（営業）",
+    "next_call": "2026-12-04 12:00",
+    "last_call": "2026-11-25 12:57",
+    "last_result": "再コール",
+    "call_count": 1,
+    "customer_id": null,
+    "note": ""
+   },
+   {
+    "id": 46,
+    "list_id": 1,
+    "company": "株式会社さくらサービス",
+    "contact": "田中 一郎",
+    "phone": "058-245-2665",
+    "pref": "岐阜県",
+    "addr": "岐阜市神田町1-10-1",
+    "industry": "飲食",
+    "status": "再コール",
+    "assignee": "鈴木（営業）",
+    "next_call": "2026-12-04 13:00",
+    "last_call": "2026-11-25 13:45",
+    "last_result": "再コール",
+    "call_count": 1,
+    "customer_id": null,
+    "note": ""
+   },
+   {
+    "id": 40,
+    "list_id": 1,
+    "company": "株式会社朝日金属",
+    "contact": "林 一郎",
+    "phone": "0568-239-2443",
+    "pref": "愛知県",
+    "addr": "春日井市鳥居松町5-4-4",
+    "industry": "小売",
+    "status": "再コール",
+    "assignee": "鈴木（営業）",
+    "next_call": "2026-12-04 14:00",
+    "last_call": "2026-11-25 14:27",
+    "last_result": "再コール",
+    "call_count": 1,
+    "customer_id": null,
+    "note": ""
+   }
+  ]
+ },
+ "stats": {
+  "from": "2026-11-22",
+  "to": "2026-12-05",
+  "total": {
+   "calls": 83,
+   "talked": 59,
+   "appo": 10
+  },
+  "users": [
+   {
+    "user": "佐藤（営業）",
+    "user_id": 1,
+    "calls": 50,
+    "talked": 39,
+    "appo": 10,
+    "recall": 0,
+    "ng": 20
+   },
+   {
+    "user": "鈴木（営業）",
+    "user_id": 2,
+    "calls": 33,
+    "talked": 20,
+    "appo": 0,
+    "recall": 20,
+    "ng": 0
+   }
+  ],
+  "days": [
+   {
+    "d": "2026-11-22",
+    "calls": 16,
+    "talked": 13,
+    "appo": 4,
+    "recall": 0,
+    "ng": 6
+   },
+   {
+    "d": "2026-11-25",
+    "calls": 16,
+    "talked": 9,
+    "appo": 0,
+    "recall": 9,
+    "ng": 0
+   },
+   {
+    "d": "2026-11-28",
+    "calls": 17,
+    "talked": 14,
+    "appo": 3,
+    "recall": 0,
+    "ng": 8
+   },
+   {
+    "d": "2026-12-01",
+    "calls": 17,
+    "talked": 11,
+    "appo": 0,
+    "recall": 11,
+    "ng": 0
+   },
+   {
+    "d": "2026-12-04",
+    "calls": 17,
+    "talked": 12,
+    "appo": 3,
+    "recall": 0,
+    "ng": 6
+   }
+  ]
+ }
+}

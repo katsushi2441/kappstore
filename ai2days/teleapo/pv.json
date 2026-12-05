@@ -1,0 +1,118 @@
+{
+ "id": "ai-2days-teleapo-pv-40s",
+ "name": "2日シリーズ第19弾 テレアポのSFA（Kurage テレアポCRM・SFA）40秒PV",
+ "width": 1920,
+ "height": 1080,
+ "narration": {
+  "reading": "電話をかけるリストはエクセル、掛け直す日にちは、担当の手帳の中。担当が休んだ日に、約束の電話が漏れていませんか。クラゲ、テレアポ、シーアールエム、エスエフエーは、電話をかけるリストを取り込み、結果をワンクリックで残して、次の会社へ進みます。掛け直す日が来たら、今日の画面に出ます。アポが取れたら顧客になり、商談の進み具合も、ひと目で分かります。エーアイに、今日掛け直す会社と、今週のアポ率を聞けば、台帳を読んで答えます。この仕組みを、エンジニアと一緒に、二日で御社に合わせます。",
+  "delay": 1.0,
+  "must_hear": [
+   "リスト",
+   "アポ"
+  ],
+  "file": "/home/kojima/work/kappstore/ai2days/teleapo/narration.wav"
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-teleapo-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "掛け直しの日時は、手帳の中",
+    "sub": "架電リストはExcel・結果は横の列",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/teleapo/caps/2d-home.png",
+   "duration": 5.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.06,
+   "origin": [
+    "30%",
+    "40%"
+   ],
+   "telop": {
+    "main": "今日掛け直す会社が、最初の画面に",
+    "sub": "Kurage テレアポCRM・SFA"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/teleapo/caps/2d-call.png",
+   "duration": 6,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "40%",
+    "40%"
+   ],
+   "telop": {
+    "main": "結果を1クリックで残して、次へ",
+    "sub": "続けて架電・再コールの日時も"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/teleapo/caps/2d-deals.png",
+   "duration": 5,
+   "zoom_from": 1.02,
+   "zoom_to": 1.07,
+   "origin": [
+    "40%",
+    "40%"
+   ],
+   "telop": {
+    "main": "アポは顧客に、商談はかんばんで",
+    "sub": "提案・見積・受注まで追える"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-teleapo-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "今日の掛け直し先は、AIに聞く",
+    "sub": "MCP で台帳を読む",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/teleapo/caps/2d-ai.png",
+   "duration": 5.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "40%",
+    "40%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で御社に",
+    "sub": "人数ごとの料金なし・ソースコードごと御社に残る"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "テレアポのSFAを2日で\n— 2日シリーズ 第19弾",
+   "sub": "Kurage テレアポCRM・SFA のソースコード付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-teleapo",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "掛け直しの日時は、\n手帳の中？",
+  "sub": "テレアポのSFAを2日で御社に — 再コールをAIで",
+  "badge": "2日シリーズ 第19弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-teleapo-b-8s.mp4"
+ }
+}
