@@ -1,0 +1,118 @@
+{
+ "id": "ai-2days-toriteki-pv-40s",
+ "name": "2日シリーズ第32弾 取適法の対応（Kurage 取適法チェック）40秒PV",
+ "width": 1920,
+ "height": 1080,
+ "narration": {
+  "reading": "したうけほうが、とりてきほうに、変わりました。仕事を頼んでいる取引先の、どこが対象か、分かっていますか。クラゲ、とりてきほうチェックは、取引の内容と、資本金や従業員の数から、対象の取引先を洗い出し、発注書や支払いの期日、手形、価格の協議など、見直すところを並べます。この仕組みを、エンジニアと一緒に、二日で、御社に合わせます。ソースコードごと、御社に残ります。",
+  "delay": 1.0,
+  "must_hear": [
+   "取引先",
+   "手形"
+  ],
+  "file": "/home/kojima/work/kappstore/ai2days/toriteki/narration.wav"
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-toriteki-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "うちの外注先、どこが対象？",
+    "sub": "下請法が取適法に変わった",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/toriteki/caps/2d-top.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.06,
+   "origin": [
+    "40%",
+    "35%"
+   ],
+   "telop": {
+    "main": "資本金と従業員から、対象を判定",
+    "sub": "Kurage 取適法チェック"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/toriteki/caps/2d-check.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "30%",
+    "40%"
+   ],
+   "telop": {
+    "main": "4つの義務と11の禁止行為を点検",
+    "sub": "発注する側・受ける側の立場ごとに"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-toriteki-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "直すところが、すぐ分かる",
+    "sub": "発注書・支払期日・手形・価格協議",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/toriteki/caps/2d-result.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "40%",
+    "30%"
+   ],
+   "telop": {
+    "main": "何が問題か・どうするか",
+    "sub": "記録を残す仕組みまで"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/toriteki/caps/2d-ai.png",
+   "duration": 4.5,
+   "zoom_from": 1.05,
+   "zoom_to": 1.0,
+   "origin": [
+    "50%",
+    "30%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で御社に",
+    "sub": "入力は保存しない・ソースコードごと御社に残る"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "取適法の対応を2日で\n— 2日シリーズ 第32弾",
+   "sub": "Kurage 取適法チェック のソースコード付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-toriteki",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "うちの外注先、\nどこが対象？",
+  "sub": "取適法（旧 下請法）の対応を2日で御社に",
+  "badge": "2日シリーズ 第32弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-toriteki-b-8s.mp4"
+ }
+}
