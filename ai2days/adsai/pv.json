@@ -1,0 +1,118 @@
+{
+ "id": "ai-2days-adsai-pv-40s",
+ "name": "2日シリーズ第28弾 Google広告の日報（Kurage 広告AI分析）40秒PV",
+ "width": 1920,
+ "height": 1080,
+ "narration": {
+  "reading": "グーグル広告、関係のない検索語に、お金が出ていっていませんか。クラゲ、広告エーアイ分析は、グーグル広告の実績を毎朝取り込んで、お金だけ使って成果の出ない検索語や、予算が足りずに逃している表示を見つけ、毎朝ラインで届けます。除外や予算の変更は、承認したものだけを実行します。この仕組みを、エンジニアと一緒に、二日で、御社に合わせます。ソースコードごと、御社に残ります。",
+  "delay": 1.0,
+  "must_hear": [
+   "検索語",
+   "承認"
+  ],
+  "file": "/home/kojima/work/kappstore/ai2days/adsai/narration.wav"
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-adsai-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "広告費が、知らないうちに",
+    "sub": "管理画面を開くのは月に1回",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/adsai/caps/2d-dashboard.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.06,
+   "origin": [
+    "40%",
+    "35%"
+   ],
+   "telop": {
+    "main": "Google広告の実績を毎朝",
+    "sub": "Kurage 広告AI分析"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/adsai/caps/2d-search.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "30%",
+    "40%"
+   ],
+   "telop": {
+    "main": "成果ゼロの検索語を見つける",
+    "sub": "除外の候補にワンクリック"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-adsai-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "日報は毎朝LINEへ",
+    "sub": "何を直せばいいかまで",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/adsai/caps/2d-proposals.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "40%",
+    "30%"
+   ],
+   "telop": {
+    "main": "変更は承認したものだけ",
+    "sub": "勝手に予算を変えない"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/adsai/caps/2d-ai.png",
+   "duration": 4.5,
+   "zoom_from": 1.05,
+   "zoom_to": 1.0,
+   "origin": [
+    "50%",
+    "30%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で御社に",
+    "sub": "広告費の手数料なし・ソースコードごと御社に残る"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "Google広告の日報を2日で\n— 2日シリーズ 第28弾",
+   "sub": "Kurage 広告AI分析のソースコード付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-adsai",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "広告費が、\n知らないうちに",
+  "sub": "Google広告の日報を2日で御社に — 毎朝AI分析",
+  "badge": "2日シリーズ 第28弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-adsai-b-8s.mp4"
+ }
+}
