@@ -1,0 +1,10 @@
+  narration 34.8秒
+  narration 収まり OK 35.8/40.5秒
+  compose OK 総尺40.5秒 / 7シーン
+  render OK /home/kojima/work/kpvgen/outputs/ai-2days-hrpost-pv-40s/ai-2days-hrpost-pv-40s.mp4 (15514KB)
+  verify 尺40.5秒 / 1920,1080
+  verify 聴き取りOK: ['引き継ぎ書', '記録']
+  poster OK /home/kojima/work/kpvgen/outputs/ai-2days-hrpost-pv-40s/poster.jpg
+完成: /home/kojima/work/kpvgen/outputs/ai-2days-hrpost-pv-40s/ai-2days-hrpost-pv-40s.mp4
+rc=0
+exit=0
