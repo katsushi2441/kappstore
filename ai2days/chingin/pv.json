@@ -1,0 +1,118 @@
+{
+ "id": "ai-2days-chingin-pv-40s",
+ "name": "2日シリーズ第33弾 最低賃金・賃上げ助成金（Kurage 最低賃金・賃上げ助成金チェック）40秒PV",
+ "width": 1920,
+ "height": 1080,
+ "narration": {
+  "reading": "最低賃金が上がるたびに、払うお給料の計算を、エクセルでやり直していませんか。クラゲ、最低賃金チェックは、給与台帳の時給を貼るだけで、新しい最低賃金に届かない人と、一年で増えるお給料の額を出し、賃上げの助成金が使えるか、いくら出るかの目安まで並べます。この仕組みを、エンジニアと一緒に、二日で、御社に合わせます。ソースコードごと、御社に残ります。",
+  "delay": 1.0,
+  "must_hear": [
+   "最低賃金",
+   "給与台帳"
+  ],
+  "file": "/home/kojima/work/kappstore/ai2days/chingin/narration.wav"
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-chingin-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "最低賃金が上がるたび、計算し直し",
+    "sub": "誰が下回る？ 人件費は年にいくら？",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/chingin/caps/2d-top.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.06,
+   "origin": [
+    "40%",
+    "35%"
+   ],
+   "telop": {
+    "main": "給与台帳の時給を貼るだけ",
+    "sub": "Kurage 最低賃金・賃上げ助成金チェック"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/chingin/caps/2d-result.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "30%",
+    "40%"
+   ],
+   "telop": {
+    "main": "下回る人と、人件費の増加",
+    "sub": "月・年の増加額まで"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-chingin-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "賃上げ助成金の目安も",
+    "sub": "コースごとの助成額と自己負担",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/chingin/caps/2d-josei.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "40%",
+    "30%"
+   ],
+   "telop": {
+    "main": "申請できる期間かが分かる",
+    "sub": "締切は発効日の前日まで"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/chingin/caps/2d-ai.png",
+   "duration": 4.5,
+   "zoom_from": 1.05,
+   "zoom_to": 1.0,
+   "origin": [
+    "50%",
+    "30%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で御社に",
+    "sub": "入力は保存しない・ソースコードごと御社に残る"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "賃上げ助成金と最低賃金の計算を2日で\n— 2日シリーズ 第33弾",
+   "sub": "Kurage 最低賃金・賃上げ助成金チェック のソースコード付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-chingin",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "最低賃金が上がるたび、\n計算し直し",
+  "sub": "賃上げ助成金と人件費の計算を2日で御社に",
+  "badge": "2日シリーズ 第33弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-chingin-b-8s.mp4"
+ }
+}
