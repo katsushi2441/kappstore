@@ -1,0 +1,118 @@
+{
+ "id": "ai-2days-kaigo-pv-40s",
+ "name": "2日シリーズ第46弾 要介護認定の調査項目ナビ（Kurage 要介護認定ナビ）40秒PV",
+ "width": 1920,
+ "height": 1080,
+ "narration": {
+  "reading": "認定調査で何を聞かれるの、とご家族に聞かれるたびに、口で説明していませんか。クラゲ要介護認定ナビは、要介護認定の調査の、五十五の質問を、選択肢と、判断の基準まで、厚生労働省の文章のまま見せ、区分の分かれ目と、申請の窓口まで案内します。要介護度の予想はしません。この仕組みを、エンジニアと一緒に、二日で、御社のホームページに置きます。ソースコードごと、御社に残ります。",
+  "delay": 1.0,
+  "must_hear": [
+   "要介護認定",
+   "五十五"
+  ],
+  "file": "/home/kojima/work/kappstore/ai2days/kaigo/narration.wav"
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-kaigo-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "「認定調査で何を聞かれるの？」毎回口で説明していませんか",
+    "sub": "55問・選択肢の基準も細かい",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/kaigo/caps/2d-item.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.06,
+   "origin": [
+    "40%",
+    "35%"
+   ],
+   "telop": {
+    "main": "認定調査55問を原文のまま",
+    "sub": "Kurage 要介護認定ナビ"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/kaigo/caps/2d-list.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "30%",
+    "40%"
+   ],
+   "telop": {
+    "main": "選択肢・定義・選択基準まで",
+    "sub": "厚生労働省 認定調査員テキストから"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-kaigo-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "ご家族に、御社のサイトで案内",
+    "sub": "申請の窓口から相談へ",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/kaigo/caps/2d-kubun.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "40%",
+    "30%"
+   ],
+   "telop": {
+    "main": "区分の境目と根拠の条文",
+    "sub": "要介護度は予想しない"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/kaigo/caps/2d-ai.png",
+   "duration": 4.5,
+   "zoom_from": 1.05,
+   "zoom_to": 1.0,
+   "origin": [
+    "50%",
+    "30%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で御社に",
+    "sub": "AI からも読める・ソースコードごと御社に残る"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "要介護認定の調査項目ナビを2日で\n— 2日シリーズ 第46弾",
+   "sub": "Kurage 要介護認定ナビ のソースコード付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-kaigo",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "「認定調査で何を聞かれるの？」\n毎回口で説明していませんか",
+  "sub": "要介護認定の調査項目ナビを2日で",
+  "badge": "2日シリーズ 第46弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-kaigo-b-8s.mp4"
+ }
+}
