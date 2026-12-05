@@ -1,0 +1,118 @@
+{
+ "id": "ai-2days-seido-pv-40s",
+ "name": "2日シリーズ第34弾 法改正カレンダー（Kurage 経営者の制度カレンダー）40秒PV",
+ "width": 1920,
+ "height": 1080,
+ "narration": {
+  "reading": "毎年いくつも変わる法律や制度、どれが自分の会社に関係するか、分かっていますか。クラゲ、経営者の制度カレンダーは、従業員の数やパートがいるかを選ぶだけで、関係する制度の変更を、始まる日の順に並べ、会社がやることと、国の出典まで分かります。この仕組みを、エンジニアと一緒に、二日で、御社に合わせます。ソースコードごと、御社に残ります。",
+  "delay": 1.0,
+  "must_hear": [
+   "制度",
+   "従業員"
+  ],
+  "file": "/home/kojima/work/kappstore/ai2days/seido/narration.wav"
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-seido-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "うちに関係ある法改正はどれ？",
+    "sub": "毎年いくつも制度が変わる",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/seido/caps/2d-top.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.06,
+   "origin": [
+    "40%",
+    "35%"
+   ],
+   "telop": {
+    "main": "従業員数と働き方を選ぶだけ",
+    "sub": "Kurage 経営者の制度カレンダー"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/seido/caps/2d-timeline.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "30%",
+    "40%"
+   ],
+   "telop": {
+    "main": "関係する変更を施行日の順に",
+    "sub": "従業員数で変わる年月も自社の日付で"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-seido-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "いつまでに何をするかが分かる",
+    "sub": "社内への案内もすぐ",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/seido/caps/2d-item.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "40%",
+    "30%"
+   ],
+   "telop": {
+    "main": "やること・出典・国会の議論",
+    "sub": "項目ごとにまとめて"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/seido/caps/2d-ai.png",
+   "duration": 4.5,
+   "zoom_from": 1.05,
+   "zoom_to": 1.0,
+   "origin": [
+    "50%",
+    "30%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で御社に",
+    "sub": "業種の項目も足せる・ソースコードごと御社に残る"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "法改正カレンダーを2日で\n— 2日シリーズ 第34弾",
+   "sub": "Kurage 経営者の制度カレンダー のソースコード付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-seido",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "うちに関係ある\n法改正はどれ？",
+  "sub": "自社の期限が分かる法改正カレンダーを2日で",
+  "badge": "2日シリーズ 第34弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-seido-b-8s.mp4"
+ }
+}
