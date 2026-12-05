@@ -1,0 +1,118 @@
+{
+ "id": "ai-2days-toshi-pv-40s",
+ "name": "2日シリーズ第43弾 用途地域を住所で調べる仕組み（Kurage 都市計画ナビ）40秒PV",
+ "width": 1920,
+ "height": 1080,
+ "narration": {
+  "reading": "この土地の用途地域は、と聞かれるたびに、都市計画の地図を開いていませんか。クラゲ都市計画ナビは、住所を入れるだけで、用途地域と、けんぺい率と、容積率、市街化調整区域かどうか、防火地域、近くの都市計画道路まで、一度に返します。国土交通省の全国のデータ入りです。この仕組みを、エンジニアと一緒に、二日で、御社のサイトに置きます。ソースコードごと、御社に残ります。",
+  "delay": 1.0,
+  "must_hear": [
+   "用途地域",
+   "容積"
+  ],
+  "file": "/home/kojima/work/kappstore/ai2days/toshi/narration.wav"
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-toshi-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "「この土地の用途地域は？」毎回地図を開いていませんか",
+    "sub": "拡大して境目を探して、建ぺい率を読み取る",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/toshi/caps/2d-result.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.06,
+   "origin": [
+    "40%",
+    "35%"
+   ],
+   "telop": {
+    "main": "住所で都市計画を一度に",
+    "sub": "Kurage 都市計画ナビ"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/toshi/caps/2d-top.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "30%",
+    "40%"
+   ],
+   "telop": {
+    "main": "用途地域・建ぺい率・容積率・市街化調整区域",
+    "sub": "防火地域・地区計画・都市計画道路も"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-toshi-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "御社のサイトに、御社の名前で",
+    "sub": "お客さまへの説明と問い合わせに",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/toshi/caps/2d-city.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "40%",
+    "30%"
+   ],
+   "telop": {
+    "main": "市区町村ごとの内訳も",
+    "sub": "国土交通省の全国データ・1,377市区町村"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/toshi/caps/2d-ai.png",
+   "duration": 4.5,
+   "zoom_from": 1.05,
+   "zoom_to": 1.0,
+   "origin": [
+    "50%",
+    "30%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で御社に",
+    "sub": "AI からも読める・ソースコードごと御社に残る"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "用途地域の調べ方を自社サイトに2日で\n— 2日シリーズ 第43弾",
+   "sub": "Kurage 都市計画ナビ のソースコード付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-toshi",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "「この土地の用途地域は？」\n毎回地図を開いていませんか",
+  "sub": "用途地域の調べ方を自社サイトに2日で",
+  "badge": "2日シリーズ 第43弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-toshi-b-8s.mp4"
+ }
+}
