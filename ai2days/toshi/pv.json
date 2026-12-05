@@ -1,8 +1,8 @@
 {
  "id": "ai-2days-toshi-pv-40s",
- "name": "2日シリーズ第43弾 用途地域を住所で調べる仕組み（Kurage 都市計画ナビ）40秒PV",
- "width": 1920,
- "height": 1080,
+ "name": "2日シリーズ第43弾 用途地域を住所で調べる仕組み（Kurage 都市計画ナビ）40秒PV 縦長（ショート兼用）",
+ "width": 1080,
+ "height": 1920,
  "narration": {
   "reading": "この土地の用途地域は、と聞かれるたびに、都市計画の地図を開いていませんか。クラゲ都市計画ナビは、住所を入れるだけで、用途地域と、けんぺい率と、容積率、市街化調整区域かどうか、防火地域、近くの都市計画道路まで、一度に返します。国土交通省の全国のデータ入りです。この仕組みを、エンジニアと一緒に、二日で、御社のサイトに置きます。ソースコードごと、御社に残ります。",
   "delay": 1.0,
@@ -27,13 +27,13 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/toshi/caps/2d-result.png",
+   "file": "/home/kojima/work/kappstore/ai2days/toshi/caps/sp-result.png",
    "duration": 6.5,
    "zoom_from": 1.0,
-   "zoom_to": 1.06,
+   "zoom_to": 1.04,
    "origin": [
-    "40%",
-    "35%"
+    "50%",
+    "40%"
    ],
    "telop": {
     "main": "住所で都市計画を一度に",
@@ -42,12 +42,12 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/toshi/caps/2d-top.png",
+   "file": "/home/kojima/work/kappstore/ai2days/toshi/caps/sp-top.png",
    "duration": 6.5,
    "zoom_from": 1.0,
-   "zoom_to": 1.05,
+   "zoom_to": 1.04,
    "origin": [
-    "30%",
+    "50%",
     "40%"
    ],
    "telop": {
@@ -69,13 +69,13 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/toshi/caps/2d-city.png",
+   "file": "/home/kojima/work/kappstore/ai2days/toshi/caps/sp-city.png",
    "duration": 4.5,
    "zoom_from": 1.0,
-   "zoom_to": 1.05,
+   "zoom_to": 1.04,
    "origin": [
-    "40%",
-    "30%"
+    "50%",
+    "40%"
    ],
    "telop": {
     "main": "市区町村ごとの内訳も",
@@ -84,13 +84,13 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/toshi/caps/2d-ai.png",
+   "file": "/home/kojima/work/kappstore/ai2days/toshi/caps/sp-ai.png",
    "duration": 4.5,
-   "zoom_from": 1.05,
-   "zoom_to": 1.0,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
    "origin": [
     "50%",
-    "30%"
+    "40%"
    ],
    "telop": {
     "main": "エンジニアと一緒に、2日で御社に",

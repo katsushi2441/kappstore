@@ -10,8 +10,11 @@ slug = sys.argv[1]; D = Path(__file__).resolve().parents[1] / slug
 src = (D / "caps.py").read_text(encoding="utf-8")
 lines = []
 for l in src.splitlines():
-    if re.search(r'shoot\(b, \{"width": 1366', l): continue
-    if re.search(r'shoot\(b, \{"width": 1600, "height": 900\}, 1\.2', l):
+    if re.search(r'shoot\((?:b, )?\{"width": 1366', l):
+        if not re.search(r'=\s*shoot\(', l): continue
+        l = l.replace('str(LP / f"{n}.png")', 'f"/tmp/claude-1000/spcap-{n}.png"')   # 戻り値を使う回（adcheck）は撮るだけ撮って捨てる
+        assert "spcap-" in l, l
+    if re.search(r'shoot\((?:b, )?\{"width": 1600, "height": 900\}, 1\.2', l):
         l = l.replace('{"width": 1600, "height": 900}, 1.2', '{"width": 432, "height": 768}, 2.5').replace('f"2d-{n}.png"', 'f"sp-{n}.png"')
         assert "sp-{n}" in l, l
     lines.append(l)

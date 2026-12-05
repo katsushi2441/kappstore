@@ -1,8 +1,8 @@
 {
  "id": "ai-2days-nisa-pv-40s",
- "name": "2日シリーズ第47弾 NISA の枠計算・試算（Kurage NISA 枠計算・試算）40秒PV",
- "width": 1920,
- "height": 1080,
+ "name": "2日シリーズ第47弾 NISA の枠計算・試算（Kurage NISA 枠計算・試算）40秒PV 縦長（ショート兼用）",
+ "width": 1080,
+ "height": 1920,
  "narration": {
   "reading": "ニーサの枠はあといくら、売ったらどうなる、と聞かれるたびに、電卓で計算していませんか。クラゲ、ニーサ枠計算・試算は、取引を入れると、年ごとの枠の残りと、売った分が翌年にいくら戻るかを計算し、積み立ての幅と、運用の手数料で、いくら変わるかまで見せます。特定の商品は勧めません。この仕組みを、エンジニアと一緒に、二日で、御社のホームページに置きます。ソースコードごと、御社に残ります。",
   "delay": 1.0,
@@ -27,13 +27,13 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/nisa/caps/2d-waku.png",
+   "file": "/home/kojima/work/kappstore/ai2days/nisa/caps/sp-waku.png",
    "duration": 6.5,
    "zoom_from": 1.0,
-   "zoom_to": 1.06,
+   "zoom_to": 1.04,
    "origin": [
-    "40%",
-    "35%"
+    "50%",
+    "40%"
    ],
    "telop": {
     "main": "枠の残りと、翌年の復活を年ごとに",
@@ -42,12 +42,12 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/nisa/caps/2d-sim.png",
+   "file": "/home/kojima/work/kappstore/ai2days/nisa/caps/sp-sim.png",
    "duration": 6.5,
    "zoom_from": 1.0,
-   "zoom_to": 1.05,
+   "zoom_to": 1.04,
    "origin": [
-    "30%",
+    "50%",
     "40%"
    ],
    "telop": {
@@ -69,13 +69,13 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/nisa/caps/2d-funds.png",
+   "file": "/home/kojima/work/kappstore/ai2days/nisa/caps/sp-funds.png",
    "duration": 4.5,
    "zoom_from": 1.0,
-   "zoom_to": 1.05,
+   "zoom_to": 1.04,
    "origin": [
-    "40%",
-    "30%"
+    "50%",
+    "40%"
    ],
    "telop": {
     "main": "対象商品を中身で見る",
@@ -84,13 +84,13 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/nisa/caps/2d-ai.png",
+   "file": "/home/kojima/work/kappstore/ai2days/nisa/caps/sp-ai.png",
    "duration": 4.5,
-   "zoom_from": 1.05,
-   "zoom_to": 1.0,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
    "origin": [
     "50%",
-    "30%"
+    "40%"
    ],
    "telop": {
     "main": "エンジニアと一緒に、2日で御社に",

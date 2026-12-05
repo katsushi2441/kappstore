@@ -1,8 +1,8 @@
 {
  "id": "ai-2days-aftercare-pv-40s",
- "name": "2日シリーズ第45弾 亡くなった後の手続きの案内（Kurage AfterCare Navi）40秒PV",
- "width": 1920,
- "height": 1080,
+ "name": "2日シリーズ第45弾 亡くなった後の手続きの案内（Kurage AfterCare Navi）40秒PV 縦長（ショート兼用）",
+ "width": 1080,
+ "height": 1920,
  "narration": {
   "reading": "このあと何をすればいいですか、と聞かれるたびに、同じ説明を口でしていませんか。クラゲ、アフターケアナビは、故人の状況をえらぶと、四十八件の手続きのうち、当てはまるものだけを、期限の順に残し、窓口と、持っていくもの、根拠の条文を添えます。この仕組みを、エンジニアと一緒に、二日で、御社に合わせます。ご遺族には、御社の名前でお渡しできます。ソースコードごと、御社に残ります。",
   "delay": 1.0,
@@ -27,13 +27,13 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/aftercare/caps/2d-result.png",
+   "file": "/home/kojima/work/kappstore/ai2days/aftercare/caps/sp-result.png",
    "duration": 6.5,
    "zoom_from": 1.0,
-   "zoom_to": 1.06,
+   "zoom_to": 1.04,
    "origin": [
-    "40%",
-    "35%"
+    "50%",
+    "40%"
    ],
    "telop": {
     "main": "当てはまる手続きだけを期限の順に",
@@ -42,12 +42,12 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/aftercare/caps/2d-select.png",
+   "file": "/home/kojima/work/kappstore/ai2days/aftercare/caps/sp-select.png",
    "duration": 6.5,
    "zoom_from": 1.0,
-   "zoom_to": 1.05,
+   "zoom_to": 1.04,
    "origin": [
-    "30%",
+    "50%",
     "40%"
    ],
    "telop": {
@@ -69,13 +69,13 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/aftercare/caps/2d-detail.png",
+   "file": "/home/kojima/work/kappstore/ai2days/aftercare/caps/sp-detail.png",
    "duration": 4.5,
    "zoom_from": 1.0,
-   "zoom_to": 1.05,
+   "zoom_to": 1.04,
    "origin": [
-    "40%",
-    "30%"
+    "50%",
+    "40%"
    ],
    "telop": {
     "main": "期限に根拠の条文を添える",
@@ -84,13 +84,13 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/aftercare/caps/2d-ai.png",
+   "file": "/home/kojima/work/kappstore/ai2days/aftercare/caps/sp-ai.png",
    "duration": 4.5,
-   "zoom_from": 1.05,
-   "zoom_to": 1.0,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
    "origin": [
     "50%",
-    "30%"
+    "40%"
    ],
    "telop": {
     "main": "エンジニアと一緒に、2日で御社に",
@@ -100,7 +100,7 @@
   {
    "type": "endcard",
    "duration": 6,
-   "title": "亡くなった後の手続き一覧を2日で\n— 2日シリーズ 第45弾",
+   "title": "亡くなった後の手続き一覧を\n2日で — 第45弾",
    "sub": "Kurage AfterCare Navi のソースコード付き・愛知県内",
    "url1": "kappstore.exbridge.jp/ai-2days-aftercare",
    "url2": "株式会社エクスブリッジ（名古屋）",

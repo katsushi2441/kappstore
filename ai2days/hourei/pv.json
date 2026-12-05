@@ -1,8 +1,8 @@
 {
  "id": "ai-2days-hourei-pv-40s",
- "name": "2日シリーズ第38弾 法令チェックシート（Kurage 法令チェックシートAI）40秒PV",
- "width": 1920,
- "height": 1080,
+ "name": "2日シリーズ第38弾 法令チェックシート（Kurage 法令チェックシートAI）40秒PV 縦長（ショート兼用）",
+ "width": 1080,
+ "height": 1920,
  "narration": {
   "reading": "アイエスオーやハサップの審査で求められる、守るべき法令の一覧づくり、毎年手探りになっていませんか。クラゲ、法令チェックシートAIは、AIの質問に答えるだけで、会社に当てはまる法令の項目を、根拠の条文と、やることつきで並べます。項目は、人が条文で確かめたものだけです。この仕組みを、エンジニアと一緒に、二日で、御社に合わせます。",
   "delay": 1.0,
@@ -27,13 +27,13 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/hourei/caps/2d-interview.png",
+   "file": "/home/kojima/work/kappstore/ai2days/hourei/caps/sp-interview.png",
    "duration": 6.5,
    "zoom_from": 1.0,
-   "zoom_to": 1.06,
+   "zoom_to": 1.04,
    "origin": [
-    "40%",
-    "35%"
+    "50%",
+    "40%"
    ],
    "telop": {
     "main": "AI の質問に答えるだけ",
@@ -42,12 +42,12 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/hourei/caps/2d-sheet.png",
+   "file": "/home/kojima/work/kappstore/ai2days/hourei/caps/sp-sheet.png",
    "duration": 6.5,
    "zoom_from": 1.0,
-   "zoom_to": 1.05,
+   "zoom_to": 1.04,
    "origin": [
-    "30%",
+    "50%",
     "40%"
    ],
    "telop": {
@@ -69,13 +69,13 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/hourei/caps/2d-top.png",
+   "file": "/home/kojima/work/kappstore/ai2days/hourei/caps/sp-top.png",
    "duration": 4.5,
    "zoom_from": 1.0,
-   "zoom_to": 1.05,
+   "zoom_to": 1.04,
    "origin": [
-    "40%",
-    "30%"
+    "50%",
+    "40%"
    ],
    "telop": {
     "main": "情報・個人情報と食品衛生",
@@ -84,13 +84,13 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/hourei/caps/2d-ai.png",
+   "file": "/home/kojima/work/kappstore/ai2days/hourei/caps/sp-ai.png",
    "duration": 4.5,
-   "zoom_from": 1.05,
-   "zoom_to": 1.0,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
    "origin": [
     "50%",
-    "30%"
+    "40%"
    ],
    "telop": {
     "main": "エンジニアと一緒に、2日で御社に",
@@ -100,7 +100,7 @@
   {
    "type": "endcard",
    "duration": 6,
-   "title": "法令チェックシートを2日で\n— 2日シリーズ 第38弾",
+   "title": "法令チェックシートを\n2日で — 第38弾",
    "sub": "Kurage 法令チェックシートAI のソースコード付き・愛知県内",
    "url1": "kappstore.exbridge.jp/ai-2days-hourei",
    "url2": "株式会社エクスブリッジ（名古屋）",

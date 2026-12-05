@@ -1,8 +1,8 @@
 {
  "id": "ai-2days-kensetsu-pv-40s",
- "name": "2日シリーズ第37弾 建設業許可の更新管理（Kurage 建設業許可 期限管理）40秒PV",
- "width": 1920,
- "height": 1080,
+ "name": "2日シリーズ第37弾 建設業許可の更新管理（Kurage 建設業許可 期限管理）40秒PV 縦長（ショート兼用）",
+ "width": 1080,
+ "height": 1920,
  "narration": {
   "reading": "顧客の建設業許可の更新の期限、エクセルと記憶で追いかけていませんか。クラゲ、建設業許可、期限管理は、許可の日付と、決算の月から、更新の申請と、決算変更届の期限を、法律のとおりに数え、近いものから並べて、その前にメールで知らせます。この仕組みを、エンジニアと一緒に、二日で、御社に合わせます。ソースコードごと、御社に残ります。",
   "delay": 1.0,
@@ -27,13 +27,13 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/kensetsu/caps/2d-top.png",
+   "file": "/home/kojima/work/kappstore/ai2days/kensetsu/caps/sp-top.png",
    "duration": 6.5,
    "zoom_from": 1.0,
-   "zoom_to": 1.06,
+   "zoom_to": 1.04,
    "origin": [
-    "40%",
-    "35%"
+    "50%",
+    "40%"
    ],
    "telop": {
     "main": "期限の近い順に並ぶ",
@@ -42,12 +42,12 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/kensetsu/caps/2d-calc.png",
+   "file": "/home/kojima/work/kappstore/ai2days/kensetsu/caps/sp-calc.png",
    "duration": 6.5,
    "zoom_from": 1.0,
-   "zoom_to": 1.05,
+   "zoom_to": 1.04,
    "origin": [
-    "30%",
+    "50%",
     "40%"
    ],
    "telop": {
@@ -69,13 +69,13 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/kensetsu/caps/2d-edit.png",
+   "file": "/home/kojima/work/kappstore/ai2days/kensetsu/caps/sp-edit.png",
    "duration": 4.5,
    "zoom_from": 1.0,
-   "zoom_to": 1.05,
+   "zoom_to": 1.04,
    "origin": [
-    "40%",
-    "30%"
+    "50%",
+    "40%"
    ],
    "telop": {
     "main": "提出したら記録して次の期限へ",
@@ -84,13 +84,13 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/kensetsu/caps/2d-ai.png",
+   "file": "/home/kojima/work/kappstore/ai2days/kensetsu/caps/sp-ai.png",
    "duration": 4.5,
-   "zoom_from": 1.05,
-   "zoom_to": 1.0,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
    "origin": [
     "50%",
-    "30%"
+    "40%"
    ],
    "telop": {
     "main": "エンジニアと一緒に、2日で御社に",
@@ -100,7 +100,7 @@
   {
    "type": "endcard",
    "duration": 6,
-   "title": "建設業許可の更新管理を2日で\n— 2日シリーズ 第37弾",
+   "title": "建設業許可の更新管理を\n2日で — 第37弾",
    "sub": "Kurage 建設業許可 期限管理 のソースコード付き・愛知県内",
    "url1": "kappstore.exbridge.jp/ai-2days-kensetsu",
    "url2": "株式会社エクスブリッジ（名古屋）",

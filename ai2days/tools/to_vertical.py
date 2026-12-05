@@ -13,5 +13,8 @@ for s in d["scenes"]:
         f = Path(s["file"]); n = f.name.replace("2d-", "sp-", 1); sp = f.with_name(n)
         assert sp.exists(), f"{sp} が無い（tools/sp_caps.py {slug} を先に）"
         s["file"] = str(sp); s["zoom_from"], s["zoom_to"], s["origin"] = 1.0, 1.04, ["50%", "40%"]
+for s in d["scenes"]:
+    if s["type"] == "endcard" and "を2日で\n— 2日シリーズ " in s.get("title", ""):   # 縦長は幅が狭いので「…を／2日で — 第N弾」
+        s["title"] = s["title"].replace("を2日で\n— 2日シリーズ ", "を\n2日で — ")
 p.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 print(slug, "縦長:", [Path(s.get("file", "")).name for s in d["scenes"]])

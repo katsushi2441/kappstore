@@ -1,8 +1,8 @@
 {
  "id": "ai-2days-shinsei-pv-40s",
- "name": "2日シリーズ第40弾 申請書の自動記入（Kurage 申請書記入アシスト）40秒PV",
- "width": 1920,
- "height": 1080,
+ "name": "2日シリーズ第40弾 申請書の自動記入（Kurage 申請書記入アシスト）40秒PV 縦長（ショート兼用）",
+ "width": 1080,
+ "height": 1920,
  "narration": {
   "reading": "申請書のたびに、会社名や住所を、手で書き写していませんか。クラゲ、申請書記入アシストは、ワードやエクセル、PDFの様式を上げると、空欄を見つけて、日付と会社の情報など、分かるところだけを、元の書式のまま埋めます。AIに文章は作らせません。この仕組みを、エンジニアと一緒に、二日で、御社に合わせます。",
   "delay": 1.0,
@@ -27,13 +27,13 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/shinsei/caps/2d-result.png",
+   "file": "/home/kojima/work/kappstore/ai2days/shinsei/caps/sp-result.png",
    "duration": 6.5,
    "zoom_from": 1.0,
-   "zoom_to": 1.06,
+   "zoom_to": 1.04,
    "origin": [
-    "40%",
-    "35%"
+    "50%",
+    "40%"
    ],
    "telop": {
     "main": "空欄を見つけて、分かるところだけ埋める",
@@ -42,12 +42,12 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/shinsei/caps/2d-profile.png",
+   "file": "/home/kojima/work/kappstore/ai2days/shinsei/caps/sp-profile.png",
    "duration": 6.5,
    "zoom_from": 1.0,
-   "zoom_to": 1.05,
+   "zoom_to": 1.04,
    "origin": [
-    "30%",
+    "50%",
     "40%"
    ],
    "telop": {
@@ -69,13 +69,13 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/shinsei/caps/2d-top.png",
+   "file": "/home/kojima/work/kappstore/ai2days/shinsei/caps/sp-top.png",
    "duration": 4.5,
    "zoom_from": 1.0,
-   "zoom_to": 1.05,
+   "zoom_to": 1.04,
    "origin": [
-    "40%",
-    "30%"
+    "50%",
+    "40%"
    ],
    "telop": {
     "main": "AI は社内のサーバーで動く",
@@ -84,13 +84,13 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/shinsei/caps/2d-ai.png",
+   "file": "/home/kojima/work/kappstore/ai2days/shinsei/caps/sp-ai.png",
    "duration": 4.5,
-   "zoom_from": 1.05,
-   "zoom_to": 1.0,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
    "origin": [
     "50%",
-    "30%"
+    "40%"
    ],
    "telop": {
     "main": "エンジニアと一緒に、2日で御社に",
@@ -100,7 +100,7 @@
   {
    "type": "endcard",
    "duration": 6,
-   "title": "申請書の自動記入を2日で\n— 2日シリーズ 第40弾",
+   "title": "申請書の自動記入を\n2日で — 第40弾",
    "sub": "Kurage 申請書記入アシスト のソースコード付き・愛知県内",
    "url1": "kappstore.exbridge.jp/ai-2days-shinsei",
    "url2": "株式会社エクスブリッジ（名古屋）",

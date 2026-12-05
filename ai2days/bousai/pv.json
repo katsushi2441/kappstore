@@ -1,8 +1,8 @@
 {
  "id": "ai-2days-bousai-pv-40s",
- "name": "2日シリーズ第44弾 施設の防災AIチャット（Kurage 防災AIチャット）40秒PV",
- "width": 1920,
- "height": 1080,
+ "name": "2日シリーズ第44弾 施設の防災AIチャット（Kurage 防災AIチャット）40秒PV 縦長（ショート兼用）",
+ "width": 1080,
+ "height": 1920,
  "narration": {
   "reading": "大雨や台風のたびに、気象庁や市のサイトを、いくつも開いて見比べていませんか。クラゲ防災AIチャットは、施設の住所で、逃げた方がいい？と聞くと、警報、キキクル、雨の量、台風、市の避難情報、その場所の浸水の想定を一つの画面に集め、警戒レベルと、いまやることを、決まった規則で答えます。この仕組みを、エンジニアと一緒に、二日で、御社に合わせます。ソースコードごと、御社に残ります。",
   "delay": 1.0,
@@ -27,13 +27,13 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/bousai/caps/2d-answer.png",
+   "file": "/home/kojima/work/kappstore/ai2days/bousai/caps/sp-answer.png",
    "duration": 6.5,
    "zoom_from": 1.0,
-   "zoom_to": 1.06,
+   "zoom_to": 1.04,
    "origin": [
-    "40%",
-    "35%"
+    "50%",
+    "40%"
    ],
    "telop": {
     "main": "施設の住所で「逃げる？」に答える",
@@ -42,12 +42,12 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/bousai/caps/2d-top.png",
+   "file": "/home/kojima/work/kappstore/ai2days/bousai/caps/sp-top.png",
    "duration": 6.5,
    "zoom_from": 1.0,
-   "zoom_to": 1.05,
+   "zoom_to": 1.04,
    "origin": [
-    "30%",
+    "50%",
     "40%"
    ],
    "telop": {
@@ -69,13 +69,13 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/bousai/caps/2d-cards.png",
+   "file": "/home/kojima/work/kappstore/ai2days/bousai/caps/sp-cards.png",
    "duration": 4.5,
    "zoom_from": 1.0,
-   "zoom_to": 1.05,
+   "zoom_to": 1.04,
    "origin": [
-    "40%",
-    "30%"
+    "50%",
+    "40%"
    ],
    "telop": {
     "main": "浸水の想定・雨量・キキクル・台風",
@@ -84,13 +84,13 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/bousai/caps/2d-ai.png",
+   "file": "/home/kojima/work/kappstore/ai2days/bousai/caps/sp-ai.png",
    "duration": 4.5,
-   "zoom_from": 1.05,
-   "zoom_to": 1.0,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
    "origin": [
     "50%",
-    "30%"
+    "40%"
    ],
    "telop": {
     "main": "エンジニアと一緒に、2日で御社に",
@@ -100,7 +100,7 @@
   {
    "type": "endcard",
    "duration": 6,
-   "title": "防災システムを2日で\n— 2日シリーズ 第44弾",
+   "title": "防災システムを\n2日で — 第44弾",
    "sub": "Kurage 防災AIチャット のソースコード付き・愛知県内",
    "url1": "kappstore.exbridge.jp/ai-2days-bousai",
    "url2": "株式会社エクスブリッジ（名古屋）",

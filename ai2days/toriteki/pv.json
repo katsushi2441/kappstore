@@ -1,8 +1,8 @@
 {
  "id": "ai-2days-toriteki-pv-40s",
- "name": "2日シリーズ第32弾 取適法の対応（Kurage 取適法チェック）40秒PV",
- "width": 1920,
- "height": 1080,
+ "name": "2日シリーズ第32弾 取適法の対応（Kurage 取適法チェック）40秒PV 縦長（ショート兼用）",
+ "width": 1080,
+ "height": 1920,
  "narration": {
   "reading": "したうけほうが、とりてきほうに、変わりました。仕事を頼んでいる取引先の、どこが対象か、分かっていますか。クラゲ、とりてきほうチェックは、取引の内容と、資本金や従業員の数から、対象の取引先を洗い出し、発注書や支払いの期日、手形、価格の協議など、見直すところを並べます。この仕組みを、エンジニアと一緒に、二日で、御社に合わせます。ソースコードごと、御社に残ります。",
   "delay": 1.0,
@@ -27,13 +27,13 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/toriteki/caps/2d-top.png",
+   "file": "/home/kojima/work/kappstore/ai2days/toriteki/caps/sp-top.png",
    "duration": 6.5,
    "zoom_from": 1.0,
-   "zoom_to": 1.06,
+   "zoom_to": 1.04,
    "origin": [
-    "40%",
-    "35%"
+    "50%",
+    "40%"
    ],
    "telop": {
     "main": "資本金と従業員から、対象を判定",
@@ -42,12 +42,12 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/toriteki/caps/2d-check.png",
+   "file": "/home/kojima/work/kappstore/ai2days/toriteki/caps/sp-check.png",
    "duration": 6.5,
    "zoom_from": 1.0,
-   "zoom_to": 1.05,
+   "zoom_to": 1.04,
    "origin": [
-    "30%",
+    "50%",
     "40%"
    ],
    "telop": {
@@ -69,13 +69,13 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/toriteki/caps/2d-result.png",
+   "file": "/home/kojima/work/kappstore/ai2days/toriteki/caps/sp-result.png",
    "duration": 4.5,
    "zoom_from": 1.0,
-   "zoom_to": 1.05,
+   "zoom_to": 1.04,
    "origin": [
-    "40%",
-    "30%"
+    "50%",
+    "40%"
    ],
    "telop": {
     "main": "何が問題か・どうするか",
@@ -84,13 +84,13 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/toriteki/caps/2d-ai.png",
+   "file": "/home/kojima/work/kappstore/ai2days/toriteki/caps/sp-ai.png",
    "duration": 4.5,
-   "zoom_from": 1.05,
-   "zoom_to": 1.0,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
    "origin": [
     "50%",
-    "30%"
+    "40%"
    ],
    "telop": {
     "main": "エンジニアと一緒に、2日で御社に",
@@ -100,7 +100,7 @@
   {
    "type": "endcard",
    "duration": 6,
-   "title": "取適法の対応を2日で\n— 2日シリーズ 第32弾",
+   "title": "取適法の対応を\n2日で — 第32弾",
    "sub": "Kurage 取適法チェック のソースコード付き・愛知県内",
    "url1": "kappstore.exbridge.jp/ai-2days-toriteki",
    "url2": "株式会社エクスブリッジ（名古屋）",

@@ -1,8 +1,8 @@
 {
  "id": "ai-2days-goui-pv-40s",
- "name": "2日シリーズ第50弾 合意形成AI（Kurage 合意形成AI（合意点マップ））40秒PV",
- "width": 1920,
- "height": 1080,
+ "name": "2日シリーズ第50弾 合意形成AI（Kurage 合意形成AI（合意点マップ））40秒PV 縦長（ショート兼用）",
+ "width": 1080,
+ "height": 1920,
  "narration": {
   "reading": "アンケートの自由記述を全部読んでも、結局どこなら合意できるのかが、分からないままになっていませんか。クラゲ、合意形成AIは、自由記述から賛成と反対を押せる論点を立てて、意見のグループを分け、立場が違う人たちがそろって賛成した点と、割れている点を出します。読み取りは社内に置いたAIで行い、外には出しません。この仕組みを、エンジニアと一緒に、二日で、御社の中に置きます。ソースコードごと、御社に残ります。",
   "delay": 1.0,
@@ -27,13 +27,13 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/goui/caps/2d-vote.png",
+   "file": "/home/kojima/work/kappstore/ai2days/goui/caps/sp-vote.png",
    "duration": 6.5,
    "zoom_from": 1.0,
-   "zoom_to": 1.06,
+   "zoom_to": 1.04,
    "origin": [
-    "40%",
-    "35%"
+    "50%",
+    "40%"
    ],
    "telop": {
     "main": "論点ごとに、賛成・反対を押してもらう",
@@ -42,12 +42,12 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/goui/caps/2d-agree.png",
+   "file": "/home/kojima/work/kappstore/ai2days/goui/caps/sp-agree.png",
    "duration": 6.5,
    "zoom_from": 1.0,
-   "zoom_to": 1.05,
+   "zoom_to": 1.04,
    "origin": [
-    "30%",
+    "50%",
     "40%"
    ],
    "telop": {
@@ -69,13 +69,13 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/goui/caps/2d-split.png",
+   "file": "/home/kojima/work/kappstore/ai2days/goui/caps/sp-split.png",
    "duration": 4.5,
    "zoom_from": 1.0,
-   "zoom_to": 1.05,
+   "zoom_to": 1.04,
    "origin": [
-    "40%",
-    "30%"
+    "50%",
+    "40%"
    ],
    "telop": {
     "main": "割れている点と、もとのコメント",
@@ -84,13 +84,13 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/goui/caps/2d-ai.png",
+   "file": "/home/kojima/work/kappstore/ai2days/goui/caps/sp-ai.png",
    "duration": 4.5,
-   "zoom_from": 1.05,
-   "zoom_to": 1.0,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
    "origin": [
     "50%",
-    "30%"
+    "40%"
    ],
    "telop": {
     "main": "エンジニアと一緒に、2日で御社に",
@@ -100,7 +100,7 @@
   {
    "type": "endcard",
    "duration": 6,
-   "title": "合意形成AIを2日で\n— 2日シリーズ 第50弾",
+   "title": "合意形成AIを\n2日で — 第50弾",
    "sub": "Kurage 合意形成AI（合意点マップ）のソースコード付き・愛知県内",
    "url1": "kappstore.exbridge.jp/ai-2days-goui",
    "url2": "株式会社エクスブリッジ（名古屋）",

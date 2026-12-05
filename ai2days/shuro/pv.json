@@ -1,8 +1,8 @@
 {
  "id": "ai-2days-shuro-pv-40s",
- "name": "2日シリーズ第48弾 就労継続支援の事業所ナビ（Kurage 就労継続支援ナビ）40秒PV",
- "width": 1920,
- "height": 1080,
+ "name": "2日シリーズ第48弾 就労継続支援の事業所ナビ（Kurage 就労継続支援ナビ）40秒PV 縦長（ショート兼用）",
+ "width": 1080,
+ "height": 1920,
  "narration": {
   "reading": "家の近くにある、就労継続支援の事業所はどこ、と聞かれるたびに、いくつもの一覧や地図を見比べていませんか。クラゲ、就労継続支援ナビは、住所を入れると、近くのエー型やビー型の事業所を、距離の順に、定員や営業時間つきで出し、市町村ごとの件数の移り変わりと、公表データから消えた事業所まで見せます。この仕組みを、エンジニアと一緒に、二日で、御社のホームページに置きます。ソースコードごと、御社に残ります。",
   "delay": 1.0,
@@ -27,13 +27,13 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/shuro/caps/2d-search.png",
+   "file": "/home/kojima/work/kappstore/ai2days/shuro/caps/sp-search.png",
    "duration": 6.5,
    "zoom_from": 1.0,
-   "zoom_to": 1.06,
+   "zoom_to": 1.04,
    "origin": [
-    "40%",
-    "35%"
+    "50%",
+    "40%"
    ],
    "telop": {
     "main": "住所から、通える事業所を近い順に",
@@ -42,12 +42,12 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/shuro/caps/2d-city.png",
+   "file": "/home/kojima/work/kappstore/ai2days/shuro/caps/sp-city.png",
    "duration": 6.5,
    "zoom_from": 1.0,
-   "zoom_to": 1.05,
+   "zoom_to": 1.04,
    "origin": [
-    "30%",
+    "50%",
     "40%"
    ],
    "telop": {
@@ -69,13 +69,13 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/shuro/caps/2d-gone.png",
+   "file": "/home/kojima/work/kappstore/ai2days/shuro/caps/sp-gone.png",
    "duration": 4.5,
    "zoom_from": 1.0,
-   "zoom_to": 1.05,
+   "zoom_to": 1.04,
    "origin": [
-    "40%",
-    "30%"
+    "50%",
+    "40%"
    ],
    "telop": {
     "main": "公表データから消えた事業所",
@@ -84,13 +84,13 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/shuro/caps/2d-ai.png",
+   "file": "/home/kojima/work/kappstore/ai2days/shuro/caps/sp-ai.png",
    "duration": 4.5,
-   "zoom_from": 1.05,
-   "zoom_to": 1.0,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
    "origin": [
     "50%",
-    "30%"
+    "40%"
    ],
    "telop": {
     "main": "エンジニアと一緒に、2日で御社に",
@@ -100,7 +100,7 @@
   {
    "type": "endcard",
    "duration": 6,
-   "title": "就労継続支援の事業所ナビを2日で\n— 2日シリーズ 第48弾",
+   "title": "就労継続支援の事業所ナビを\n2日で — 第48弾",
    "sub": "Kurage 就労継続支援ナビ のソースコード付き・愛知県内",
    "url1": "kappstore.exbridge.jp/ai-2days-shuro",
    "url2": "株式会社エクスブリッジ（名古屋）",

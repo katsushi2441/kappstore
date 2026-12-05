@@ -1,8 +1,8 @@
 {
  "id": "ai-2days-chinjo-pv-40s",
- "name": "2日シリーズ第49弾 後援会名簿・陳情の管理（Kurage 陳情・名簿）40秒PV",
- "width": 1920,
- "height": 1080,
+ "name": "2日シリーズ第49弾 後援会名簿・陳情の管理（Kurage 陳情・名簿）40秒PV 縦長（ショート兼用）",
+ "width": 1080,
+ "height": 1920,
  "narration": {
   "reading": "後援会の名簿はエクセル、陳情はノート、訪問の予定は秘書の頭の中、になっていませんか。クラゲ、陳情・名簿は、名簿の重複と家族をまとめ、しばらく訪問していない方を地図に出して回る順番を作り、陳情の受付から行政の回答までを、事務所の全員で同じ画面で確かめられるようにします。名簿は外のクラウドに預けません。この仕組みを、エンジニアと一緒に、二日で、事務所のサーバーに置きます。ソースコードごと、事務所に残ります。",
   "delay": 1.0,
@@ -27,13 +27,13 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/chinjo/caps/2d-home.png",
+   "file": "/home/kojima/work/kappstore/ai2days/chinjo/caps/sp-home.png",
    "duration": 6.5,
    "zoom_from": 1.0,
-   "zoom_to": 1.06,
+   "zoom_to": 1.04,
    "origin": [
-    "40%",
-    "35%"
+    "50%",
+    "40%"
    ],
    "telop": {
     "main": "今日やることが、最初の画面に",
@@ -42,12 +42,12 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/chinjo/caps/2d-cases.png",
+   "file": "/home/kojima/work/kappstore/ai2days/chinjo/caps/sp-cases.png",
    "duration": 6.5,
    "zoom_from": 1.0,
-   "zoom_to": 1.05,
+   "zoom_to": 1.04,
    "origin": [
-    "30%",
+    "50%",
     "40%"
    ],
    "telop": {
@@ -69,13 +69,13 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/chinjo/caps/2d-plan.png",
+   "file": "/home/kojima/work/kappstore/ai2days/chinjo/caps/sp-plan.png",
    "duration": 4.5,
    "zoom_from": 1.0,
-   "zoom_to": 1.05,
+   "zoom_to": 1.04,
    "origin": [
-    "40%",
-    "30%"
+    "50%",
+    "40%"
    ],
    "telop": {
     "main": "しばらく会えていない方を、近い順に",
@@ -84,13 +84,13 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/chinjo/caps/2d-ai.png",
+   "file": "/home/kojima/work/kappstore/ai2days/chinjo/caps/sp-ai.png",
    "duration": 4.5,
-   "zoom_from": 1.05,
-   "zoom_to": 1.0,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
    "origin": [
     "50%",
-    "30%"
+    "40%"
    ],
    "telop": {
     "main": "エンジニアと一緒に、2日で事務所に",
@@ -100,7 +100,7 @@
   {
    "type": "endcard",
    "duration": 6,
-   "title": "後援会名簿の管理を2日で\n— 2日シリーズ 第49弾",
+   "title": "後援会名簿の管理を\n2日で — 第49弾",
    "sub": "Kurage 陳情・名簿 のソースコード付き・愛知県内",
    "url1": "kappstore.exbridge.jp/ai-2days-chinjo",
    "url2": "株式会社エクスブリッジ（名古屋）",

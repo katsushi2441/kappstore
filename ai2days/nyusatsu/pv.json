@@ -1,8 +1,8 @@
 {
  "id": "ai-2days-nyusatsu-pv-40s",
- "name": "2日シリーズ第36弾 入札情報サービス（Kurage 入札情報ナビ）40秒PV",
- "width": 1920,
- "height": 1080,
+ "name": "2日シリーズ第36弾 入札情報サービス（Kurage 入札情報ナビ）40秒PV 縦長（ショート兼用）",
+ "width": 1080,
+ "height": 1920,
  "narration": {
   "reading": "国や自治体の入札の案件、毎朝いくつものサイトを見て回っていませんか。クラゲ、入札情報ナビは、国の入札ポータルサイトから案件を毎日取り込み、発注する役所ごと、都道府県ごとに一覧にして、キーワードで探せるようにします。この仕組みを、エンジニアと一緒に、二日で、御社に合わせます。毎月の利用料はなく、ソースコードごと、御社に残ります。",
   "delay": 1.0,
@@ -27,13 +27,13 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/nyusatsu/caps/2d-search.png",
+   "file": "/home/kojima/work/kappstore/ai2days/nyusatsu/caps/sp-search.png",
    "duration": 6.5,
    "zoom_from": 1.0,
-   "zoom_to": 1.06,
+   "zoom_to": 1.04,
    "origin": [
-    "40%",
-    "35%"
+    "50%",
+    "40%"
    ],
    "telop": {
     "main": "キーワードと都道府県で探す",
@@ -42,12 +42,12 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/nyusatsu/caps/2d-pref.png",
+   "file": "/home/kojima/work/kappstore/ai2days/nyusatsu/caps/sp-pref.png",
    "duration": 6.5,
    "zoom_from": 1.0,
-   "zoom_to": 1.05,
+   "zoom_to": 1.04,
    "origin": [
-    "30%",
+    "50%",
     "40%"
    ],
    "telop": {
@@ -69,13 +69,13 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/nyusatsu/caps/2d-org.png",
+   "file": "/home/kojima/work/kappstore/ai2days/nyusatsu/caps/sp-org.png",
    "duration": 4.5,
    "zoom_from": 1.0,
-   "zoom_to": 1.05,
+   "zoom_to": 1.04,
    "origin": [
-    "40%",
-    "30%"
+    "50%",
+    "40%"
    ],
    "telop": {
     "main": "機関ごとの公告と分類の内訳",
@@ -84,13 +84,13 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/nyusatsu/caps/2d-ai.png",
+   "file": "/home/kojima/work/kappstore/ai2days/nyusatsu/caps/sp-ai.png",
    "duration": 4.5,
-   "zoom_from": 1.05,
-   "zoom_to": 1.0,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
    "origin": [
     "50%",
-    "30%"
+    "40%"
    ],
    "telop": {
     "main": "エンジニアと一緒に、2日で御社に",
@@ -100,7 +100,7 @@
   {
    "type": "endcard",
    "duration": 6,
-   "title": "入札情報サービスを2日で\n— 2日シリーズ 第36弾",
+   "title": "入札情報サービスを\n2日で — 第36弾",
    "sub": "Kurage 入札情報ナビ のソースコード付き・愛知県内",
    "url1": "kappstore.exbridge.jp/ai-2days-nyusatsu",
    "url2": "株式会社エクスブリッジ（名古屋）",

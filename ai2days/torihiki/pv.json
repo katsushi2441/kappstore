@@ -1,8 +1,8 @@
 {
  "id": "ai-2days-torihiki-pv-40s",
- "name": "2日シリーズ第31弾 インボイス登録番号の一括確認（Kurage 取引先チェック）40秒PV",
- "width": 1920,
- "height": 1080,
+ "name": "2日シリーズ第31弾 インボイス登録番号の一括確認（Kurage 取引先チェック）40秒PV 縦長（ショート兼用）",
+ "width": 1080,
+ "height": 1920,
  "narration": {
   "reading": "取引先のインボイスの登録番号、一社ずつ、国税庁のサイトで調べていませんか。クラゲ、取引先チェックは、取引先の一覧を貼るだけで、国税庁の公表データとまとめて照らし合わせ、登録の取り消しや失効、合併や清算で閉じた会社を見つけて、確かめが要る取引先を上に並べます。この仕組みを、エンジニアと一緒に、二日で、御社に合わせます。ソースコードごと、御社に残ります。",
   "delay": 1.0,
@@ -27,13 +27,13 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/torihiki/caps/2d-top.png",
+   "file": "/home/kojima/work/kappstore/ai2days/torihiki/caps/sp-top.png",
    "duration": 6.5,
    "zoom_from": 1.0,
-   "zoom_to": 1.06,
+   "zoom_to": 1.04,
    "origin": [
-    "40%",
-    "35%"
+    "50%",
+    "40%"
    ],
    "telop": {
     "main": "取引先の一覧を貼るだけ",
@@ -42,12 +42,12 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/torihiki/caps/2d-result.png",
+   "file": "/home/kojima/work/kappstore/ai2days/torihiki/caps/sp-result.png",
    "duration": 6.5,
    "zoom_from": 1.0,
-   "zoom_to": 1.05,
+   "zoom_to": 1.04,
    "origin": [
-    "30%",
+    "50%",
     "40%"
    ],
    "telop": {
@@ -69,13 +69,13 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/torihiki/caps/2d-table.png",
+   "file": "/home/kojima/work/kappstore/ai2days/torihiki/caps/sp-table.png",
    "duration": 4.5,
    "zoom_from": 1.0,
-   "zoom_to": 1.05,
+   "zoom_to": 1.04,
    "origin": [
-    "40%",
-    "30%"
+    "50%",
+    "40%"
    ],
    "telop": {
     "main": "1社ずつの状態が分かる",
@@ -84,13 +84,13 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/torihiki/caps/2d-ai.png",
+   "file": "/home/kojima/work/kappstore/ai2days/torihiki/caps/sp-ai.png",
    "duration": 4.5,
-   "zoom_from": 1.05,
-   "zoom_to": 1.0,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
    "origin": [
     "50%",
-    "30%"
+    "40%"
    ],
    "telop": {
     "main": "エンジニアと一緒に、2日で御社に",
@@ -100,7 +100,7 @@
   {
    "type": "endcard",
    "duration": 6,
-   "title": "インボイス登録番号の確認を2日で\n— 2日シリーズ 第31弾",
+   "title": "インボイス登録番号の確認を\n2日で — 第31弾",
    "sub": "Kurage 取引先チェック のソースコード付き・愛知県内",
    "url1": "kappstore.exbridge.jp/ai-2days-torihiki",
    "url2": "株式会社エクスブリッジ（名古屋）",

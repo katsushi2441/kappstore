@@ -1,8 +1,8 @@
 {
  "id": "ai-2days-kaigo-pv-40s",
- "name": "2日シリーズ第46弾 要介護認定の調査項目ナビ（Kurage 要介護認定ナビ）40秒PV",
- "width": 1920,
- "height": 1080,
+ "name": "2日シリーズ第46弾 要介護認定の調査項目ナビ（Kurage 要介護認定ナビ）40秒PV 縦長（ショート兼用）",
+ "width": 1080,
+ "height": 1920,
  "narration": {
   "reading": "認定調査で何を聞かれるの、とご家族に聞かれるたびに、口で説明していませんか。クラゲ要介護認定ナビは、要介護認定の調査の、五十五の質問を、選択肢と、判断の基準まで、厚生労働省の文章のまま見せ、区分の分かれ目と、申請の窓口まで案内します。要介護度の予想はしません。この仕組みを、エンジニアと一緒に、二日で、御社のホームページに置きます。ソースコードごと、御社に残ります。",
   "delay": 1.0,
@@ -27,13 +27,13 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/kaigo/caps/2d-item.png",
+   "file": "/home/kojima/work/kappstore/ai2days/kaigo/caps/sp-item.png",
    "duration": 6.5,
    "zoom_from": 1.0,
-   "zoom_to": 1.06,
+   "zoom_to": 1.04,
    "origin": [
-    "40%",
-    "35%"
+    "50%",
+    "40%"
    ],
    "telop": {
     "main": "認定調査55問を原文のまま",
@@ -42,12 +42,12 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/kaigo/caps/2d-list.png",
+   "file": "/home/kojima/work/kappstore/ai2days/kaigo/caps/sp-list.png",
    "duration": 6.5,
    "zoom_from": 1.0,
-   "zoom_to": 1.05,
+   "zoom_to": 1.04,
    "origin": [
-    "30%",
+    "50%",
     "40%"
    ],
    "telop": {
@@ -69,13 +69,13 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/kaigo/caps/2d-kubun.png",
+   "file": "/home/kojima/work/kappstore/ai2days/kaigo/caps/sp-kubun.png",
    "duration": 4.5,
    "zoom_from": 1.0,
-   "zoom_to": 1.05,
+   "zoom_to": 1.04,
    "origin": [
-    "40%",
-    "30%"
+    "50%",
+    "40%"
    ],
    "telop": {
     "main": "区分の境目と根拠の条文",
@@ -84,13 +84,13 @@
   },
   {
    "type": "image",
-   "file": "/home/kojima/work/kappstore/ai2days/kaigo/caps/2d-ai.png",
+   "file": "/home/kojima/work/kappstore/ai2days/kaigo/caps/sp-ai.png",
    "duration": 4.5,
-   "zoom_from": 1.05,
-   "zoom_to": 1.0,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
    "origin": [
     "50%",
-    "30%"
+    "40%"
    ],
    "telop": {
     "main": "エンジニアと一緒に、2日で御社に",
@@ -100,7 +100,7 @@
   {
    "type": "endcard",
    "duration": 6,
-   "title": "要介護認定の調査項目ナビを2日で\n— 2日シリーズ 第46弾",
+   "title": "要介護認定の調査項目ナビを\n2日で — 第46弾",
    "sub": "Kurage 要介護認定ナビ のソースコード付き・愛知県内",
    "url1": "kappstore.exbridge.jp/ai-2days-kaigo",
    "url2": "株式会社エクスブリッジ（名古屋）",
