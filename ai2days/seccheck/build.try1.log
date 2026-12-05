@@ -1,0 +1,37 @@
+NG: render失敗 rc=1
+0/1215
+[2K  ███████░░░░░░░░░░░░░░░░░░  30%  Streaming frame 111/1215
+[2K  ███████░░░░░░░░░░░░░░░░░░  30%  Streaming frame 112/1215
+[2K  ███████░░░░░░░░░░░░░░░░░░  30%  Streaming frame 113/1215
+[2K  ███████░░░░░░░░░░░░░░░░░░  30%  Streaming frame 114/1215
+[2K  ███████░░░░░░░░░░░░░░░░░░  30%  Streaming frame 115/1215
+[2K  ███████░░░░░░░░░░░░░░░░░░  30%  Streaming frame 116/1215
+[2K  ███████░░░░░░░░░░░░░░░░░░  30%  Streaming frame 117/1215
+[2K  ███████░░░░░░░░░░░░░░░░░░  30%  Streaming frame 118/1215
+[2K  ███████░░░░░░░░░░░░░░░░░░  30%  Streaming frame 119/1215
+[2K  ███████░░░░░░░░░░░░░░░░░░  30%  Streaming frame 120/1215
+[2K  ███████░░░░░░░░░░░░░░░░░░  30%  Streaming frame 121/1215
+[2K  ███████░░░░░░░░░░░░░░░░░░  30%  Failed: Protocol error (Runtime.callFunctionOn): Target closed
+ick one:
+    1. Use a mapped font name instead (see list above)
+    2. Add a @font-face block in your HTML with a local or hosted font file
+    3. Install the font locally on the render machine (Docker: add to Dockerfile)
+    4. Add an alias to FONT_ALIASES in deterministicFonts.ts (for contributors)
+  Docs: https://hyperframes.heygen.com/docs/fonts
+[BrowserManager] HeadlessExperimental.beginFrame unavailable in this Chromium build; falling back to screenshot mode.
+
+✗  Render failed
+
+   Protocol error (Runtime.callFunctionOn): Target closed
+   Try --docker for containerized rendering
+
+npm notice
+npm notice New major version of npm available! 10.9.7 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+  narration 28.4秒
+  narration 収まり OK 29.4/40.5秒
+  compose OK 総尺40.5秒 / 7シーン
+rc=1
