@@ -1,0 +1,118 @@
+{
+ "id": "ai-2days-dealdesk-pv-40s",
+ "name": "2日シリーズ第20弾 案件管理（Kurage Deal Desk）40秒PV",
+ "width": 1920,
+ "height": 1080,
+ "narration": {
+  "reading": "あの会社に、お見積もりを出したあと、どうなった。気づいたら、ひと月止まっていた商談はありませんか。クラゲ、ディールデスクは、商談をお客様ごとにまとめて記録を残し、段階ごとの一覧で、止まっている商談に色が付きます。打ち合わせのメモを貼れば、エーアイが記録の下書きを作り、次に何を提案するかは、自社の製品情報をもとに答えます。記録に入るのは、人が承認したときだけです。この仕組みを、エンジニアと一緒に、二日で御社に合わせます。ソースコードごと、御社に残ります。",
+  "delay": 1.0,
+  "must_hear": [
+   "商談",
+   "記録"
+  ],
+  "file": "/home/kojima/work/kappstore/ai2days/dealdesk/narration.wav"
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-dealdesk-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "見積のあと、どうなった？",
+    "sub": "商談の状況は、担当の頭とメールの中",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/dealdesk/caps/2d-board.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.06,
+   "origin": [
+    "40%",
+    "35%"
+   ],
+   "telop": {
+    "main": "商談をかんばんで、止まると色が付く",
+    "sub": "Kurage Deal Desk"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/dealdesk/caps/2d-deal.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "30%",
+    "40%"
+   ],
+   "telop": {
+    "main": "メモを貼れば、AIが記録の下書き",
+    "sub": "承認したときだけ記録に入る"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-dealdesk-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "次の提案は、AIに相談",
+    "sub": "自社の製品情報を根拠に答える",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/dealdesk/caps/2d-ai.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "40%",
+    "30%"
+   ],
+   "telop": {
+    "main": "MCP で商談を読む",
+    "sub": "AIが作れるのは下書きだけ"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/dealdesk/caps/2d-board.png",
+   "duration": 4.5,
+   "zoom_from": 1.05,
+   "zoom_to": 1.0,
+   "origin": [
+    "50%",
+    "30%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で御社に",
+    "sub": "人数ごとの料金なし・ソースコードごと御社に残る"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "案件管理を2日で\n— 2日シリーズ 第20弾",
+   "sub": "Kurage Deal Desk のソースコード付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-dealdesk",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "見積のあと、\nどうなった？",
+  "sub": "案件管理を2日で御社に — 商談をAIに相談",
+  "badge": "2日シリーズ 第20弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-dealdesk-b-8s.mp4"
+ }
+}
