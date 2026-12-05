@@ -1,0 +1,118 @@
+{
+ "id": "ai-2days-nisa-pv-40s",
+ "name": "2日シリーズ第47弾 NISA の枠計算・試算（Kurage NISA 枠計算・試算）40秒PV",
+ "width": 1920,
+ "height": 1080,
+ "narration": {
+  "reading": "ニーサの枠はあといくら、売ったらどうなる、と聞かれるたびに、電卓で計算していませんか。クラゲ、ニーサ枠計算・試算は、取引を入れると、年ごとの枠の残りと、売った分が翌年にいくら戻るかを計算し、積み立ての幅と、運用の手数料で、いくら変わるかまで見せます。特定の商品は勧めません。この仕組みを、エンジニアと一緒に、二日で、御社のホームページに置きます。ソースコードごと、御社に残ります。",
+  "delay": 1.0,
+  "must_hear": [
+   "ニーサ",
+   "枠"
+  ],
+  "file": "/home/kojima/work/kappstore/ai2days/nisa/narration.wav"
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-nisa-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "「NISAの枠はあといくら？」毎回電卓で答えていませんか",
+    "sub": "売っても年間の枠は戻らない・生涯の枠は翌年に復活",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/nisa/caps/2d-waku.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.06,
+   "origin": [
+    "40%",
+    "35%"
+   ],
+   "telop": {
+    "main": "枠の残りと、翌年の復活を年ごとに",
+    "sub": "Kurage NISA 枠計算・試算"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/nisa/caps/2d-sim.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "30%",
+    "40%"
+   ],
+   "telop": {
+    "main": "積立の幅と、元本を下回る確率",
+    "sub": "数字は予想ではなく、置いた仮定"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-nisa-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "御社のサイトで、御社の名前で",
+    "sub": "特定の商品は勧めない作り",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/nisa/caps/2d-funds.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "40%",
+    "30%"
+   ],
+   "telop": {
+    "main": "対象商品を中身で見る",
+    "sub": "金融庁の一覧から・名前順"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/nisa/caps/2d-ai.png",
+   "duration": 4.5,
+   "zoom_from": 1.05,
+   "zoom_to": 1.0,
+   "origin": [
+    "50%",
+    "30%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で御社に",
+    "sub": "AI からも計算を呼べる・ソースコードごと御社に残る"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "NISAシミュレーションを自社サイトに2日で\n— 2日シリーズ 第47弾",
+   "sub": "Kurage NISA 枠計算・試算 のソースコード付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-nisa",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "「NISAの枠はあといくら？」\n毎回電卓で答えていませんか",
+  "sub": "NISAシミュレーションを2日で",
+  "badge": "2日シリーズ 第47弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-nisa-b-8s.mp4"
+ }
+}
