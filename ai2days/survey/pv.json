@@ -1,0 +1,118 @@
+{
+ "id": "ai-2days-survey-pv-40s",
+ "name": "2日シリーズ第25弾 来店アンケート（Kurage お客様アンケート）40秒PV",
+ "width": 1920,
+ "height": 1080,
+ "narration": {
+  "reading": "お客様の不満に、口コミに書かれてから気づいていませんか。クラゲ、お客様アンケートは、席に置いたキューアールコードから、スマホで一分で答えられる、来店アンケートです。日本語、英語、中国語、韓国語に切り替わり、低い評価は、その場でお店にメールが届きます。席や担当ごとの集計と、お客様の声のまとめも、エーアイが作ります。この仕組みを、エンジニアと一緒に、二日で、御社に合わせます。ソースコードごと、御社に残ります。",
+  "delay": 1.0,
+  "must_hear": [
+   "アンケート",
+   "メール"
+  ],
+  "file": "/home/kojima/work/kappstore/ai2days/survey/narration.wav"
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-survey-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "不満に、口コミで気づく",
+    "sub": "紙のアンケートは集計されないまま",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/survey/caps/2d-survey.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.06,
+   "origin": [
+    "40%",
+    "35%"
+   ],
+   "telop": {
+    "main": "QRコードから1分で答える",
+    "sub": "Kurage お客様アンケート"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/survey/caps/2d-stats.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "30%",
+    "40%"
+   ],
+   "telop": {
+    "main": "席・担当ごとに集計",
+    "sub": "ひと言のまとめはAIが"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-survey-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "低い評価は、その場でメール",
+    "sub": "お客様がいるうちに一声かけられる",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/survey/caps/2d-admin.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "40%",
+    "30%"
+   ],
+   "telop": {
+    "main": "4か国語に自動で切り替え",
+    "sub": "名前や連絡先は聞かない"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/survey/caps/2d-ai.png",
+   "duration": 4.5,
+   "zoom_from": 1.05,
+   "zoom_to": 1.0,
+   "origin": [
+    "50%",
+    "30%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で御社に",
+    "sub": "回答数ごとの料金なし・ソースコードごと御社に残る"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "来店アンケートを2日で\n— 2日シリーズ 第25弾",
+   "sub": "Kurage お客様アンケートのソースコード付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-survey",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "不満に、\n口コミで気づく",
+  "sub": "来店アンケートを2日で御社に — QRコードで",
+  "badge": "2日シリーズ 第25弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-survey-b-8s.mp4"
+ }
+}
