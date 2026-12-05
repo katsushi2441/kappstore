@@ -1,0 +1,10 @@
+  narration 29.9秒
+  narration 収まり OK 30.9/40.5秒
+  compose OK 総尺40.5秒 / 7シーン
+  render OK /home/kojima/work/kpvgen/outputs/ai-2days-architect-pv-40s/ai-2days-architect-pv-40s.mp4 (20037KB)
+  verify 尺40.5秒 / 1920,1080
+  verify 聴き取りOK: ['要件定義書', '会話']
+  poster OK /home/kojima/work/kpvgen/outputs/ai-2days-architect-pv-40s/poster.jpg
+完成: /home/kojima/work/kpvgen/outputs/ai-2days-architect-pv-40s/ai-2days-architect-pv-40s.mp4
+rc=0
+exit=0
