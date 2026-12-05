@@ -56,6 +56,7 @@ def shoot(b, vp, scale, out):
     pg.screenshot(path=out("home"))
     wd = time.localtime(); mon = time.strftime("%Y-%m-%d", time.localtime(time.time() + ((7 - wd.tm_wday) % 7 if wd.tm_wday >= 5 else 0) * 86400))
     pg.goto(URL + f"?m=facility&v=week&d={mon}"); pg.wait_for_timeout(1200); pg.screenshot(path=out("facility"))
+    pg.goto(URL + "?m=workflow"); pg.wait_for_timeout(1200); pg.screenshot(path=out("workflow"))
     pg.goto(f"file://{tf}"); pg.wait_for_timeout(400); pg.screenshot(path=out("ai"))
     ctx.close()
 with sync_playwright() as p:

@@ -1,0 +1,118 @@
+{
+ "id": "ai-2days-groupware-pv-40s",
+ "name": "2日シリーズ第16弾 グループウェア（Kurage Vibe Groupware）40秒PV",
+ "width": 1920,
+ "height": 1080,
+ "narration": {
+  "reading": "会議室の予約がぶつかる。申請の紙が、どこで止まっているか分からない。社内の連絡が、メールとラインに散らばっていませんか。クラゲ、バイブ、グループウェアは、メッセージ、掲示板、施設の予約、申請と承認を、御社のサーバーに、ひとつにまとめます。会議室と社用車は、一週間の予定表から予約でき、同じ時間に、二つの予約は入りません。申請は、決めた順番で承認が回ります。朝にエーアイへ、今日の予定と承認待ちをまとめて、と頼めば、中身を読んで答えます。この仕組みを、エンジニアと一緒に、二日で御社に合わせます。",
+  "delay": 1.0,
+  "must_hear": [
+   "予約",
+   "承認"
+  ],
+  "file": "/home/kojima/work/kappstore/ai2days/groupware/narration.wav"
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-groupware-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "会議室がぶつかる、稟議が止まる",
+    "sub": "連絡はメール・LINE・口頭に散らばったまま",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/groupware/caps/2d-home.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.06,
+   "origin": [
+    "50%",
+    "30%"
+   ],
+   "telop": {
+    "main": "連絡・掲示・予約・稟議を1か所に",
+    "sub": "Kurage Vibe Groupware — 自社サーバーに置くグループウェア"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/groupware/caps/2d-facility.png",
+   "duration": 6,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "50%",
+    "60%"
+   ],
+   "telop": {
+    "main": "1週間の空き表から予約",
+    "sub": "同じ時間に2つの予約は入らない"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/groupware/caps/2d-workflow.png",
+   "duration": 4.5,
+   "zoom_from": 1.02,
+   "zoom_to": 1.08,
+   "origin": [
+    "50%",
+    "45%"
+   ],
+   "telop": {
+    "main": "稟議は決めた順番で承認",
+    "sub": "いま誰の承認待ちかが一目で分かる"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-groupware-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "朝のまとめは、AIに頼む",
+    "sub": "MCP でグループウェアを読む（読むだけ）",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/groupware/caps/2d-ai.png",
+   "duration": 6,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "40%",
+    "40%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で御社に",
+    "sub": "人数ごとの料金なし・ソースコードごと御社に残る"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "グループウェアを2日で\n— 2日シリーズ 第16弾",
+   "sub": "Kurage Vibe Groupware のソースコード付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-groupware",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "会議室がぶつかる、\n稟議が止まる",
+  "sub": "グループウェアを2日で御社に — AIが朝のまとめ",
+  "badge": "2日シリーズ 第16弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-groupware-b-8s.mp4"
+ }
+}

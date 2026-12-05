@@ -1,0 +1,118 @@
+{
+ "id": "ai-2days-fileshare-pv-40s",
+ "name": "2日シリーズ第17弾 大容量ファイル送信（Kurage ファイル共有）40秒PV",
+ "width": 1920,
+ "height": 1080,
+ "narration": {
+  "reading": "図面や写真が大きくて、メールで送れない。無料の転送サービスに、取引先の図面を預けていませんか。クラゲ、ファイル共有は、取引先ごとのフォルダと、期限つきのリンクで、大きなファイルを御社のサーバーから送り、相手からも受け取ります。相手はログインなしで、リンクを開くだけです。誰がいつ受け取ったかは、記録に残ります。エーアイに、先週送った図面はもう受け取ったか、と聞けば、記録を読んで答えます。この仕組みを、エンジニアと一緒に、二日で御社に合わせます。ソースコードごと、御社に残ります。",
+  "delay": 1.0,
+  "must_hear": [
+   "ファイル",
+   "記録"
+  ],
+  "file": "/home/kojima/work/kappstore/ai2days/fileshare/narration.wav"
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-fileshare-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "大きな図面が、メールで送れない",
+    "sub": "無料の転送サービスに預けたまま",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/fileshare/caps/2d-partners.png",
+   "duration": 6,
+   "zoom_from": 1.0,
+   "zoom_to": 1.06,
+   "origin": [
+    "30%",
+    "30%"
+   ],
+   "telop": {
+    "main": "取引先ごとの専用フォルダ",
+    "sub": "Kurage ファイル共有 — 自社サーバーで送る・受け取る"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/fileshare/caps/2d-partner.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "40%",
+    "70%"
+   ],
+   "telop": {
+    "main": "期限つきリンクを渡すだけ",
+    "sub": "相手はログインなし・1GB級もレンタルサーバーで"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/fileshare/caps/2d-logs.png",
+   "duration": 4.5,
+   "zoom_from": 1.02,
+   "zoom_to": 1.08,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "誰がいつ受け取ったか、記録に",
+    "sub": "受け取ったら担当者にメール"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-fileshare-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "「もう受け取った？」はAIに",
+    "sub": "MCP で記録を読む（中身とURLは渡さない）",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/fileshare/caps/2d-ai.png",
+   "duration": 6,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "40%",
+    "40%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で御社に",
+    "sub": "月額なし・ソースコードごと御社に残る"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "大容量ファイル送信を2日で\n— 2日シリーズ 第17弾",
+   "sub": "Kurage ファイル共有のソースコード付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-fileshare",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "大きな図面が、\nメールで送れない",
+  "sub": "大容量ファイル送信を2日で御社に — 自社サーバーで",
+  "badge": "2日シリーズ 第17弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-fileshare-b-8s.mp4"
+ }
+}
