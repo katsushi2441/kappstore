@@ -1,0 +1,10 @@
+  narration 26.7秒
+  narration 収まり OK 27.7/40.5秒
+  compose OK 総尺40.5秒 / 7シーン
+  render OK /home/kojima/work/kpvgen/outputs/ai-2days-toshi-pv-40s/ai-2days-toshi-pv-40s.mp4 (19071KB)
+  verify 尺40.5秒 / 1080,1920
+  verify 聴き取りOK: ['用途地域']
+  poster OK /home/kojima/work/kpvgen/outputs/ai-2days-toshi-pv-40s/poster.jpg
+完成: /home/kojima/work/kpvgen/outputs/ai-2days-toshi-pv-40s/ai-2days-toshi-pv-40s.mp4
+rc=0
+exit=0
