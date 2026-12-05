@@ -1,0 +1,118 @@
+{
+ "id": "ai-2days-mention-pv-40s",
+ "name": "2日シリーズ第23弾 AIO対策（Kurage AI言及トラッカー）40秒PV",
+ "width": 1920,
+ "height": 1080,
+ "narration": {
+  "reading": "お客様が、チャットジーピーティーに、会社を聞く時代。御社は、エーアイに勧められていますか。クラゲ、エーアイ言及トラッカーは、同じ業種の会社を聞く質問を、毎週エーアイに投げて、自社が何番目に挙がったか、代わりにどの会社が挙がったかを記録します。ホームページから、強化すべきキーワードと、手を入れるページも洗い出します。この仕組みを、エンジニアと一緒に、二日で、御社に合わせます。ソースコードごと、御社に残ります。",
+  "delay": 1.0,
+  "must_hear": [
+   "キーワード",
+   "記録"
+  ],
+  "file": "/home/kojima/work/kappstore/ai2days/mention/narration.wav"
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-mention-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "AIに、御社は勧められている？",
+    "sub": "お客様は検索の代わりにAIに聞く",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/mention/caps/2d-tracker.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.06,
+   "origin": [
+    "40%",
+    "35%"
+   ],
+   "telop": {
+    "main": "毎週AIに聞いて、順位を記録",
+    "sub": "Kurage AI言及トラッカー"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/mention/caps/2d-keywords.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "30%",
+    "40%"
+   ],
+   "telop": {
+    "main": "強化すべきキーワードと直すページ",
+    "sub": "検索数×足りなさの順に"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-mention-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "AIO対策を、勘ではなく記録で",
+    "sub": "判定に生成AIを使わないので、ぶれない",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/mention/caps/2d-ai.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "40%",
+    "30%"
+   ],
+   "telop": {
+    "main": "MCP で記録を読む",
+    "sub": "次に直すページをAIに聞く"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/mention/caps/2d-tracker.png",
+   "duration": 4.5,
+   "zoom_from": 1.05,
+   "zoom_to": 1.0,
+   "origin": [
+    "50%",
+    "30%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で御社に",
+    "sub": "月額の利用料なし・ソースコードごと御社に残る"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "AIO対策を2日で\n— 2日シリーズ 第23弾",
+   "sub": "Kurage AI言及トラッカーのソースコード付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-mention",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "AIに、御社は\n勧められている？",
+  "sub": "AIO対策を2日で御社に — 毎週記録",
+  "badge": "2日シリーズ 第23弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-mention-b-8s.mp4"
+ }
+}
