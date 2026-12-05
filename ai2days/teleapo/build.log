@@ -1,0 +1,9 @@
+  narration 35.2秒
+  narration 収まり OK 36.2/40.5秒
+  compose OK 総尺40.5秒 / 7シーン
+  render OK /home/kojima/work/kpvgen/outputs/ai-2days-teleapo-pv-40s/ai-2days-teleapo-pv-40s.mp4 (23296KB)
+  verify 尺40.5秒 / 1920,1080
+  verify 聴き取りOK: ['リスト', 'アポ']
+  poster OK /home/kojima/work/kpvgen/outputs/ai-2days-teleapo-pv-40s/poster.jpg
+完成: /home/kojima/work/kpvgen/outputs/ai-2days-teleapo-pv-40s/ai-2days-teleapo-pv-40s.mp4
+exit=0
