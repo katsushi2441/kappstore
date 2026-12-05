@@ -1,0 +1,118 @@
+{
+ "id": "ai-2days-shuro-pv-40s",
+ "name": "2日シリーズ第48弾 就労継続支援の事業所ナビ（Kurage 就労継続支援ナビ）40秒PV",
+ "width": 1920,
+ "height": 1080,
+ "narration": {
+  "reading": "家の近くにある、就労継続支援の事業所はどこ、と聞かれるたびに、いくつもの一覧や地図を見比べていませんか。クラゲ、就労継続支援ナビは、住所を入れると、近くのエー型やビー型の事業所を、距離の順に、定員や営業時間つきで出し、市町村ごとの件数の移り変わりと、公表データから消えた事業所まで見せます。この仕組みを、エンジニアと一緒に、二日で、御社のホームページに置きます。ソースコードごと、御社に残ります。",
+  "delay": 1.0,
+  "must_hear": [
+   "就労",
+   "事業所"
+  ],
+  "file": "/home/kojima/work/kappstore/ai2days/shuro/narration.wav"
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-shuro-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "「家から通えるB型はどこ？」毎回手で探していませんか",
+    "sub": "自治体の一覧・地図・事業所のサイトを見比べて",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/shuro/caps/2d-search.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.06,
+   "origin": [
+    "40%",
+    "35%"
+   ],
+   "telop": {
+    "main": "住所から、通える事業所を近い順に",
+    "sub": "Kurage 就労継続支援ナビ"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/shuro/caps/2d-city.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "30%",
+    "40%"
+   ],
+   "telop": {
+    "main": "市区町村ごとの件数と、半年ごとの推移",
+    "sub": "WAM NET の公表データ・空き状況は出しません"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-shuro-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "御社のサイトで、御社の名前で",
+    "sub": "A型・B型・就労移行・就労定着",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/shuro/caps/2d-gone.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "40%",
+    "30%"
+   ],
+   "telop": {
+    "main": "公表データから消えた事業所",
+    "sub": "消えた理由は公表されていないので「廃止」とは書かない"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/shuro/caps/2d-ai.png",
+   "duration": 4.5,
+   "zoom_from": 1.05,
+   "zoom_to": 1.0,
+   "origin": [
+    "50%",
+    "30%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で御社に",
+    "sub": "AI からも検索を呼べる・ソースコードごと御社に残る"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "就労継続支援の事業所ナビを2日で\n— 2日シリーズ 第48弾",
+   "sub": "Kurage 就労継続支援ナビ のソースコード付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-shuro",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "「家から通えるB型はどこ？」\n毎回手で探していませんか",
+  "sub": "就労継続支援の事業所ナビを2日で",
+  "badge": "2日シリーズ 第48弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-shuro-b-8s.mp4"
+ }
+}
