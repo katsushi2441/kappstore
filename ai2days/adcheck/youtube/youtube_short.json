@@ -1,0 +1,54 @@
+{
+  "kind": "youtube#video",
+  "etag": "8BG7MKFcR-luSE3hU3ZIogtBP1A",
+  "id": "lqsi8Bg476o",
+  "snippet": {
+    "publishedAt": "2026-12-05T21:55:49Z",
+    "channelId": "UCL2iSxgzwm5frZNjIfiTauA",
+    "title": "広告表現チェックを2日で作る｜No.1・最安の表示を景品表示法で点検 #Shorts - Ernie Kurage Wan Hyperframes Ollama Claude",
+    "description": "「2日(8時間)でエンジニアと一緒につくる AI業務システム」第39弾、広告表現チェック（Kurage 広告表現チェック）のショート動画です。ホームページの「地域No.1」「業界最安」などの表示、根拠を説明できますか。URLを入れるだけでサイトを見て回り、確かめたほうがよい表現を、景品表示法や業種の決まりに照らして、根拠と直し方つきで一覧にします。判定は決まりだけで行います。この仕組みを、エンジニアと一緒に2日で御社に合わせます。経営者向け・愛知県内。\n\n▼第39弾 広告表現チェックのページ\nhttps://kappstore.exbridge.jp/ai-2days-adcheck#ref=youtube-short-ai-2days-adcheck\n\n株式会社エクスブリッジ（名古屋）\n映像生成: MiniMax H3（セルフホスト）\n\n#Shorts #景品表示法 #広告表現",
+    "thumbnails": {
+      "default": {
+        "url": "https://i.ytimg.com/vi/lqsi8Bg476o/default.jpg",
+        "width": 120,
+        "height": 90
+      },
+      "medium": {
+        "url": "https://i.ytimg.com/vi/lqsi8Bg476o/mqdefault.jpg",
+        "width": 320,
+        "height": 180
+      },
+      "high": {
+        "url": "https://i.ytimg.com/vi/lqsi8Bg476o/hqdefault.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    "channelTitle": "AI思考の社会と音楽 / BittensorMan",
+    "tags": [
+      "AI業務システム",
+      "Kurage 広告表現チェック",
+      "No.1表示",
+      "Shorts",
+      "ホームページ",
+      "名古屋",
+      "広告表現",
+      "愛知",
+      "景品表示法"
+    ],
+    "categoryId": "28",
+    "liveBroadcastContent": "none",
+    "localized": {
+      "title": "広告表現チェックを2日で作る｜No.1・最安の表示を景品表示法で点検 #Shorts - Ernie Kurage Wan Hyperframes Ollama Claude",
+      "description": "「2日(8時間)でエンジニアと一緒につくる AI業務システム」第39弾、広告表現チェック（Kurage 広告表現チェック）のショート動画です。ホームページの「地域No.1」「業界最安」などの表示、根拠を説明できますか。URLを入れるだけでサイトを見て回り、確かめたほうがよい表現を、景品表示法や業種の決まりに照らして、根拠と直し方つきで一覧にします。判定は決まりだけで行います。この仕組みを、エンジニアと一緒に2日で御社に合わせます。経営者向け・愛知県内。\n\n▼第39弾 広告表現チェックのページ\nhttps://kappstore.exbridge.jp/ai-2days-adcheck#ref=youtube-short-ai-2days-adcheck\n\n株式会社エクスブリッジ（名古屋）\n映像生成: MiniMax H3（セルフホスト）\n\n#Shorts #景品表示法 #広告表現"
+    }
+  },
+  "status": {
+    "uploadStatus": "uploaded",
+    "privacyStatus": "public",
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true,
+    "selfDeclaredMadeForKids": false
+  }
+}
