@@ -1,0 +1,118 @@
+{
+ "id": "ai-2days-secwatch-pv-40s",
+ "name": "2日シリーズ第30弾 ホームページ改ざん検知（Kurage Security Watch）40秒PV",
+ "width": 1920,
+ "height": 1080,
+ "narration": {
+  "reading": "ホームページの書き換えに、お客様に言われて気づいていませんか。クラゲ、セキュリティウォッチは、レンタルサーバーの全部のファイルを一時間ごとに見比べて、置かれた覚えのないプログラムや、書き換えられた設定を見つけ、メールで知らせます。自社の更新とは見分けるので、知らせが多すぎて埋もれることもありません。この仕組みを、エンジニアと一緒に、二日で、御社に合わせます。ソースコードごと、御社に残ります。",
+  "delay": 1.0,
+  "must_hear": [
+   "レンタルサーバー",
+   "メール"
+  ],
+  "file": "/home/kojima/work/kappstore/ai2days/secwatch/narration.wav"
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-secwatch-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "改ざんに、お客様に言われて気づく",
+    "sub": "見た目では分からない書き換え",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/secwatch/caps/2d-top.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.06,
+   "origin": [
+    "40%",
+    "35%"
+   ],
+   "telop": {
+    "main": "全部のファイルを毎時見比べる",
+    "sub": "Kurage Security Watch"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/secwatch/caps/2d-changes.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "30%",
+    "40%"
+   ],
+   "telop": {
+    "main": "置かれたPHP・書き換えを見つける",
+    "sub": "日時を戻した書き換えも"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-secwatch-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "見つけたら、メールで",
+    "sub": "自社の更新とは見分ける",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/secwatch/caps/2d-mail.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "40%",
+    "30%"
+   ],
+   "telop": {
+    "main": "知らせるべきものだけ届く",
+    "sub": "同じ中身は2回知らせない"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/secwatch/caps/2d-ai.png",
+   "duration": 4.5,
+   "zoom_from": 1.05,
+   "zoom_to": 1.0,
+   "origin": [
+    "50%",
+    "30%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で御社に",
+    "sub": "ファイルの数ごとの料金なし・ソースコードごと御社に残る"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "改ざん検知を2日で\n— 2日シリーズ 第30弾",
+   "sub": "Kurage Security Watch のソースコード付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-secwatch",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "改ざんに、\nお客様に言われて気づく",
+  "sub": "ホームページ改ざん検知を2日で御社に",
+  "badge": "2日シリーズ 第30弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-secwatch-b-8s.mp4"
+ }
+}
