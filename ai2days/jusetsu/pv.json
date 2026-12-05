@@ -1,0 +1,118 @@
+{
+ "id": "ai-2days-jusetsu-pv-40s",
+ "name": "2日シリーズ第42弾 重説の災害項目チェック（Kurage 重説 災害項目チェック）40秒PV",
+ "width": 1920,
+ "height": 1080,
+ "narration": {
+  "reading": "重要事項説明の災害の項目、物件ごとに、県と市のサイトを回って調べていませんか。クラゲ、じゅうせつ、災害項目チェックは、物件の住所から、土砂災害や津波、水害ハザードマップなど、四つの項目を、根拠の条文と、データの時点をつけて、一枚にまとめます。判定できない項目は、該当なしとは書かず、確認が必要と印字します。この仕組みを、エンジニアと一緒に、二日で、御社に合わせます。ソースコードごと、御社に残ります。",
+  "delay": 1.0,
+  "must_hear": [
+   "重要事項説明",
+   "四つの項目"
+  ],
+  "file": "/home/kojima/work/kappstore/ai2days/jusetsu/narration.wav"
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-jusetsu-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "重説の災害項目、物件ごとに調べ回っていませんか",
+    "sub": "洪水・土砂・津波・造成宅地で、所管も出典も別々",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/jusetsu/caps/2d-result.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.06,
+   "origin": [
+    "40%",
+    "35%"
+   ],
+   "telop": {
+    "main": "住所から災害4項目を1枚に",
+    "sub": "Kurage 重説 災害項目チェック"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/jusetsu/caps/2d-top.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "30%",
+    "40%"
+   ],
+   "telop": {
+    "main": "判定できない項目は「該当なし」と書かない",
+    "sub": "「当社データなし」「確認できない」と印字"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-jusetsu-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "根拠条文とデータの時点つき",
+    "sub": "物件ごとの調査記録として残る",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/jusetsu/caps/2d-ref.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.05,
+   "origin": [
+    "40%",
+    "30%"
+   ],
+   "telop": {
+    "main": "浸水の深さ・盛土規制・災害危険区域も",
+    "sub": "判定に使ったデータの出典と時点"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/jusetsu/caps/2d-ai.png",
+   "duration": 4.5,
+   "zoom_from": 1.05,
+   "zoom_to": 1.0,
+   "origin": [
+    "50%",
+    "30%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で御社に",
+    "sub": "AI からも判定を読める・ソースコードごと御社に残る"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "重説の災害項目チェックを2日で\n— 2日シリーズ 第42弾",
+   "sub": "Kurage 重説 災害項目チェック のソースコード付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-jusetsu",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "重説の災害項目、\n物件ごとに調べ回っていませんか",
+  "sub": "重説の災害項目チェックを2日で",
+  "badge": "2日シリーズ 第42弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-jusetsu-b-8s.mp4"
+ }
+}
