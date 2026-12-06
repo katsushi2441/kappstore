@@ -29,5 +29,6 @@
  ],
  "need_ai": "",
  "extra_faq": [],
- "related": "シリーズを始めた理由は「[AIで業務効率化する業務システムを、エンジニアと2日(8時間)でつくる](2026-12-03-ai-gyomu-system-2days.html)」に書きました。広聴AI をローカルで動かした記録は「[広聴AIをAPIキーなしで動かす](2026-09-01-kouchou-ai-local.html)」と「[広聴AI を GPU の無い PC で動かす](2026-10-12-kouchou-ai-local-llm-cpu.html)」、使い方は「[広聴AI の日本語の解説](https://exbridge.jp/ai-system/kouchou-ai/#ref=vibeblog-2days-kouchou-ai)」にまとめています。"
+ "related": "シリーズを始めた理由は「[AIで業務効率化する業務システムを、エンジニアと2日(8時間)でつくる](2026-12-03-ai-gyomu-system-2days.html)」に書きました。広聴AI をローカルで動かした記録は「[広聴AIをAPIキーなしで動かす](2026-09-01-kouchou-ai-local.html)」と「[広聴AI を GPU の無い PC で動かす](2026-10-12-kouchou-ai-local-llm-cpu.html)」、使い方は「[広聴AI の日本語の解説](https://exbridge.jp/ai-system/kouchou-ai/#ref=vibeblog-2days-kouchou-ai)」にまとめています。",
+ "video": true
 }
