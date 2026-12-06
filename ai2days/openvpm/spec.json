@@ -151,33 +151,23 @@
  },
  "caps": [
   {
-   "key": "schedule",
-   "src": "/home/kojima/work/openvpm-jp/outputs/after3/schedule.png",
-   "box": [
-    250,
-    60,
-    1100,
-    560
-   ]
-  },
-  {
    "key": "patients",
    "src": "/home/kojima/work/openvpm-jp/outputs/after3/patients.png",
    "box": [
     250,
     60,
-    1110,
-    640
+    1000,
+    560
    ]
   },
   {
-   "key": "billing",
-   "src": "/home/kojima/work/openvpm-jp/outputs/after3/billing.png",
+   "key": "schedule",
+   "src": "/home/kojima/work/openvpm-jp/outputs/after3/schedule.png",
    "box": [
     250,
-    320,
-    1110,
-    900
+    60,
+    950,
+    560
    ]
   },
   {
@@ -188,6 +178,16 @@
     790,
     1350,
     1580
+   ]
+  },
+  {
+   "key": "menu",
+   "src": "/home/kojima/work/openvpm-jp/outputs/after3/patients.png",
+   "box": [
+    0,
+    0,
+    240,
+    720
    ]
   }
  ],
