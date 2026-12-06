@@ -29,5 +29,6 @@
  ],
  "need_ai": "",
  "extra_faq": [],
- "related": "シリーズを始めた理由は「[AIで業務効率化する業務システムを、エンジニアと2日(8時間)でつくる](2026-12-03-ai-gyomu-system-2days.html)」に書きました。Vaultwarden そのものの使い方は「[Vaultwarden を Docker で自社に立てる](2026-12-03-vaultwarden-nihongo-dounyu-kit.html)」に、機能とライセンスは「[Vaultwarden の日本語の解説](https://kurage.exbridge.jp/oss/vaultwarden/#ref=vibeblog-2days-vaultwarden)」にまとめています。"
+ "related": "シリーズを始めた理由は「[AIで業務効率化する業務システムを、エンジニアと2日(8時間)でつくる](2026-12-03-ai-gyomu-system-2days.html)」に書きました。Vaultwarden そのものの使い方は「[Vaultwarden を Docker で自社に立てる](2026-12-03-vaultwarden-nihongo-dounyu-kit.html)」に、機能とライセンスは「[Vaultwarden の日本語の解説](https://kurage.exbridge.jp/oss/vaultwarden/#ref=vibeblog-2days-vaultwarden)」にまとめています。",
+ "video": true
 }
