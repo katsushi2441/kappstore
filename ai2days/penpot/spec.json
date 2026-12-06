@@ -166,8 +166,18 @@
    "box": [
     360,
     100,
-    1370,
+    980,
     390
+   ]
+  },
+  {
+   "key": "share",
+   "src": "/home/kojima/work/penpot-kit/outputs/shots/19-share-link-anonymous.png",
+   "box": [
+    400,
+    200,
+    1040,
+    420
    ]
   },
   {
@@ -176,18 +186,8 @@
    "box": [
     400,
     180,
-    1420,
-    770
-   ]
-  },
-  {
-   "key": "share",
-   "src": "/home/kojima/work/penpot-kit/outputs/shots/19-share-link-anonymous.png",
-   "box": [
-    390,
-    0,
-    1440,
-    410
+    1060,
+    600
    ]
   }
  ],
