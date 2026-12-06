@@ -30,5 +30,5 @@
  "need_ai": "",
  "extra_faq": [],
  "related": "シリーズを始めた理由は「[AIで業務効率化する業務システムを、エンジニアと2日(8時間)でつくる](2026-12-03-ai-gyomu-system-2days.html)」に書きました。EspoCRM をレンタルサーバーに置くときの詰まりどころは「[EspoCRM を共有レンタルサーバーで動かす](2026-08-24-espocrm-shared-server.html)」にまとめています。",
- "video": false
+ "video": true
 }
