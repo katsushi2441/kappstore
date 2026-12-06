@@ -1,0 +1,10 @@
+  narration 31.2秒
+  narration 収まり OK 32.2/40.5秒
+  compose OK 総尺40.5秒 / 7シーン
+  render OK /home/kojima/work/kpvgen/outputs/ai-2days-chinjo-pv-40s/ai-2days-chinjo-pv-40s.mp4 (19066KB)
+  verify 尺40.5秒 / 1080,1920
+  verify 聴き取りOK: ['名簿', '陳情']
+  poster OK /home/kojima/work/kpvgen/outputs/ai-2days-chinjo-pv-40s/poster.jpg
+完成: /home/kojima/work/kpvgen/outputs/ai-2days-chinjo-pv-40s/ai-2days-chinjo-pv-40s.mp4
+rc=0
+exit=0
