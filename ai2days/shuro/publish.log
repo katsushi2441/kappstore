@@ -1,0 +1,74 @@
+To https://github.com/katsushi2441/vwork.git
+   a641b61..cab9419  main -> main
+  業種×業務のページへのリンク: 527本中 ブログからのリンクが0本のページ 0
+  ！トップ画像の生成に失敗:   ！作れない 数字の画像に入りきらない: 2026-12-05-juyo-jikou-setsumei-hazard-map-2days-kurage-jusetsu stat=None label=(46, 'auto-phrase') title=(30, 'auto-phrase')
+
+本文の画像: 458枚を assets/ へ
+検索用ファイル: 549本
+vibeblog: 記事549ページ + index/feed/sitemap（移した記事の案内 62本）
+  元は560本。本文が同一の重複11本を1本にまとめた
+  canonical-map.json: 560件（GitHub側の向け替え用・sitemapには入れない）
+  titleが全角32を超えたまま: 48本
+  descriptionが空: 0本
+npm notice
+npm notice New major version of npm available! 10.8.2 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+== exbridge.jp: vibeblog/ ==
+  2026-12-06-kouchou-ai-nihongo-customize-2days: 広聴AIを自社サーバーで導入し、意見を外に出さずに分析するには？
+作った 1件・累計 605件
+npm notice
+npm notice New major version of npm available! 10.8.2 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+llms.txt: 603本 → /home/kojima/work/kpayload/dist/vibeblog/llms.txt
+  dist/vibeblog → exbridge_jp/vibeblog 同期
+トップ画像: 無かった・作り直した 1枚を配置
+  看板に2日シリーズのボタン: 613ページに追加
+vibeblog: 1079件中 変わった・新しい 503件
+   vibeblog/2026-05-18-input-automation-and-vwork.html
+   vibeblog/2026-05-18-vibe-coding-for-all-pc-work.html
+   vibeblog/2026-05-18-vwork-as-knowledge-blog.html
+   vibeblog/2026-05-18-what-is-vwork.html
+   vibeblog/2026-05-19-homepage-inhouse-vibe-coding.html
+   vibeblog/2026-05-19-message-to-business-owners.html
+   vibeblog/2026-05-20-aixec-next-gen-ec-model.html
+   vibeblog/2026-05-20-ui-to-api-centric-systems.html
+   vibeblog/2026-05-23-autonomous-market-pipeline.html
+   vibeblog/2026-05-23-hermes-openclaw-roles.html
+   vibeblog/2026-05-25-easy-vibe-ai-era.html
+   vibeblog/2026-05-25-easy-vibe-introduction.html
+   vibeblog/2026-05-25-easy-vibe-learning-map.html
+   vibeblog/2026-05-26-sales-partner-recruit.html
+   vibeblog/2026-05-27-business-partner-ai-vibe-coding.html
+   vibeblog/2026-05-28-payapi-x402-ai-agent-business.html
+   vibeblog/2026-05-28-x402-ai-agent-payapi-url2ai.html
+   vibeblog/2026-05-29-exbridge-for-business.html
+   vibeblog/2026-05-29-exbridge-introduction.html
+   vibeblog/2026-05-29-horizon-kurage-pipeline.html
+   vibeblog/2026-05-29-horizonv-for-business.html
+   vibeblog/2026-05-29-youtube-ai-video-publishing.html
+   vibeblog/2026-05-29-youtube-oauth-upload.html
+   vibeblog/2026-05-31-kurage-wan21-video-pipeline.html
+   vibeblog/2026-06-01-x402-ai-agent-payapi-interview.html
+   vibeblog/2026-06-02-system-development-cost-vibe-coding.html
+   vibeblog/2026-06-03-rqdb4ai-hermes-dashboard.html
+   vibeblog/2026-06-03-rqdb4ai-management-dashboard.html
+   vibeblog/2026-06-04-horie-ai-vwork.html
+   vibeblog/2026-06-04-kurage-mail-roundcube-codex.html
+送信 503 件（1接続）
+[1/4] 原稿を commit & push（main）
+  main: push完了
+[2/4] /vibeblog/ を作って送る（kpayload build-vibeblog.ts → deploy.sh vibeblog）
+[3/4] 公開確認
+  公開確認: HTTP 200 (https://exbridge.jp/vibeblog/2026-12-05-shuro-keizoku-shien-jigyosho-navi-2days-kurage-shuro.html)
+  インデックス送信
+  IndexNow: HTTP 200 2件
+  Google にサイトマップ送り直し 19/19本
+[4/4] AIxSNS告知
+  AIxSNS投稿ID: 16252
+
+完了: https://exbridge.jp/vibeblog/2026-12-05-shuro-keizoku-shien-jigyosho-navi-2days-kurage-shuro.html
+exit=0
