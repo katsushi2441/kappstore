@@ -9,7 +9,8 @@
   "must_hear": [
    "パソコン",
    "サーバー"
-  ]
+  ],
+  "file": "/home/kojima/work/kappstore/ai2days/rustdesk/narration.wav"
  },
  "scenes": [
   {

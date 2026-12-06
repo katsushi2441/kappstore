@@ -1,0 +1,118 @@
+{
+ "id": "ai-2days-espocrm-pv-40s",
+ "name": "2日シリーズ第77弾 EspoCRMの日本語導入・カスタマイズ 40秒PV 縦長（ショート兼用）",
+ "width": 1080,
+ "height": 1920,
+ "narration": {
+  "reading": "次に誰へいつかけるのか、担当者の頭の中だけになっていませんか。顧客管理のオープンソース、エスポシーアールエムを、日本語にして、御社のサーバーに置きます。通話の結果と、次の予定、朝の架電リスト、今の顧客一覧の移行まで、御社の回し方に合わせて直します。エンジニアと一緒に、二日で、使える形にします。",
+  "delay": 1.0,
+  "must_hear": [
+   "顧客管理",
+   "日本語"
+  ],
+  "file": "/home/kojima/work/kappstore/ai2days/espocrm/narration.wav"
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-espocrm-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "次の架電、担当者の頭の中だけになっていませんか",
+    "sub": "誰へいつかけるのかが残らない",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/espocrm/caps/sp-calls.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "EspoCRMを日本語で御社のサーバーに",
+    "sub": "通話の予定と結果を最初から持つ顧客管理"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/espocrm/caps/sp-opps.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "商談は段階と金額で",
+    "sub": "見込み・交渉・提案"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-espocrm-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "御社の要件に合わせて直す",
+    "sub": "結果の選択肢・次回の予定・朝の架電リスト",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/espocrm/caps/sp-leads.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "リードは状態で追う",
+    "sub": "対応中・再アプローチ・新規"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/espocrm/caps/sp-opps2.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で使える形に",
+    "sub": "日本語導入キット付き・愛知県内"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "EspoCRMのカスタマイズを\n2日で — 第77弾",
+   "sub": "EspoCRM 日本語導入キット付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-espocrm",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "次の架電、\n頭の中だけになっていませんか",
+  "sub": "EspoCRMのカスタマイズを2日で",
+  "badge": "2日シリーズ 第77弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-espocrm-b-8s.mp4"
+ }
+}

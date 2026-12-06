@@ -119,7 +119,8 @@ L = spec['links']
 subprocess.run(['/usr/bin/python3', str(AI / 'tools' / 'add_links.py'), slug, str(P['no']), L['label'], P['product'], L['rx'], L['ctitle'], L['ctext']], check=True)
 
 # 4. blog.json
-json.dump(spec['blog'], open(D / 'blog.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+_v = json.load(open(D / 'blog.json', encoding='utf-8')).get('video', False) if (D / 'blog.json').exists() else False   # PV 公開後に作り直しても動画を消さない
+json.dump(dict(spec['blog'], video=_v), open(D / 'blog.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 make_caps()
 

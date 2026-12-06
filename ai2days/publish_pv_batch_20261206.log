@@ -1,0 +1,90 @@
+== aftercare
+exit=0
+動画: 2
+画像: 200 200 200 200 200 200 200 200 
+6c10308
+== bousai
+exit=0
+動画: 2
+画像: 200 200 200 200 200 200 200 200 
+6d0ba68
+== chinjo
+exit=0
+動画: 2
+画像: 200 200 200 200 200 200 200 200 
+12e4e86
+== goui
+exit=0
+動画: 2
+画像: 200 200 200 200 200 200 200 200 
+570f34f
+== nisa
+exit=0
+動画: 2
+画像: 200 200 200 200 200 200 200 200 
+ebbc01c
+== shuro
+exit=0
+動画: 2
+画像: 200 200 200 200 200 200 200 200 
+4f8f304
+== leantime
+exit=0
+動画: 0
+画像: 200 200 200 200 200 200 200 200 
+8acba7c
+== zammad
+exit=0
+動画: 0
+画像: 200 200 200 200 200 200 200 200 
+dd67ae6
+== vikunja
+exit=0
+動画: 0
+画像: 200 200 200 200 200 200 200 200 
+a0c9341
+== docmost
+exit=0
+動画: 0
+画像: 200 200 200 200 200 200 200 200 
+c9a77fe
+== krayin
+exit=0
+動画: 0
+画像: 200 200 200 200 200 200 200 200 
+0880e2d
+== docuseal
+exit=0
+動画: 0
+画像: 200 200 200 200 200 200 200 200 
+d757c56
+== baserow
+exit=0
+動画: 0
+画像: 200 200 200 200 200 200 200 200 
+d496f82
+== budibase
+exit=0
+動画: 0
+画像: 200 200 200 200 200 200 200 200 
+e74d419
+== docspell
+ValueError: substring not found
+→ /home/kojima/work/vwork/blog/2026-12-06-docspell-nihongo-customize-2days.md 5957 字
+tools/publish_pv.sh: 行 15: 予期しないトークン `)' 周辺に構文エラーがあります
+tools/publish_pv.sh: 行 15: `s/publish.py blog/$F.md > $H/$S/publish.log 2>&1; echo "exit=$?" >> $H/$S/publish.log)'
+== listmonk
+exit=0
+動画: 2
+画像: 200 200 200 200 200 200 200 200 
+ba20210
+== anythingllm
+exit=0
+動画: 2
+画像: 200 200 200 200 200 200 200 200 
+eb818eb
+== vaultwarden
+exit=0
+動画: 2
+画像: 200 200 200 200 200 200 200 200 
+7681b67

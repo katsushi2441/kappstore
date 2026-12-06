@@ -1,0 +1,118 @@
+{
+ "id": "ai-2days-paperless-ngx-pv-40s",
+ "name": "2日シリーズ第76弾 paperless-ngxの日本語導入・カスタマイズ 40秒PV 縦長（ショート兼用）",
+ "width": 1080,
+ "height": 1920,
+ "narration": {
+  "reading": "あの請求書はどこ、と聞かれるたびに、書類の束を探していませんか。紙とピーディーエフを検索できる形で貯めるオープンソース、ペーパーレスを、日本語の書類が読める設定で、御社のサーバーに置きます。書類の種類の自動の分け方、取り込みの流れまで、御社の書類に合わせて直します。エンジニアと一緒に、二日で、使える形にします。",
+  "delay": 1.0,
+  "must_hear": [
+   "請求書",
+   "日本語"
+  ],
+  "file": "/home/kojima/work/kappstore/ai2days/paperless-ngx/narration.wav"
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-paperless-ngx-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "あの請求書どこ？書類の束を探していませんか",
+    "sub": "紙と共有フォルダに散らばった書類",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/paperless-ngx/caps/sp-documents.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "paperless-ngxを御社のサーバーに",
+    "sub": "日本語の書類が読める設定で"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/paperless-ngx/caps/sp-content.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "OCRで日本語の本文を文字に",
+    "sub": "契約書の条文も検索にかかる"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-paperless-ngx-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "御社の要件に合わせて直す",
+    "sub": "書類の種類・取引先の自動分類・取り込み",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/paperless-ngx/caps/sp-detail.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "「請求」で探すと19件",
+    "sub": "本文に出る書類も拾う"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/paperless-ngx/caps/sp-search.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で使える形に",
+    "sub": "日本語導入キット付き・愛知県内"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "paperless-ngxのカスタマイズを\n2日で — 第76弾",
+   "sub": "paperless-ngx 日本語導入キット付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-paperless-ngx",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "あの請求書どこ？\n書類の束を探していませんか",
+  "sub": "paperless-ngxのカスタマイズを2日で",
+  "badge": "2日シリーズ 第76弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-paperless-ngx-b-8s.mp4"
+ }
+}

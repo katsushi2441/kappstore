@@ -1,0 +1,118 @@
+{
+ "id": "ai-2days-kouchou-ai-pv-40s",
+ "name": "2日シリーズ第75弾 広聴AIの日本語導入・カスタマイズ 40秒PV 縦長（ショート兼用）",
+ "width": 1080,
+ "height": 1920,
+ "narration": {
+  "reading": "アンケートの自由記述が、何百件も読み切れずにいませんか。広聴エーアイを、外のサービスに意見を送らない形で、御社のサーバーに置きます。意見を論点に分けて地図にし、グループごとのまとめと、公開できるレポートまで、御社の使い方に合わせて直します。エンジニアと一緒に、二日で、使える形にします。",
+  "delay": 1.0,
+  "must_hear": [
+   "アンケート",
+   "サーバー"
+  ],
+  "file": "/home/kojima/work/kappstore/ai2days/kouchou-ai/narration.wav"
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-kouchou-ai-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "アンケートの自由記述、読み切れずにいませんか",
+    "sub": "何百件の意見、何が多かったのかが言えない",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/kouchou-ai/caps/sp-map.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "広聴AIを御社のサーバーに",
+    "sub": "意見を外に出さない・APIキーなし"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/kouchou-ai/caps/sp-detail.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "意見を論点に分けて地図に",
+    "sub": "細かいグループでも見られる"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-kouchou-ai-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "御社の要件に合わせて直す",
+    "sub": "件数・モデル・公開の仕方",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/kouchou-ai/caps/sp-groups.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "グループごとに日本語でまとめる",
+    "sub": "件数と、どんな意見が集まったか"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/kouchou-ai/caps/sp-overview.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で使える形に",
+    "sub": "完全ローカル導入キット付き・愛知県内"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "広聴AIのカスタマイズを\n2日で — 第75弾",
+   "sub": "広聴AI 完全ローカル導入キット付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-kouchou-ai",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "アンケートの自由記述、\n読み切れずにいませんか",
+  "sub": "広聴AIのカスタマイズを2日で",
+  "badge": "2日シリーズ 第75弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-kouchou-ai-b-8s.mp4"
+ }
+}

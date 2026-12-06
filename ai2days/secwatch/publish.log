@@ -4,7 +4,8 @@ To https://github.com/katsushi2441/vwork.git
 exit=0
 動画: 2
 画像: 200 200 200 200 200 200 200 200 
--kurage-jusetsu stat=None label=(46, 'auto-phrase') title=(30, 'auto-phrase')
+aacd9aa
+jusetsu stat=None label=(46, 'auto-phrase') title=(30, 'auto-phrase')
 
 本文の画像: 361枚を assets/ へ
 検索用ファイル: 523本

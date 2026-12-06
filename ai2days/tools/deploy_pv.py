@@ -34,15 +34,9 @@ if not hit:
 else:
     print("  kpv 台帳: 登録済み")
 # 回の定義に video を入れる
-p = os.path.join(PUB, "kapp_2days_episodes.php"); s = open(p, encoding="utf-8").read()
-st = s.index(f"    '{slug}' => array(\n"); en = s.index("\n    ),\n", st)
-block = s[st:en]
-if "'video' =>" not in block:
-    v = f"        'video' => array('src' => '{BASE}{VNAME}', 'poster' => '{BASE}{PNAME}', 'label' => '{ep['short'].split('・')[0]}を2日でつくる 紹介動画（約{SECS}秒）'" + (", 'portrait' => true" if PORTRAIT else "") + "),\n"
-    block = block.replace("        'need_data' =>", v + "        'need_data' =>", 1)
-    s = s[:st] + block + s[en:]; open(p, "w", encoding="utf-8").write(s)
-    assert subprocess.run(["/usr/bin/php", "-l", p], capture_output=True).returncode == 0
-    f.cwd("/web/kappstore_exbridge_jp"); f.storbinary("STOR kapp_2days_episodes.php", open(p, "rb")); print("  回の定義に動画を入れて送った")
+sys.path.insert(0, os.path.join(HERE, "tools")); import ep_video
+if ep_video.insert(slug, ep["short"], SECS, PORTRAIT):
+    f.cwd("/web/kappstore_exbridge_jp"); f.storbinary("STOR kapp_2days_episodes.php", open(ep_video.EP, "rb")); print("  回の定義に動画を入れて送った")
 f.quit()
 for u in (BASE + VNAME, BASE + PNAME):
     r = urllib.request.urlopen(urllib.request.Request(u, method="HEAD"), timeout=60); print(f"  {r.status} {r.headers.get('Content-Length')}B {u}")

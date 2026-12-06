@@ -7,7 +7,7 @@ S=$1; H=/home/kojima/work/kappstore/ai2days; cd $H
 if pgrep -f '^/usr/bin/python3 [^ ]*(scripts/publish.py|tools/ftp_put.py)' >/dev/null; then echo "FTP 使用中。待ってからやり直す"; exit 1; fi
 tail -1 $S/build.log | grep -q '^exit=0$' || { echo "組み立てが終わっていない"; exit 1; }
 /usr/bin/python3 tools/deploy_pv.py $S 2>&1 | tail -2
-sed -i 's/"video": false/"video": true/' $S/blog.json
+/usr/bin/python3 -c "import json;p='$S/blog.json';d=json.load(open(p));d['video']=True;json.dump(d,open(p,'w'),ensure_ascii=False,indent=1)"
 /usr/bin/python3 tools/make_blog.py $S 2>&1 | tail -1
 F=$(python3 -c "import json;print(json.load(open('$S/blog.json'))['file'])")
 NO=$(grep -o '第[0-9]*弾' $S/pv.json | head -1)

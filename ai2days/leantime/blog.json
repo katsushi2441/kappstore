@@ -5,7 +5,12 @@
  "title_aixsns": "プロジェクト管理のオープンソース Leantime を入れてみたけれど、英語が残る、自社の進め方に合わない、で Excel の工程表に戻っていませんか。Leantime を日本語にして御社のサーバーに置き、部署・案件の設計と移行、御社の要件に合わせた改修まで、エンジニアと一緒に2日で進めます。シリーズ第51弾、オープンソースをカスタマイズする回の1本目です",
  "title_hatena": "Leantime を入れたのに英語が残る・自社に合わない会社に、日本語にして御社の要件に合わせるところまで2日で",
  "title_blogger": "Leantime 日本語 使い方 導入 カスタマイズ プロジェクト管理 オープンソース OSS 工程表 Excel 移行 カンバン ガントチャート 自社サーバー Docker 愛知県 名古屋 2日",
- "tags": ["Leantime", "プロジェクト管理", "オープンソース", "OSSカスタマイズ"],
+ "tags": [
+  "Leantime",
+  "プロジェクト管理",
+  "オープンソース",
+  "OSSカスタマイズ"
+ ],
  "seo_title": "Leantimeを日本語で導入・カスタマイズ｜2日で御社の要件に",
  "head_keyword": "Leantime",
  "og_stat_label": "日本語にして、御社の要件に合わせる",
@@ -24,5 +29,6 @@
  ],
  "need_ai": "",
  "extra_faq": [],
- "related": "シリーズを始めた理由は「[AIで業務効率化する業務システムを、エンジニアと2日(8時間)でつくる](2026-12-03-ai-gyomu-system-2days.html)」に書きました。Leantime そのものの使い方は「[Leantime の日本語の解説](https://kurage.exbridge.jp/oss/leantime/#ref=vibeblog-2days-leantime)」にまとめています。"
+ "related": "シリーズを始めた理由は「[AIで業務効率化する業務システムを、エンジニアと2日(8時間)でつくる](2026-12-03-ai-gyomu-system-2days.html)」に書きました。Leantime そのものの使い方は「[Leantime の日本語の解説](https://kurage.exbridge.jp/oss/leantime/#ref=vibeblog-2days-leantime)」にまとめています。",
+ "video": true
 }
