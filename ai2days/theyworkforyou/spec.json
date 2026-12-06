@@ -151,6 +151,16 @@
  },
  "caps": [
   {
+   "key": "top",
+   "src": "/home/kojima/work/kpvgen/outputs/twfy-53s/cap1.png",
+   "box": [
+    520,
+    90,
+    1400,
+    680
+   ]
+  },
+  {
    "key": "search",
    "src": "/home/kojima/work/kpvgen/outputs/twfy-53s/cap2.png",
    "box": [
@@ -178,16 +188,6 @@
     10,
     1390,
     820
-   ]
-  },
-  {
-   "key": "top",
-   "src": "/home/kojima/work/kpvgen/outputs/twfy-53s/cap1.png",
-   "box": [
-    520,
-    90,
-    1400,
-    680
    ]
   }
  ],
