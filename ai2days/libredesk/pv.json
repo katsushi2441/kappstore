@@ -1,0 +1,118 @@
+{
+ "id": "ai-2days-libredesk-pv-40s",
+ "name": "2日シリーズ第78弾 LibreDeskの日本語導入・カスタマイズ 40秒PV 縦長（ショート兼用）",
+ "width": 1080,
+ "height": 1920,
+ "narration": {
+  "reading": "お客様からの問い合わせが、メールとチャットに散らばっていませんか。問い合わせ窓口のオープンソース、リブレデスクを、日本語にして、御社のサーバーに置きます。メールとサイトのチャットを一つの受信トレイにまとめ、担当の割り当てや、返事の目安まで、御社の回し方に合わせて直します。エンジニアと一緒に、二日で、使える形にします。",
+  "delay": 1.0,
+  "must_hear": [
+   "問い合わせ",
+   "日本語"
+  ],
+  "file": "/home/kojima/work/kappstore/ai2days/libredesk/narration.wav"
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-libredesk-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "問い合わせ、メールとチャットに散らばっていませんか",
+    "sub": "だれが返したのかが見えない",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/libredesk/caps/sp-conversation.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "LibreDeskを日本語で御社のサーバーに",
+    "sub": "メールとチャットの問い合わせ窓口のオープンソース"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/libredesk/caps/sp-inbox.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "1つの受信トレイで受ける",
+    "sub": "返信と担当者だけのメモ"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-libredesk-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "御社の要件に合わせて直す",
+    "sub": "担当の割り当て・自動化・残っている英語",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/libredesk/caps/sp-contacts.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "お客様は連絡先にまとまる",
+    "sub": "名前とメールアドレスで探せる"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/libredesk/caps/sp-settings.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で使える形に",
+    "sub": "日本語導入キット付き・愛知県内"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "LibreDeskのカスタマイズを\n2日で — 第78弾",
+   "sub": "LibreDesk 日本語導入キット付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-libredesk",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "問い合わせ、\nメールとチャットに散らばっていませんか",
+  "sub": "LibreDeskのカスタマイズを2日で",
+  "badge": "2日シリーズ 第78弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-libredesk-b-8s.mp4"
+ }
+}

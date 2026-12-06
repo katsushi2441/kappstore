@@ -1,0 +1,118 @@
+{
+ "id": "ai-2days-decap-pv-40s",
+ "name": "2日シリーズ第79弾 Decap CMSの日本語導入・カスタマイズ 40秒PV 縦長（ショート兼用）",
+ "width": 1080,
+ "height": 1920,
+ "narration": {
+  "reading": "ホームページのお知らせを直すたびに、制作会社に頼んでいませんか。オープンソースのデキャップシーエムエスを、日本語の管理画面で、御社のサイトに入れます。お知らせや実績の項目づくり、ワードプレスからの記事の引っ越しまで、御社の更新のしかたに合わせて直します。エンジニアと一緒に、二日で、使える形にします。",
+  "delay": 1.0,
+  "must_hear": [
+   "お知らせ",
+   "日本語"
+  ],
+  "file": "/home/kojima/work/kappstore/ai2days/decap/narration.wav"
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-decap-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "お知らせの更新、制作会社に頼んでいませんか",
+    "sub": "WordPress の保守が終わらない",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/decap/caps/sp-news.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "Decap CMSを日本語で御社のサイトに",
+    "sub": "静的サイトに更新画面を付けるオープンソース"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/decap/caps/sp-edit.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "お知らせ・実績の項目を御社の形に",
+    "sub": "担当者が迷わない入力の画面"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-decap-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "御社の要件に合わせて直す",
+    "sub": "WordPress からの移行・下書きの確認",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/decap/caps/sp-preview.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "書いたら、すぐプレビュー",
+    "sub": "左で直すと右に出る"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/decap/caps/sp-works.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で使える形に",
+    "sub": "日本語導入キット付き・愛知県内"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "Decap CMSのカスタマイズを\n2日で — 第79弾",
+   "sub": "Decap CMS 日本語導入キット付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-decap",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "お知らせの更新、\n制作会社に頼んでいませんか",
+  "sub": "Decap CMSのカスタマイズを2日で",
+  "badge": "2日シリーズ 第79弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-decap-b-8s.mp4"
+ }
+}

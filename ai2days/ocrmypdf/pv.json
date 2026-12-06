@@ -1,0 +1,117 @@
+{
+ "id": "ai-2days-ocrmypdf-pv-40s",
+ "name": "2日シリーズ第80弾 OCRmyPDFの日本語導入・カスタマイズ 40秒PV 縦長（ショート兼用）",
+ "width": 1080,
+ "height": 1920,
+ "narration": {
+  "reading": "スキャンした書類のピーディーエフ、文字で探せなくて困っていませんか。オープンソースのオーシーアールマイピーディーエフを、日本語と縦書きが読める設定で、御社のサーバーに置きます。フォルダに入れるだけで、検索できるピーディーエフになって出てくる仕組みまで、御社の書類に合わせて直します。エンジニアと一緒に、二日で、使える形にします。",
+  "delay": 1.0,
+  "must_hear": [
+   "書類",
+   "日本語"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-ocrmypdf-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "スキャンしたPDF、文字で探せていますか",
+    "sub": "中身は画像のまま",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/ocrmypdf/caps/sp-scan.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "OCRmyPDFを日本語で御社のサーバーに",
+    "sub": "紙の書類を検索できるPDFにするオープンソース"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/ocrmypdf/caps/sp-ocr.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "OCRしたPDFは、文字で探せる",
+    "sub": "取引先・金額・品名で検索"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-ocrmypdf-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "御社の書類に合わせて直す",
+    "sub": "正答率を測って設定を決める",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/ocrmypdf/caps/sp-vertical.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "縦書きの書類も読める",
+    "sub": "縦書きは別の設定で受ける"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/ocrmypdf/caps/sp-quote.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で使える形に",
+    "sub": "日本語導入キット付き・愛知県内"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "OCRmyPDFのカスタマイズを\n2日で — 第80弾",
+   "sub": "OCRmyPDF 日本語導入キット付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-ocrmypdf",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "スキャンしたPDF、\n文字で探せていますか",
+  "sub": "OCRmyPDFのカスタマイズを2日で",
+  "badge": "2日シリーズ 第80弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-ocrmypdf-b-8s.mp4"
+ }
+}

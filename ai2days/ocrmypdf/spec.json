@@ -1,0 +1,230 @@
+{
+ "php": {
+  "no": 80,
+  "app": "38cdb7bf9e3504b9",
+  "product": "OCRmyPDF",
+  "short": "OCRmyPDF（紙の書類を検索できるPDFに）のカスタマイズ",
+  "src_line": "OCRmyPDF 日本語導入キット付き",
+  "base_card": [
+   "OCRmyPDF",
+   "オープンソース＋日本語導入キット"
+  ],
+  "no_demo": true,
+  "includes": "OCRmyPDF（オープンソース・MPL-2.0）と tesseract（Apache-2.0）の導入、OCRmyPDF 日本語導入キット（手順書・フォルダ監視と一括処理のスクリプト・正答率を測る道具・日本語の見本と運用設計表）、御社の要件に合わせた設定と改修、使い方と直し方のお伝え",
+  "seo_title": "OCRmyPDFを日本語で導入・カスタマイズ｜2日で御社の要件に",
+  "seo_desc": "スキャンした紙の書類を文字で検索できる PDF にするオープンソース OCRmyPDF を、日本語と縦書きが読める設定で御社のサーバーに入れ、御社の書類で正答率を測ってのオプション決め、フォルダに入れるだけで回る仕組み、過去の書類の一括処理まで、1日4時間×2日・税別10万円でエンジニアと一緒に進めます。愛知県内。",
+  "title": "OCRmyPDFを日本語で導入・カスタマイズ｜紙の請求書・契約書を、文字で検索できるPDFにする仕組みを御社の書類に合わせて2日で（愛知県・税別10万円）",
+  "h1": "スキャンした PDF がたまっていくのに、文字で探せない。OCRmyPDF で、御社の書類が検索できる PDF になって出てくる仕組みを、2日で",
+  "desc": "スキャンした紙の書類を、文字で検索できる PDF にするオープンソース OCRmyPDF を、日本語と縦書きが読める設定で御社のサーバーに入れます。御社の書類で正答率を測ってオプションを決め、複合機の保存先のフォルダに入れるだけで検索できる PDF が出てくる仕組み、過去の書類の一括処理、paperless-ngx とのつなぎ込みなど、御社の要件に合わせて1日4時間×2日・税別10万円で、エンジニアと一緒にバイブコーディングで進めます。土台は当社が96条件を実測して作った OCRmyPDF 日本語導入キットです。愛知県内の会社さま向け。",
+  "lead": "請求書や契約書を複合機でスキャンして PDF で残しているのに、中身は画像なので、取引先の名前や金額で探しても出てこない。オープンソースの OCRmyPDF を見つけて試してみたものの、日本語はうまく読めず、表の中身が抜けたり縦書きの文字の順が逆になったりして、どの設定がよいのか分からないまま止まってしまう。OCRmyPDF を日本語の書類に合う設定で御社のサーバーに置き、御社の書類の流れに合わせて回るところまで、エンジニアと一緒に2日で進めます。",
+  "pains": [
+   [
+    "スキャンした PDF を文字で探せない",
+    "請求書や契約書をスキャンして PDF にしているが、中身は画像なので、取引先の名前や金額で探しても出てこない。"
+   ],
+   [
+    "試したが日本語が読めない",
+    "OCRmyPDF を試してみたが、表の中身が抜けたり、縦書きの文字の順が逆になったりして、どの設定がよいのか分からない。"
+   ],
+   [
+    "毎回コマンドを打つのが続かない",
+    "1枚ずつコマンドで処理するのでは続かず、過去にたまったスキャンの山にも手が付けられない。"
+   ]
+  ],
+  "gets": [
+   [
+    "日本語と縦書きが読める OCRmyPDF を御社のサーバーに",
+    "公式の docker のイメージに日本語と縦書きの言語データを足して、御社のサーバーに置きます（当社の実測で、build は1分）。GPU は使わず、CPU だけで A4 1枚2〜3秒です。当社の見本では、横書きの印字は9割強、縦書きの挨拶状は別の設定で87%読めています。"
+   ],
+   [
+    "御社の書類で測って決めるオプション",
+    "御社の書類を数枚選んで正しい文字を打ち、同梱の道具で正答率を測って、オプションを決めます。表のある帳票で表の中身を落とす設定や、薄い字を消してしまう設定など、当社が実測で見つけた落とし穴を避けます。"
+   ],
+   [
+    "フォルダに入れるだけで回る仕組み",
+    "複合機やスキャナーの保存先のフォルダを見張り、入れた書類が検索できる PDF になって出てくる仕組みを常駐させます（当社の実測で、入れてから9秒）。縦書きの書類は別のフォルダで受け、手書きのように読めないものは要確認に回す運用にします。"
+   ],
+   [
+    "過去の書類の一括処理と、御社の要件に合わせた改修",
+    "たまっているスキャンの山を、夜のうちに一括で処理します（当社の実測で、4並列で1時間5,000枚）。paperless-ngx をお使いなら、先に処理した PDF を渡して取り込みを速くするなど、御社の書類の流れに合わせて直します。"
+   ],
+   [
+    "手順書と運用の仕組み",
+    "OCRmyPDF 日本語導入キット（入れ方・日本語のオプションの実測・フォルダ監視・運用・paperless-ngx との組み方・トラブルの手順書、監視と一括処理のスクリプト、正答率を測る道具、日本語の見本、運用設計表と品質チェック表）をお渡しします。"
+   ]
+  ],
+  "days": [
+   [
+    "1日目・4時間",
+    "日本語で読める形で立てて、御社の書類で測る",
+    "御社のサーバーに OCRmyPDF を日本語と縦書きの言語データつきで置き、見本と御社の書類を通して、正答率を測りながらオプションを決めます。検索で引っかかりにくい字（丸数字や￥など）の受け方も決めます。"
+   ],
+   [
+    "2日目・4時間",
+    "御社の書類の流れに合わせて直す",
+    "複合機の保存先のフォルダを見張る仕組みを常駐させ、縦書き・要確認のフォルダと担当を決めます。過去の書類の一括処理や paperless-ngx とのつなぎ込みなど、1日目に出た「ここが合わない」を御社の要件に合わせて直し、社員に案内できる状態にします。"
+   ]
+  ],
+  "need_data": "OCR にかけたい書類の見本（請求書・納品書・契約書・FAX など、種類ごとに数枚）、複合機やスキャナーの保存先、過去にたまっているスキャンの PDF のおよその枚数、paperless-ngx などの書類管理を使っているならその情報。",
+  "need_place": "Docker が動く Linux のサーバー（GPU は要りません）。社内のマシンでもクラウドでも置けます。書類を社外のクラウドに送らずに処理します。",
+  "faq_place": "Docker が動く Linux のサーバーです。GPU は使わず、CPU だけで A4 1枚2〜3秒で処理します（当社の実測）。複合機の保存先のフォルダを見張るので、社内のネットワークから届く場所に置きます。書類を社外のクラウドに送らずに済みます。サーバーを持っていない場合は、ご相談のときに置き場所から決めます。",
+  "shots_note": "当社が OCRmyPDF 日本語導入キットを作るときに作った、架空の会社の日本語の見本書類です。OCR 前のスキャン PDF と、docker 版（OCRmyPDF 17.13.1・tesseract 5.5.0）で OCR した後の PDF を、当社がオープンソースの pdf.js で作った確認の画面で開き、同じ語で検索して撮りました。OCRmyPDF そのものはコマンドで動く仕組みで、決まった操作画面はありません。",
+  "shots": [
+   [
+    "/home/kojima/work/ocrmypdf-kit/outputs/shots_2days/01_scan_invoice_search.png",
+    "OCR 前のスキャン PDF",
+    "請求書をスキャンした PDF を開いて「請求」で探したところです。見た目には「請求書」と書いてありますが、中身は画像なので、文字が入っておらず見つかりません。"
+   ],
+   [
+    "/home/kojima/work/ocrmypdf-kit/outputs/shots_2days/02_ocr_invoice_search.png",
+    "OCR 後の PDF で「請求」を探す",
+    "同じ請求書を OCRmyPDF（-l jpn）に通した PDF で、「請求」が3件見つかったところです。本文の「ご請求申し上げます」「ご請求金額」に色が付いています。"
+   ],
+   [
+    "/home/kojima/work/ocrmypdf-kit/outputs/shots_2days/03_ocr_vertical_search.png",
+    "縦書きの挨拶状",
+    "本社移転の縦書きの挨拶状を、縦書きの設定（-l jpn_vert --tesseract-pagesegmode 5）で OCR した PDF です。「移転」で探して、本文の中に見つかったところです。"
+   ],
+   [
+    "/home/kojima/work/ocrmypdf-kit/outputs/shots_2days/04_ocr_quote_a3_search.png",
+    "A3 の見積明細書",
+    "表の入った A3 の見積明細書を OCR した PDF で、「ステンレス」を探して、表の中の品名「ステンレス板金カバー」に見つかったところです。"
+   ]
+  ],
+  "faq": [
+   [
+    "OCRmyPDF は無料ですか？ なぜ10万円かかるのですか？",
+    "OCRmyPDF 本体はオープンソース（MPL-2.0）で、中で使う tesseract（Apache-2.0）とともに、ソフトの利用料はかかりません。10万円は、御社のサーバーへの導入、御社の書類での正答率の測定とオプション決め、フォルダ監視と一括処理の仕組みづくり、御社の要件に合わせた改修を、エンジニアが8時間で行う費用です。"
+   ],
+   [
+    "MPL-2.0 で、ソースを公開しないといけませんか？",
+    "御社のサーバーで御社の書類を処理するだけなら、公開の義務はありません。OCRmyPDF 本体のファイルを改修して社外に配る場合は、改修したそのファイルのソースを出す義務が出ます。OCR してできた PDF の配布には制約はありません。"
+   ],
+   [
+    "手書きの注文書も読めますか？",
+    "手書きは読めません。当社の実測では手書きの字の再現率は3〜5割で、語として使える形になりません。読めた文字が少ない書類は要確認に回す運用にします。金額などを項目として取り出すのも OCRmyPDF の範囲の外で、そこは第3弾の AI-OCR のような別の仕組みを足す話になります。"
+   ],
+   [
+    "2日で終わらない要件はどうなりますか？",
+    "1日目に要件を伺い、8時間で入るものから順に進めます。入りきらないものは、何にどれだけかかるかをお見積りしてからお受けします。"
+   ]
+  ]
+ },
+ "links": {
+  "label": "OCRmyPDF（検索できるPDF）",
+  "rx": "(?<![A-Za-z])ocrmypdf(?![A-Za-z])",
+  "ctitle": "OCRmyPDFのカスタマイズを2日で",
+  "ctext": "紙の書類を検索できるPDFにする仕組みを、御社の書類に合わせて直す"
+ },
+ "blog": {
+  "file": "2026-12-06-ocrmypdf-nihongo-customize-2days",
+  "date": "2026-12-06",
+  "title": "OCRmyPDFを日本語で導入・カスタマイズ｜紙の請求書・契約書を、文字で検索できるPDFにする仕組みを御社の書類に合わせて2日で",
+  "title_aixsns": "スキャンした請求書や契約書の PDF がたまっていくのに、中身は画像なので文字で探せない。そんな会社に、オープンソースの OCRmyPDF を日本語と縦書きが読める設定で御社のサーバーに入れ、御社の書類で正答率を測ってのオプション決め、複合機の保存先のフォルダに入れるだけで回る仕組み、過去の書類の一括処理まで、エンジニアと一緒に2日で進めます。シリーズ第80弾です",
+  "title_hatena": "スキャンした PDF を文字で探せない会社に、OCRmyPDF で検索できる PDF が出てくる仕組みを、御社の書類に合わせて2日で",
+  "title_blogger": "OCRmyPDF 日本語 使い方 導入 カスタマイズ OCR 検索できるPDF tesseract 縦書き スキャン 請求書 契約書 オープンソース OSS 自社サーバー Docker 愛知県 名古屋 2日",
+  "tags": [
+   "OCRmyPDF",
+   "OCR",
+   "オープンソース",
+   "OSSカスタマイズ"
+  ],
+  "seo_title": "OCRmyPDFを日本語で導入・カスタマイズ｜2日で御社の要件に",
+  "head_keyword": "OCRmyPDF",
+  "og_stat_label": "紙の書類を、文字で検索できるPDFに",
+  "intro": [
+   "請求書や契約書を複合機でスキャンして PDF で残していても、中身が画像のままだと、取引先の名前や金額で探しても出てきません。オープンソースの OCRmyPDF を見つけて試してみたものの、日本語では表の中身が抜けたり、縦書きの文字の順が逆になったりして、どの設定がよいのか分からないまま止まってしまう。そんな話を聞きます。",
+   "第80弾は、OCRmyPDF を日本語と縦書きが読める設定で御社のサーバーに置き、御社の書類で正答率を測ってのオプション決め、フォルダに入れるだけで検索できる PDF が出てくる仕組み、過去の書類の一括処理など、御社の要件に合わせた改修まで、エンジニアと一緒に2日で進める回です。"
+  ],
+  "base_line": "土台にするのは、当社が docker 版と pip 版の両方で96条件を実測して作った [OCRmyPDF 日本語導入キット](https://kappstore.exbridge.jp/app.php?id=38cdb7bf9e3504b9#ref=vibeblog-2days-ocrmypdf) です。",
+  "base_note": "当社が作った日本語の見本6種（請求書・納品書・契約書・FAX・縦書きの挨拶状・A3 の見積）で、横書きの印字は既定の設定で正答率89〜94%、縦書きは縦書き用の設定で87%でした。表のある帳票で psm 6 を選ぶと表の中身を落とすこと（91%から61%）、--clean が薄い字を消すこと、Ubuntu 22.04 の tesseract 4.1 では縦書きの文字の順が逆になることなど、黙って読めていなくなる落とし穴も表にしてあるので、2日間は試行錯誤ではなく、御社の書類に合わせることに使えます。",
+  "demo": "当社が OCRmyPDF 日本語導入キットを作るときに作った、架空の会社の日本語の見本書類です。OCR 前のスキャン PDF と、docker 版（OCRmyPDF 17.13.1・tesseract 5.5.0）で OCR した後の PDF を、当社がオープンソースの pdf.js で作った確認の画面で開き、同じ語で検索して撮りました。OCRmyPDF そのものはコマンドで動く仕組みで、決まった操作画面はありません。",
+  "ai_heading": "御社の要件に合わせて直すところ",
+  "ai": [
+   "OCR の設定は、書類の種類で変わります。横書きの印字は既定の設定が良く、縦書きは縦書き用の言語データと別の設定が要るので、縦書きの書類は別のフォルダで受けるようにします。どの設定が御社の書類に合うかは、同梱の道具で御社の書類の正答率を測って決めます。",
+   "読めない字を、検索の側で受ける工夫もします。当社の実測では、丸数字が読めない、「乙」が半分落ちる、￥が \\ になるといった癖がありました。こうした字を検索のときに読み替える表を、御社の書類でよく出る語に合わせて作ります。手書きは読めないので、読めた文字が少ない書類は要確認の一覧に回します。",
+   "OCRmyPDF のライセンスは MPL-2.0 で、御社のサーバーで御社の書類を処理するだけなら、ソースを公開する義務はありません。paperless-ngx をお使いなら、先に OCRmyPDF で処理した PDF を渡すことで、当社の実測では取り込みが2〜5倍速くなり、縦書きも読めるようになりました。"
+  ],
+  "need_ai": "",
+  "extra_faq": [],
+  "related": "シリーズを始めた理由は「[AIで業務効率化する業務システムを、エンジニアと2日(8時間)でつくる](2026-12-03-ai-gyomu-system-2days.html)」に書きました。OCRmyPDF で日本語の書類を検索できる PDF にした実測は「[紙の請求書・契約書がたまっている会社へ](2026-11-05-ocrmypdf-kami-shorui-kensaku-pdf-nihongo-dounyu-kit.html)」に、OCRmyPDF そのものの解説は「[OCRmyPDF の日本語の解説](https://exbridge.jp/ai-system/ocrmypdf/#ref=vibeblog-2days-ocrmypdf)」にまとめています。"
+ },
+ "caps": [
+  {
+   "key": "scan",
+   "src": "/home/kojima/work/ocrmypdf-kit/outputs/shots_2days/01_scan_invoice_search.png",
+   "box": [
+    0,
+    0,
+    1100,
+    620
+   ]
+  },
+  {
+   "key": "ocr",
+   "src": "/home/kojima/work/ocrmypdf-kit/outputs/shots_2days/02_ocr_invoice_search.png",
+   "box": [
+    0,
+    0,
+    1100,
+    620
+   ]
+  },
+  {
+   "key": "vertical",
+   "src": "/home/kojima/work/ocrmypdf-kit/outputs/shots_2days/03_ocr_vertical_search.png",
+   "box": [
+    0,
+    0,
+    800,
+    900
+   ]
+  },
+  {
+   "key": "quote",
+   "src": "/home/kojima/work/ocrmypdf-kit/outputs/shots_2days/04_ocr_quote_a3_search.png",
+   "box": [
+    0,
+    0,
+    760,
+    470
+   ]
+  }
+ ],
+ "pv": {
+  "reading": "スキャンした書類のピーディーエフ、文字で探せなくて困っていませんか。オープンソースのオーシーアールマイピーディーエフを、日本語と縦書きが読める設定で、御社のサーバーに置きます。フォルダに入れるだけで、検索できるピーディーエフになって出てくる仕組みまで、御社の書類に合わせて直します。エンジニアと一緒に、二日で、使える形にします。",
+  "must_hear": [
+   "書類",
+   "日本語"
+  ],
+  "telops": [
+   [
+    "スキャンしたPDF、文字で探せていますか",
+    "中身は画像のまま"
+   ],
+   [
+    "OCRmyPDFを日本語で御社のサーバーに",
+    "紙の書類を検索できるPDFにするオープンソース"
+   ],
+   [
+    "OCRしたPDFは、文字で探せる",
+    "取引先・金額・品名で検索"
+   ],
+   [
+    "御社の書類に合わせて直す",
+    "正答率を測って設定を決める"
+   ],
+   [
+    "縦書きの書類も読める",
+    "縦書きは別の設定で受ける"
+   ],
+   [
+    "エンジニアと一緒に、2日で使える形に",
+    "日本語導入キット付き・愛知県内"
+   ]
+  ],
+  "poster_main": "スキャンしたPDF、\n文字で探せていますか",
+  "h3_a": "Cinematic shot inside a small Japanese manufacturing company's back office in the late afternoon. A tired Japanese man in his 40s in a light gray work jacket stands beside a multifunction copier and a tall stack of paper invoices and binders, flipping through a folder to find one document while a colleague waits at the desk behind him, warm indoor light, shallow depth of field, papers softly blurred with no readable text, no logos, no captions, no subtitles, 8 seconds, slow push-in camera.",
+  "h3_b": "Cinematic shot in the same small Japanese manufacturing company's back office in bright morning light. A translucent jellyfish made of soft glowing light floats gently above the desk like a quiet helper as the relaxed Japanese man in his 40s in a light gray work jacket types a short word into a search box on a laptop and a colleague beside him smiles as the right document appears on screen, the copier quietly scanning a sheet in the background, clean morning daylight, shallow depth of field, screens softly blurred with no readable text, no logos, no captions, no subtitles, 8 seconds, slow orbit camera."
+ }
+}
