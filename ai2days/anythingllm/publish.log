@@ -1,0 +1,39 @@
+To https://github.com/katsushi2441/vwork.git
+   0cad0f8..5c3590d  main -> main
+  業種×業務のページへのリンク: 527本中 ブログからのリンクが0本のページ 0
+  ！トップ画像の生成に失敗:   ！作れない 数字の画像に入りきらない: 2026-12-05-juyo-jikou-setsumei-hazard-map-2days-kurage-jusetsu stat=None label=(46, 'auto-phrase') title=(30, 'auto-phrase')
+
+本文の画像: 462枚を assets/ へ
+検索用ファイル: 550本
+vibeblog: 記事550ページ + index/feed/sitemap（移した記事の案内 62本）
+  元は561本。本文が同一の重複11本を1本にまとめた
+  canonical-map.json: 561件（GitHub側の向け替え用・sitemapには入れない）
+  titleが全角32を超えたまま: 48本
+  descriptionが空: 0本
+npm notice
+npm notice New major version of npm available! 10.8.2 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+== exbridge.jp: vibeblog/ ==
+作った 0件・累計 606件
+llms.txt: 604本 → /home/kojima/work/kpayload/dist/vibeblog/llms.txt
+  dist/vibeblog → exbridge_jp/vibeblog 同期
+トップ画像: 無かった・作り直した 0枚を配置
+  看板に2日シリーズのボタン: 614ページに追加
+vibeblog: 1084件中 変わった・新しい 1件
+   vibeblog/2026-12-06-anythingllm-nihongo-customize-2days.html
+送信 1 件（1接続）
+[1/4] 原稿を commit & push（main）
+  main: push完了
+[2/4] /vibeblog/ を作って送る（kpayload build-vibeblog.ts → deploy.sh vibeblog）
+[3/4] 公開確認
+  公開確認: HTTP 200 (https://exbridge.jp/vibeblog/2026-12-06-anythingllm-nihongo-customize-2days.html)
+  インデックス送信
+  IndexNow: HTTP 200 2件
+  Google にサイトマップ送り直し 19/19本
+[4/4] AIxSNS告知
+  AIxSNS投稿ID: 16263
+
+完了: https://exbridge.jp/vibeblog/2026-12-06-anythingllm-nihongo-customize-2days.html
+exit=0
