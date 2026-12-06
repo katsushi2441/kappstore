@@ -1,0 +1,10 @@
+  narration 21.4秒
+  narration 収まり OK 22.4/40.5秒
+  compose OK 総尺40.5秒 / 7シーン
+  render OK /home/kojima/work/kpvgen/outputs/ai-2days-krayin-pv-40s/ai-2days-krayin-pv-40s.mp4 (14382KB)
+  verify 尺40.5秒 / 1080,1920
+  verify 聴き取りOK: ['営業', '日本語']
+  poster OK /home/kojima/work/kpvgen/outputs/ai-2days-krayin-pv-40s/poster.jpg
+完成: /home/kojima/work/kpvgen/outputs/ai-2days-krayin-pv-40s/ai-2days-krayin-pv-40s.mp4
+rc=0
+exit=0
