@@ -171,16 +171,6 @@
    ]
   },
   {
-   "key": "detail",
-   "src": "/home/kojima/work/paperless-ngx-kit/outputs/shots/ui_detail.png",
-   "box": [
-    255,
-    360,
-    680,
-    760
-   ]
-  },
-  {
    "key": "search",
    "src": "/home/kojima/work/paperless-ngx-kit/outputs/shots/ui_search.png",
    "box": [
@@ -188,6 +178,16 @@
     80,
     870,
     640
+   ]
+  },
+  {
+   "key": "detail",
+   "src": "/home/kojima/work/paperless-ngx-kit/outputs/shots/ui_detail.png",
+   "box": [
+    255,
+    360,
+    680,
+    760
    ]
   }
  ],
