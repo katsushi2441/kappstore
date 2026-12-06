@@ -1,0 +1,234 @@
+{
+ "php": {
+  "no": 66,
+  "app": "29d68e2c8bef5701",
+  "product": "Apache Guacamole",
+  "short": "Apache Guacamole（ブラウザからのリモート接続）のカスタマイズ",
+  "src_line": "Apache Guacamole 日本語導入キット付き",
+  "base_card": [
+   "Apache Guacamole",
+   "オープンソース＋日本語導入キット"
+  ],
+  "no_demo": true,
+  "includes": "Apache Guacamole（オープンソース・Apache License 2.0）の導入、Apache Guacamole 日本語導入キット（手順書・スクリプト・ひな形）、御社の要件に合わせた設定と改修、使い方と直し方のお伝え",
+  "seo_title": "Guacamoleを日本語で導入・カスタマイズ｜2日で御社向けに",
+  "seo_desc": "ブラウザだけで社内のPC・サーバーにつなぐオープンソース Apache Guacamole を、御社のサーバーに日本語で立て、SSH の日本語の表示、部署ごとの接続先の権限、2段階認証と総当たり対策、録画、御社の要件に合わせた改修まで、1日4時間×2日・税別10万円でエンジニアと一緒に進めます。愛知県内。",
+  "title": "Apache Guacamoleを日本語で導入・カスタマイズ｜ブラウザから社内のPC・サーバーにつなぐ仕組みを、2日で使える形に（愛知県・税別10万円）",
+  "h1": "Apache Guacamole を入れてみたけれど、SSH の日本語が崩れる・社外に開くのが不安。御社の要件に合わせて使えるところまで、2日で",
+  "desc": "VPN やリモート接続のソフトを社員に配らずに、ブラウザだけで社内のPC・サーバーに RDP・SSH・VNC でつなぐオープンソース Apache Guacamole を、御社のサーバーに日本語で立て、SSH の日本語の表示、部署ごとの接続先の権限、2段階認証と総当たり対策、HTTPS、録画とバックアップまで、1日4時間×2日・税別10万円で、エンジニアと一緒にバイブコーディングで進めます。土台は当社が実測して作った Apache Guacamole 日本語導入キットです。愛知県内の会社さま向け。",
+  "lead": "在宅や外出先から社内のPCやサーバーにつなぐのに、VPN の設定や接続ソフトを社員のPCに一台ずつ入れていて、手間も管理も追いつかない。ブラウザだけでつなげるオープンソースの Apache Guacamole を見つけて入れてみたものの、SSH の画面で日本語が崩れたり、社外に開くときの守り方が分からなかったりして、使わずに止まってしまう。Apache Guacamole を御社のサーバーに日本語で立て、御社の要件に合わせて使えるところまで、エンジニアと一緒に2日で進めます。",
+  "pains": [
+   [
+    "社員のPCに一台ずつ入れている",
+    "在宅や外出先から社内につなぐために、VPN の設定や接続ソフトを社員のPCに一台ずつ入れていて、手間も管理も追いつかない。"
+   ],
+   [
+    "入れたけれど日本語が崩れる",
+    "Apache Guacamole を入れてみたが、SSH の画面で日本語の字間が空いたり、行の先頭の字が消えたりする。"
+   ],
+   [
+    "社外に開くのが不安",
+    "パスワードだけで社外に開いてよいのか、総当たりで破られないか、誰がいつつないだのかを残せるのかが分からない。"
+   ]
+  ],
+  "gets": [
+   [
+    "日本語で動く Apache Guacamole を御社のサーバーに",
+    "Guacamole と PostgreSQL を Docker で御社のサーバーに置きます（当社の実測で、画面が返るまで10秒ほど、何もつないでいない状態のメモリは合計約330MB）。画面はブラウザの言語で日本語になり、本体の文言の64.1% に日本語があります。"
+   ],
+   [
+    "SSH の日本語の表示と入力",
+    "SSH の接続にフォント Noto Sans Mono CJK JP を指定して、日本語が崩れないようにします。手元で変換した日本語の入力と、クリップボードからの貼り付けが届くことを、当社が確かめた設定です。"
+   ],
+   [
+    "部署ごとの接続先の権限",
+    "営業部のように部署ごとのグループを作り、それぞれがつなげる接続先を決めます。接続先が多ければ、CSV でまとめて取り込みます。"
+   ],
+   [
+    "2段階認証・総当たり対策と、御社の要件に合わせた改修",
+    "スマートフォンの6桁で入る2段階認証（TOTP）と、5回で締め出す総当たり対策を入れます。中継の IP を指定しないと偽の接続元ですり抜けられることを当社が実測したので、HTTPS の中継と合わせて設定します。録画の要否など、御社の要件に合わせて直します。"
+   ],
+   [
+    "手順書と運用の仕組み",
+    "Apache Guacamole 日本語導入キット（導入・日本語・接続先・利用者と権限・守り・運用・トラブルの手順書）、社員向けの使い方と接続先の台帳のひな形と、データベースと録画の毎日のバックアップの仕組みをお渡しします。"
+   ]
+  ],
+  "days": [
+   [
+    "1日目・4時間",
+    "日本語で立てて、接続先と権限を入れる",
+    "御社のサーバーに Apache Guacamole を置き、管理者のパスワードを変えて日本語で使える状態にします。社内のPC・サーバーの接続先を登録し、部署ごとにつなげる先を決めます。"
+   ],
+   [
+    "2日目・4時間",
+    "社外に開けるように守り、要件に合わせて直す",
+    "2段階認証・総当たり対策・HTTPS の中継を入れ、1日目に使ってみて出た「ここが合わない」を御社の要件に合わせて直します。バックアップと復元を確かめ、社員に案内できる状態にします。"
+   ]
+  ],
+  "need_data": "つなぎたい社内のPC・サーバーの一覧（RDP・SSH・VNC のどれでつなぐか）、部署ごとにつないでよい先、使う人の名前。",
+  "need_place": "社内のPC・サーバーに届く、Docker が動く Linux のサーバー。社外から使うなら、HTTPS で届くホスト名も要ります。",
+  "faq_place": "社内のPC・サーバーに届く、Docker が動く Linux のサーバーです。当社の実測では、何もつないでいない状態でメモリは合計約330MB でした。接続が増えると増えるので、導入後に様子を見て上限を決めます。社外から使うなら、HTTPS の中継（Caddy か nginx）を前に置きます。",
+  "shots_note": "当社が Apache Guacamole 日本語導入キットを作るときに、1.6.0 を日本語のブラウザで立て、検証用の SSH・RDP・VNC の接続先と架空の利用者を入れて撮った画面です。履歴の「seconds」「View」のように、英語のまま残る所があります。",
+  "shots": [
+   [
+    "/home/kojima/work/guacamole-kit/verify/shots/10-home-suzuki.png",
+    "社員の画面",
+    "利用者の suzuki さんが入ったところです。つなげる接続先が、RDP・SSH・VNC の印つきで並びます。"
+   ],
+   [
+    "/home/kojima/work/guacamole-kit/verify/shots/19-ssh-cjk-font.png",
+    "SSH の日本語",
+    "フォントに Noto Sans Mono CJK JP を指定した SSH の画面です。日本語のメモや全角・半角の文字、「髙崎」まで崩れずに出ています。"
+   ],
+   [
+    "/home/kojima/work/guacamole-kit/verify/shots/34-edit-group-permissions.png",
+    "部署ごとの権限",
+    "営業部のグループの編集画面です。メンバーに yamada さんが入り、つなげる接続先として検証RDP と検証VNCデスクトップに印が付いています。"
+   ],
+   [
+    "/home/kojima/work/guacamole-kit/verify/shots/30-history.png",
+    "接続の履歴",
+    "誰が、いつ、どの接続先に、どれだけの時間つないだかの履歴です。ダウンロードのボタンもあります。"
+   ]
+  ],
+  "faq": [
+   [
+    "Apache Guacamole は無料ですか？ なぜ10万円かかるのですか？",
+    "Apache Guacamole 本体はオープンソース（Apache License 2.0）で、ソフトの利用料はかかりません。10万円は、御社のサーバーへの導入、日本語の表示の仕上げ、接続先と権限の設計、2段階認証などの守り、御社の要件に合わせた改修を、エンジニアが8時間で行う費用です。"
+   ],
+   [
+    "Apache License 2.0 で、ソースを公開しないといけませんか？",
+    "公開の義務はありません。Apache License 2.0 は、ライセンスの表示と、変えたことの表示を残せば、改修したものを社内で使うのも社外に出すのも自由です。"
+   ],
+   [
+    "Windows の PC にもつなげますか？",
+    "キットの実測は、SSH・VNC と Linux の xrdp への RDP までで、Windows への RDP はまだ確かめていません。1日目に御社の Windows の PC で実際につないで確かめながら進めます。"
+   ],
+   [
+    "第65弾の RustDesk とは、どう違いますか？",
+    "Apache Guacamole は、つながれる側が RDP・SSH・VNC で待ち受けていれば、社員はブラウザだけで社内のPCやサーバーにつなげます。RustDesk は、つなぐ側とつながれる側の両方にソフトを入れ、御社の中継サーバーを通してPCの画面を操作するもので、取引先のPCに一時的につなぐ使い方もできます。どちらが合うかは、ご相談のときに今のつなぎ方を伺って決めます。"
+   ],
+   [
+    "2日で終わらない要件はどうなりますか？",
+    "1日目に要件を伺い、8時間で入るものから順に進めます。入りきらないものは、何にどれだけかかるかをお見積りしてからお受けします。"
+   ]
+  ]
+ },
+ "links": {
+  "label": "Apache Guacamole（ブラウザからのリモート接続）",
+  "rx": "(?<![A-Za-z])guacamole(?![A-Za-z])",
+  "ctitle": "Apache Guacamoleのカスタマイズを2日で",
+  "ctext": "ブラウザから社内のPC・サーバーにつなぐ仕組みを、御社の要件に合わせて直す"
+ },
+ "blog": {
+  "file": "2026-12-06-guacamole-nihongo-customize-2days",
+  "date": "2026-12-06",
+  "title": "Apache Guacamoleを日本語で導入・カスタマイズ｜ブラウザから社内のPC・サーバーにつなぐ仕組みを、御社の要件に合わせて2日で使える形に",
+  "title_aixsns": "在宅や外出先から社内につなぐために、VPN の設定や接続ソフトを社員のPCに一台ずつ入れていませんか。ブラウザだけで社内のPC・サーバーにつなぐオープンソース Apache Guacamole を御社のサーバーに日本語で立て、SSH の日本語の表示、部署ごとの接続先の権限、2段階認証と総当たり対策、録画、御社の要件に合わせた改修まで、エンジニアと一緒に2日で進めます。シリーズ第66弾、オープンソースをカスタマイズする回です",
+  "title_hatena": "Apache Guacamole を入れたのに SSH の日本語が崩れる・社外に開くのが不安な会社に、御社の要件に合わせて使えるところまで2日で",
+  "title_blogger": "Apache Guacamole 日本語 使い方 導入 カスタマイズ リモート接続 ブラウザ RDP SSH VNC オープンソース OSS 2段階認証 TOTP 録画 自社サーバー Docker 愛知県 名古屋 2日",
+  "tags": [
+   "Apache Guacamole",
+   "リモート接続",
+   "オープンソース",
+   "OSSカスタマイズ"
+  ],
+  "seo_title": "Guacamoleを日本語で導入・カスタマイズ｜2日で御社向けに",
+  "head_keyword": "Apache Guacamole",
+  "og_stat_label": "ブラウザから社内へ、日本語で安全に",
+  "intro": [
+   "在宅や外出先から社内のPCやサーバーにつなぐのに、VPN の設定や接続ソフトを社員のPCに一台ずつ入れていると、手間も管理も追いつかなくなります。ブラウザだけでつなげるオープンソースの Apache Guacamole を見つけて入れてみたものの、SSH の画面で日本語が崩れたり、社外に開くときの守り方が分からなかったりして、使わずに止まってしまう。そんな話をよく聞きます。",
+   "第66弾は、Apache Guacamole を御社のサーバーに日本語で立て、SSH の日本語の表示、部署ごとの接続先の権限、2段階認証と総当たり対策、録画、御社の要件に合わせた改修まで、エンジニアと一緒に2日で進める回です。"
+  ],
+  "base_line": "土台にするのは、当社が 1.6.0 で実測して作った [Apache Guacamole 日本語導入キット](https://kappstore.exbridge.jp/app.php?id=29d68e2c8bef5701#ref=vibeblog-2days-guacamole) です。",
+  "base_note": "画面はブラウザの言語で日本語になり、本体の文言の64.1%（782項目中501）に日本語があります。SSH はフォント名に Noto Sans Mono CJK JP を入れないと日本語が崩れること、中継の IP を指定しないと偽の X-Forwarded-For で総当たり対策をすり抜けられることを実測し、どちらも設定に入れてあります。2段階認証（TOTP）の登録とやり直し、Caddy・nginx 越しの接続、バックアップから戻して接続先・利用者・2段階認証の鍵まで戻ることも確かめてあるので、2日間は立てることではなく、御社の要件に合わせることに使えます。",
+  "demo": "当社がキットを作るときに、1.6.0 を日本語のブラウザで立て、検証用の SSH・RDP・VNC の接続先と架空の利用者を入れて撮った画面です。履歴の「seconds」「View」のように、英語のまま残る所があります。",
+  "ai_heading": "御社の要件に合わせて直すところ",
+  "ai": [
+   "利用者が使う画面はほぼ日本語ですが、CSV の取り込み・録画の再生・2段階認証の管理欄・接続の細かい設定は英語のまま残ります。キットの社員向けの使い方のひな形を、御社の接続先の名前と手順に合わせて書き換えてお渡しします。",
+   "接続先と権限は、部署ごとのグループで決めます。接続先が多ければ、日本語のフォントやキーボードの配列、録画の設定を入れた CSV でまとめて取り込みます。接続先のパスワードはデータベースに平文で入るので、バックアップの置き場所も含めて扱いを決めます。",
+   "本体のライセンスは Apache License 2.0 で、改修したものを社内で使っても社外に出しても、ソースを公開する義務はありません。直した設定は一覧にしてお渡しするので、Guacamole を新しい版にするときに当て直せます。"
+  ],
+  "need_ai": "",
+  "extra_faq": [],
+  "related": "シリーズを始めた理由は「[AIで業務効率化する業務システムを、エンジニアと2日(8時間)でつくる](2026-12-03-ai-gyomu-system-2days.html)」に書きました。Apache Guacamole そのものの使い方は「[Apache Guacamole を自社に立てる](2026-12-03-apache-guacamole-nihongo-dounyu-kit.html)」にまとめています。"
+ },
+ "caps": [
+  {
+   "key": "home",
+   "src": "/home/kojima/work/guacamole-kit/verify/shots/10-home-suzuki.png",
+   "box": [
+    0,
+    0,
+    700,
+    320
+   ]
+  },
+  {
+   "key": "ssh",
+   "src": "/home/kojima/work/guacamole-kit/verify/shots/19-ssh-cjk-font.png",
+   "box": [
+    0,
+    260,
+    620,
+    400
+   ]
+  },
+  {
+   "key": "group",
+   "src": "/home/kojima/work/guacamole-kit/verify/shots/34-edit-group-permissions.png",
+   "box": [
+    0,
+    640,
+    640,
+    940
+   ]
+  },
+  {
+   "key": "history",
+   "src": "/home/kojima/work/guacamole-kit/verify/shots/30-history.png",
+   "box": [
+    0,
+    220,
+    950,
+    540
+   ]
+  }
+ ],
+ "pv": {
+  "reading": "在宅から社内のパソコンにつなぐために、ソフトを一台ずつ入れていませんか。ブラウザだけで社内のパソコンやサーバーにつなぐオープンソース、グアカモーレを、日本語で御社のサーバーに立てます。部署ごとのつなぎ先、二段階認証、接続の記録まで、御社の要件に合わせて直します。エンジニアと一緒に、二日で、使える形にします。",
+  "must_hear": [
+   "ブラウザ",
+   "日本語"
+  ],
+  "telops": [
+   [
+    "在宅からの接続、一台ずつ入れていませんか",
+    "VPN の設定と管理が追いつかない"
+   ],
+   [
+    "Apache Guacamoleを御社のサーバーに",
+    "ブラウザから社内のPC・サーバーへ"
+   ],
+   [
+    "SSH も日本語で",
+    "フォントを指定して崩れない"
+   ],
+   [
+    "御社の要件に合わせて直す",
+    "部署ごとの接続先・2段階認証"
+   ],
+   [
+    "誰がいつつないだかを残す",
+    "接続の履歴"
+   ],
+   [
+    "エンジニアと一緒に、2日で使える形に",
+    "日本語導入キット付き・愛知県内"
+   ]
+  ],
+  "poster_main": "在宅からの接続、\n一台ずつ入れていませんか",
+  "h3_a": "Cinematic shot inside the small IT room of a Japanese company in the late afternoon. A tired Japanese man in his 30s in a dark polo shirt sits surrounded by several laptops lined up on a table, setting them up one by one with cables and a printed checklist, rubbing his eyes, warm indoor light, shallow depth of field, screens and papers softly blurred with no readable text, no logos, no captions, no subtitles, 8 seconds, slow push-in camera.",
+  "h3_b": "Cinematic shot in a bright Japanese home office in morning light. A translucent jellyfish made of soft glowing light floats gently near the desk like a quiet helper as a relaxed Japanese woman in her 30s in a beige sweater opens a web browser on her laptop and works on a remote office desktop, smiling with a cup of coffee beside her, clean morning daylight, shallow depth of field, screen softly blurred with no readable text, no logos, no captions, no subtitles, 8 seconds, slow orbit camera."
+ }
+}

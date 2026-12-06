@@ -29,7 +29,7 @@ def note(s):
     return s
 def card(s):
     if f"ai-2days-{slug}#ref=top-2days" in s: return s
-    last = list(re.finditer(r'<a class="t2-c" href="https://kappstore\.exbridge\.jp/ai-2days-[a-z]+#ref=top-2days"[^>]*>.*?</a>', s))[-1]
+    last = list(re.finditer(r'<a class="t2-c" href="https://kappstore\.exbridge\.jp/ai-2days-[a-z0-9-]+#ref=top-2days"[^>]*>.*?</a>', s))[-1]
     c = f'<a class="t2-c" href="https://kappstore.exbridge.jp/ai-2days-{slug}#ref=top-2days" target="_blank" rel="noopener"><em>第{no}弾</em><b>{ctitle}</b><span>{ctext}</span></a>'
     return s[:last.end()] + c + s[last.end():]
 edit(W + "kpayload/scripts/ai2days.ts", ts)

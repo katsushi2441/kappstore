@@ -1,0 +1,117 @@
+{
+ "id": "ai-2days-excalidraw-pv-40s",
+ "name": "2日シリーズ第68弾 Excalidrawの日本語導入・カスタマイズ 40秒PV 縦長（ショート兼用）",
+ "width": 1080,
+ "height": 1920,
+ "narration": {
+  "reading": "会議の図を、社外のサーバーに出していませんか。手書きふうのホワイトボード、エクスカリドローを、日本語にして、御社のサーバーに置きます。共同編集と共有リンクを社内に置き、図を社外に出さない設定、図の置き場所の決まり、社内の部品集まで、御社の使い方に合わせて直します。エンジニアと一緒に、二日で、使える形にします。",
+  "delay": 1.0,
+  "must_hear": [
+   "ホワイトボード",
+   "日本語"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-excalidraw-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "会議の図、社外のサーバーに出していませんか",
+    "sub": "共同編集も共有リンクも、そのままだと社外へ",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/excalidraw/caps/sp-flow.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "Excalidrawを日本語で御社のサーバーに",
+    "sub": "手書き風のホワイトボードのオープンソース"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/excalidraw/caps/sp-kousei.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "図を社外に出さない構成に",
+    "sub": "共同編集と共有リンクを社内に置く"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-excalidraw-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "御社の要件に合わせて直す",
+    "sub": "図の置き場所・部品集・見本の図",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/excalidraw/caps/sp-collab.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "2人で同じ図を同時に描く",
+    "sub": "日本語の文字も手書き風で"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/excalidraw/caps/sp-menu.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で使える形に",
+    "sub": "日本語導入キット付き・愛知県内"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "Excalidrawのカスタマイズを\n2日で — 第68弾",
+   "sub": "Excalidraw 日本語導入キット付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-excalidraw",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "会議の図、\n社外に出していませんか",
+  "sub": "Excalidrawのカスタマイズを2日で",
+  "badge": "2日シリーズ 第68弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-excalidraw-b-8s.mp4"
+ }
+}

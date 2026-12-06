@@ -1,0 +1,234 @@
+{
+ "php": {
+  "no": 65,
+  "app": "698fb3cb191d531d",
+  "product": "RustDesk",
+  "short": "RustDesk（リモートデスクトップ）のカスタマイズ",
+  "src_line": "RustDesk 日本語導入キット付き",
+  "base_card": [
+   "RustDesk",
+   "オープンソース＋日本語導入キット"
+  ],
+  "no_demo": true,
+  "includes": "RustDesk（オープンソース・AGPL-3.0）の中継サーバーの導入、RustDesk 日本語導入キット（手順書・スクリプト・社内向けと取引先向けのひな形）、御社の要件に合わせた設定と改修、使い方と直し方のお伝え",
+  "seo_title": "RustDeskを日本語で導入・カスタマイズ｜2日で御社の要件に",
+  "seo_desc": "リモートデスクトップのオープンソース RustDesk の中継サーバーを御社のサーバーに立て、鍵の強制、社員のPCに配る設定、無人アクセスと取引先への一時接続、御社の要件に合わせた改修まで、1日4時間×2日・税別10万円でエンジニアと一緒に進めます。愛知県内。",
+  "title": "RustDeskを日本語で導入・カスタマイズ｜リモートデスクトップの中継を、御社のサーバーで2日で使える形に（愛知県・税別10万円）",
+  "h1": "RustDesk を入れてみたけれど、中継サーバーの鍵や社員への配り方が分からない。御社のサーバー経由でつなぐところまで、2日で",
+  "desc": "リモートデスクトップのオープンソース RustDesk の中継サーバー（hbbs/hbbr）を御社のサーバーに立て、鍵の強制、社員のPCに配る設定、無人アクセスの固定パスワード、取引先へのワンタイムパスワードでの一時接続、止めずに取るバックアップまで、1日4時間×2日・税別10万円で、エンジニアと一緒にバイブコーディングで進めます。土台は当社が実測して作った RustDesk 日本語導入キットです。愛知県内の会社さま向け。",
+  "lead": "在宅の社員や取引先のPCにつなぐのに TeamViewer や AnyDesk を使っているけれど、通信がどこを通っているのか、その記録を自社で持てていない。リモートデスクトップのオープンソース RustDesk なら中継サーバーを自社に立てられると知って入れてみたものの、鍵の設定や社員への配り方で迷い、結局元のサービスに戻ってしまう。RustDesk の中継サーバーを御社のサーバーに立て、社員と取引先のPCを御社経由でつなぐところまで、エンジニアと一緒に2日で進めます。",
+  "pains": [
+   [
+    "接続が社外のサービス任せ",
+    "TeamViewer や AnyDesk でつないでいて、通信の経路も記録も自社で持てていない。"
+   ],
+   [
+    "入れたけれど鍵と配り方で迷う",
+    "RustDesk の中継サーバーを立ててみたが、鍵をどう強制するか、社員のPCにどう設定を配るかが分からない。"
+   ],
+   [
+    "取引先への一時接続が手探り",
+    "取引先のPCに一時的につなぐときの案内や、無人のPCにつなぐパスワードの決まりが無い。"
+   ]
+  ],
+  "gets": [
+   [
+    "御社のサーバーに立てた中継サーバー",
+    "RustDesk の中継サーバー（hbbs/hbbr）を Docker で御社のサーバーに置きます。公式イメージは約13MB と軽く、当社の実測で起動から待ち受けまで1秒かかりませんでした。社外の回線から実際に応答を確かめるスクリプトで、ポートが開いているかも確かめます。"
+   ],
+   [
+    "鍵の強制",
+    "hbbs と hbbr の両方に鍵を強制します。hbbr は指定が無いと鍵を確かめず、操作される側の鍵だけが違うと直結ではつながって中継のときだけ止まる、という当社が実測した落とし穴を避けて設定します。"
+   ],
+   [
+    "社員のPCに配る設定と無人アクセス",
+    "社員のPCに入れるサーバーの設定を、スクリプトで作って配ります。設定ファイルごと写すと ID が変わり固定パスワードも使えなくなるので、固定パスワードは PC ごとに、御社の規程に合わせて決めます。"
+   ],
+   [
+    "取引先への一時接続と、御社の要件に合わせた改修",
+    "取引先には、画面に出る ID とワンタイムパスワードを電話で伝えてもらってつなぎます。取引先への案内文や社内の配布手順を、御社の呼び方と運用に合わせて直します。"
+   ],
+   [
+    "手順書と運用の仕組み",
+    "RustDesk 日本語導入キット（導入・鍵・クライアントの設定・無人アクセス・一時接続・運用・トラブルの手順書と、画面の言葉の読み替え表）と、鍵とデータベースを止めずに取る毎日のバックアップの仕組みをお渡しします。"
+   ]
+  ],
+  "days": [
+   [
+    "1日目・4時間",
+    "中継サーバーを立てて、鍵を強制する",
+    "御社のサーバーに RustDesk の中継サーバーを置き、鍵を強制して、社外の回線から応答を確かめます。社員のPCに配る設定を作り、御社の PC で実際につないでみます。"
+   ],
+   [
+    "2日目・4時間",
+    "御社の要件に合わせて直す",
+    "1日目につないでみて出た「ここが合わない」を、無人アクセスのパスワードの決まり・取引先への案内・社内の配布手順など御社の要件に合わせて直します。バックアップと復元を確かめ、社員に案内できる状態にします。"
+   ]
+  ],
+  "need_data": "つなぐ側とつながれる側のPCの台数と OS、無人でつなぎたいPCの一覧、取引先に一時的につなぐ場面の例。",
+  "need_place": "社外から届く、Docker が動く Linux のサーバー（VPS など）。TCP 21115〜21117 と UDP 21116 を開けます。",
+  "faq_place": "社外から届く、Docker が動く Linux のサーバー（VPS など）です。中継サーバー自体は軽く、公式イメージは約13MB で、重くなるのは中継の通信量です。開けるのは TCP 21115〜21117 と UDP 21116 です。サーバーを持っていない場合は、ご相談のときに置き場所から決めます。",
+  "shots_note": "当社が RustDesk 日本語導入キットを作るときに、中継サーバー（hbbs/hbbr 1.1.16）を立て、Linux 版のクライアント 1.5.3 を2台動かしてつないだときの画面です。",
+  "shots": [
+   [
+    "/home/kojima/work/rustdesk-kit/outputs/peerA_main_onetime.png",
+    "つながれる側の画面",
+    "つながれる側のPCの画面です。左に ID とワンタイムパスワードが出ていて、下に「準備完了」と出ています。"
+   ],
+   [
+    "/home/kojima/work/rustdesk-kit/outputs/ui_ja_network.png",
+    "ネットワークの設定",
+    "設定のネットワークの画面です。自社の中継サーバーは「認証/中継サーバー」に入れます。上のボタンでロックを解除してから変えます。"
+   ],
+   [
+    "/home/kojima/work/rustdesk-kit/outputs/onetime_password_connect.png",
+    "ワンタイムパスワードでつないだところ",
+    "ワンタイムパスワードでつないで、相手のPCの画面が届いたところです。上に操作のボタンが並びます。"
+   ],
+   [
+    "/home/kojima/work/rustdesk-kit/outputs/connect_B_to_A_relay.png",
+    "中継を通した接続",
+    "中継サーバーを通るようにしてつなぎ、相手のPCの画面（検証用の時計）が届いたところです。"
+   ]
+  ],
+  "faq": [
+   [
+    "RustDesk は無料ですか？ なぜ10万円かかるのですか？",
+    "RustDesk 本体はオープンソース（AGPL-3.0）で、ソフトの利用料はかかりません。10万円は、御社のサーバーへの中継サーバーの導入、鍵の強制、社員のPCへの配り方、御社の要件に合わせた改修を、エンジニアが8時間で行う費用です。"
+   ],
+   [
+    "AGPL-3.0 で、ソースを公開しないといけませんか？",
+    "社内で使うだけなら、公開の義務はありません。RustDesk を改修して社外の人にも使ってもらう形で提供する場合は、改修したソースを、その人たちに出す義務が出ます。そうした使い方のときは、ご相談のときにお伝えします。"
+   ],
+   [
+    "Windows の PC でも使えますか？",
+    "キットの実測は Linux 版のクライアント 1.5.3 で、Windows・macOS のクライアントはまだ確かめていません。1日目に御社の PC で実際につなぎながら進めます。"
+   ],
+   [
+    "第66弾の Apache Guacamole とは、どう違いますか？",
+    "RustDesk は、つなぐ側とつながれる側の両方にソフトを入れ、御社の中継サーバーを通してPCの画面を操作します。取引先のPCに一時的につなぐ使い方もできます。Apache Guacamole は、つながれる側が RDP・SSH・VNC で待ち受けていれば、社員はブラウザだけで社内のPCやサーバーにつなげます。どちらが合うかは、ご相談のときに今のつなぎ方を伺って決めます。"
+   ],
+   [
+    "2日で終わらない要件はどうなりますか？",
+    "1日目に要件を伺い、8時間で入るものから順に進めます。入りきらないものは、何にどれだけかかるかをお見積りしてからお受けします。"
+   ]
+  ]
+ },
+ "links": {
+  "label": "RustDesk（リモートデスクトップ）",
+  "rx": "(?<![A-Za-z])rustdesk(?![A-Za-z])|(?<![A-Za-z])teamviewer(?![A-Za-z])|(?<![A-Za-z])anydesk(?![A-Za-z])",
+  "ctitle": "RustDeskのカスタマイズを2日で",
+  "ctext": "リモートデスクトップの中継を御社のサーバーに立て、配り方まで御社に合わせる"
+ },
+ "blog": {
+  "file": "2026-12-06-rustdesk-nihongo-customize-2days",
+  "date": "2026-12-06",
+  "title": "RustDeskを日本語で導入・カスタマイズ｜リモートデスクトップの中継を、御社のサーバーで2日で使える形に",
+  "title_aixsns": "在宅の社員や取引先のPCに TeamViewer や AnyDesk でつないでいて、通信の経路も記録も自社で持てていない会社に。リモートデスクトップのオープンソース RustDesk の中継サーバーを御社のサーバーに立て、鍵の強制、社員のPCへの配り方、無人アクセスと取引先への一時接続、御社の要件に合わせた改修まで、エンジニアと一緒に2日で進めます。シリーズ第65弾、オープンソースをカスタマイズする回です",
+  "title_hatena": "RustDesk を入れたのに中継サーバーの鍵や配り方が分からない会社に、御社のサーバー経由でつなぐところまで2日で",
+  "title_blogger": "RustDesk 日本語 使い方 導入 カスタマイズ リモートデスクトップ 中継サーバー hbbs hbbr オープンソース OSS TeamViewer AnyDesk 代替 自社サーバー Docker 愛知県 名古屋 2日",
+  "tags": [
+   "RustDesk",
+   "リモートデスクトップ",
+   "オープンソース",
+   "OSSカスタマイズ"
+  ],
+  "seo_title": "RustDeskを日本語で導入・カスタマイズ｜2日で御社の要件に",
+  "head_keyword": "RustDesk",
+  "og_stat_label": "中継を御社に置いて、配り方まで合わせる",
+  "intro": [
+   "在宅の社員や取引先のPCにつなぐのに TeamViewer や AnyDesk を使っていると、通信がどこを通っているのか、その記録を自社で持てません。リモートデスクトップのオープンソース RustDesk なら中継サーバーを自社に立てられると知って入れてみたものの、鍵の設定や社員への配り方で迷い、結局元のサービスに戻ってしまう。そんな話をよく聞きます。",
+   "第65弾は、RustDesk の中継サーバーを御社のサーバーに立て、鍵の強制、社員のPCに配る設定、無人アクセスと取引先への一時接続、御社の要件に合わせた改修まで、エンジニアと一緒に2日で進める回です。"
+  ],
+  "base_line": "土台にするのは、当社が hbbs/hbbr 1.1.16 とクライアント 1.5.3 で実測して作った [RustDesk 日本語導入キット](https://kappstore.exbridge.jp/app.php?id=698fb3cb191d531d#ref=vibeblog-2days-rustdesk) です。",
+  "base_note": "クライアントの日本語ファイルは825項目すべてに訳があり、画面は日本語で出ます。2台をつないで、直結（36ミリ秒で成立）と中継の両方で相手の画面が届くことを確かめ、hbbr は鍵の指定が無いと鍵を確かめないこと、操作される側の鍵だけが違うと中継のときだけ止まることも実測してあります。止めずに取るバックアップから戻すと、配ったPCの設定を変えずに65秒で同じ ID につながり直しました。導入から配り方、トラブル表までを手順にしてあるので、2日間は立てることではなく、御社の運用に合わせることに使えます。",
+  "demo": "当社がキットを作るときに、中継サーバー（hbbs/hbbr 1.1.16）を立て、Linux 版のクライアント 1.5.3 を2台動かしてつないだときの画面です。",
+  "ai_heading": "御社の要件に合わせて直すところ",
+  "ai": [
+   "画面は日本語ですが、「ID Server」が「認証サーバー」と訳されているなど、手順書と画面の言葉がずれる所があります。キットの読み替え表をもとに、社員に配る手順書を御社の画面の言葉で作ります。",
+   "無人でつなぐPCの固定パスワードは、PC ごとに決める必要があります。キットの規程のひな形を御社の決まりに合わせて直し、取引先にワンタイムパスワードでつないでもらうときの案内文も、御社の呼び方で整えます。",
+   "本体のライセンスは AGPL-3.0 で、社内で使うだけならソースを公開する義務はありません。直した設定は一覧にしてお渡しするので、中継サーバーを新しい版にするときに当て直せます。"
+  ],
+  "need_ai": "",
+  "extra_faq": [],
+  "related": "シリーズを始めた理由は「[AIで業務効率化する業務システムを、エンジニアと2日(8時間)でつくる](2026-12-03-ai-gyomu-system-2days.html)」に書きました。RustDesk そのものの使い方は「[RustDesk の使い方を自社サーバーで](2026-12-03-rustdesk-jisha-server-nihongo-dounyu-kit.html)」にまとめています。"
+ },
+ "caps": [
+  {
+   "key": "main",
+   "src": "/home/kojima/work/rustdesk-kit/outputs/peerA_main_onetime.png",
+   "box": [
+    245,
+    130,
+    820,
+    400
+   ]
+  },
+  {
+   "key": "network",
+   "src": "/home/kojima/work/rustdesk-kit/outputs/ui_ja_network.png",
+   "box": [
+    245,
+    130,
+    980,
+    510
+   ]
+  },
+  {
+   "key": "connect",
+   "src": "/home/kojima/work/rustdesk-kit/outputs/onetime_password_connect.png",
+   "box": [
+    250,
+    70,
+    1050,
+    430
+   ]
+  },
+  {
+   "key": "relay",
+   "src": "/home/kojima/work/rustdesk-kit/outputs/connect_B_to_A_relay.png",
+   "box": [
+    0,
+    40,
+    880,
+    600
+   ]
+  }
+ ],
+ "pv": {
+  "reading": "在宅の社員や取引先のパソコンに、社外のサービスを通してつないでいませんか。リモートデスクトップのオープンソース、ラストデスクの中継サーバーを、御社のサーバーに立てます。鍵の設定、社員への配り方、取引先への一時的な接続まで、御社の回し方に合わせて直します。エンジニアと一緒に、二日で、使える形にします。",
+  "must_hear": [
+   "パソコン",
+   "サーバー"
+  ],
+  "telops": [
+   [
+    "社外のサービスを通してつないでいませんか",
+    "通信の経路も記録も自社に無い"
+   ],
+   [
+    "RustDeskの中継を御社のサーバーに",
+    "リモートデスクトップのオープンソース"
+   ],
+   [
+    "鍵を強制して、社員のPCに配る",
+    "設定はサーバーの3項目だけ"
+   ],
+   [
+    "御社の要件に合わせて直す",
+    "無人アクセス・取引先への案内"
+   ],
+   [
+    "中継を通して画面が届く",
+    "御社のサーバー経由で"
+   ],
+   [
+    "エンジニアと一緒に、2日で使える形に",
+    "日本語導入キット付き・愛知県内"
+   ]
+  ],
+  "poster_main": "社外のサービスで、\nつないでいませんか",
+  "h3_a": "Cinematic shot inside the IT support corner of a small Japanese company office in the late afternoon. A frustrated Japanese man in his 30s in a light blue work shirt holds a desk phone to his ear while looking at a laptop, trying to talk a client through connecting to his screen, a second monitor beside him, warm indoor light, shallow depth of field, screens softly blurred with no readable text, no logos, no captions, no subtitles, 8 seconds, slow push-in camera.",
+  "h3_b": "Cinematic shot in the same small Japanese company office in bright morning light. A translucent jellyfish made of soft glowing light floats gently above the desk like a quiet helper as the relaxed Japanese man in his 30s in a light blue work shirt smoothly operates a remote computer screen on his monitor while a female colleague watches and smiles, clean morning daylight, shallow depth of field, screens softly blurred with no readable text, no logos, no captions, no subtitles, 8 seconds, slow orbit camera."
+ }
+}

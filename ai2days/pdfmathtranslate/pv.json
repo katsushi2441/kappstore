@@ -1,0 +1,117 @@
+{
+ "id": "ai-2days-pdfmathtranslate-pv-40s",
+ "name": "2日シリーズ第69弾 PDFMathTranslateの日本語導入・カスタマイズ 40秒PV 縦長（ショート兼用）",
+ "width": 1080,
+ "height": 1920,
+ "narration": {
+  "reading": "英語の仕様書や論文を、社外の翻訳サービスに出せずに困っていませんか。ピーディーエフ・マス・トランスレートを御社のサーバーに置いて、数式や図表を残したまま、日本語のピーディーエフにします。翻訳は社内のエーアイで行い、文書を外に出しません。用語集や一括翻訳まで、御社の使い方に合わせて直します。エンジニアと一緒に、二日で、使える形にします。",
+  "delay": 1.0,
+  "must_hear": [
+   "翻訳",
+   "日本語"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-pdfmathtranslate-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "英語のPDF、社外の翻訳に出せずにいませんか",
+    "sub": "仕様書・論文・契約書",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/pdfmathtranslate/caps/sp-en.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "PDFMathTranslateを御社のサーバーに",
+    "sub": "英語のPDFを日本語のPDFに"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/pdfmathtranslate/caps/sp-ja.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "翻訳は社内のAIで",
+    "sub": "文書を外に出さない"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-pdfmathtranslate-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "御社の要件に合わせて直す",
+    "sub": "用語集・翻訳しない語・一括翻訳",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/pdfmathtranslate/caps/sp-ja-ffn.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "数式と図表はそのまま",
+    "sub": "式番号・引用番号も残る"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/pdfmathtranslate/caps/sp-figure.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で使える形に",
+    "sub": "日本語導入キット付き・愛知県内"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "PDFMathTranslateのカスタマイズを\n2日で — 第69弾",
+   "sub": "PDFMathTranslate 日本語導入・運用キット付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-pdfmathtranslate",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "英語のPDF、\n社外の翻訳に出せずにいませんか",
+  "sub": "PDFMathTranslateのカスタマイズを2日で",
+  "badge": "2日シリーズ 第69弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-pdfmathtranslate-b-8s.mp4"
+ }
+}

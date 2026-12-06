@@ -1,0 +1,117 @@
+{
+ "id": "ai-2days-alaveteli-pv-40s",
+ "name": "2日シリーズ第73弾 Alaveteliの日本語導入・カスタマイズ 40秒PV 縦長（ショート兼用）",
+ "width": 1080,
+ "height": 1920,
+ "narration": {
+  "reading": "情報公開請求で開示された文書が、手元で止まっていませんか。請求と回答を公開するオープンソース、アラベテリを、日本語にして、御社のサーバーに置きます。行政機関の登録、請求アーカイブとしての使い方、残っている英語の書き換えまで、御社の要件に合わせて直します。エンジニアと一緒に、二日で、使える形にします。",
+  "delay": 1.0,
+  "must_hear": [
+   "日本語",
+   "請求"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-alaveteli-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "開示された文書、手元で止まっていませんか",
+    "sub": "誰が何を請求したのかが共有されない",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/alaveteli/caps/sp-top.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "Alaveteliを日本語で御社のサーバーに",
+    "sub": "情報公開請求の請求と回答を公開するオープンソース"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/alaveteli/caps/sp-authority.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "行政機関を登録して、請求アーカイブに",
+    "sub": "機関を選んで請求文を載せる"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-alaveteli-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "御社の要件に合わせて直す",
+    "sub": "説明文・ヘルプ・画面の言葉",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/alaveteli/caps/sp-search.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "開示・不開示で絞り込む",
+    "sub": "キーワードと期間で請求を探す"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/alaveteli/caps/sp-about.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で使える形に",
+    "sub": "日本語導入キット付き・愛知県内"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "Alaveteliのカスタマイズを\n2日で — 第73弾",
+   "sub": "Alaveteli 日本語導入キット付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-alaveteli",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "開示された文書、\n手元で止まっていませんか",
+  "sub": "Alaveteliのカスタマイズを2日で",
+  "badge": "2日シリーズ 第73弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-alaveteli-b-8s.mp4"
+ }
+}

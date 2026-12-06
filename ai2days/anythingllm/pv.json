@@ -1,0 +1,117 @@
+{
+ "id": "ai-2days-anythingllm-pv-40s",
+ "name": "2日シリーズ第63弾 AnythingLLMの日本語導入・カスタマイズ 40秒PV 縦長（ショート兼用）",
+ "width": 1080,
+ "height": 1920,
+ "narration": {
+  "reading": "社内の規程やマニュアルについて、同じ質問が何度も来ていませんか。社内文書に答えるAIのオープンソース、エニシングエルエルエムを、御社のサーバーと社内のオラマで動かします。日本語で当たる検索の設定、部署ごとの分け方、文書に無いことは無いと答えさせる指示まで、御社の要件に合わせて直します。エンジニアと一緒に、二日で、使える形にします。",
+  "delay": 1.0,
+  "must_hear": [
+   "質問",
+   "日本語"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-anythingllm-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "社内の規程の質問、何度も来ていませんか",
+    "sub": "同じ答えを、そのたびに探している",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/anythingllm/caps/sp-answer.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "AnythingLLMを御社のサーバーに",
+    "sub": "社内文書に答えるAIのオープンソース"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/anythingllm/caps/sp-citation.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "出典つきで、日本語で答える",
+    "sub": "規程の条文まで開ける"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-anythingllm-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "御社の要件に合わせて直す",
+    "sub": "部署ごとのワークスペース・権限・配り方",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/anythingllm/caps/sp-workspaces.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "日本語で当たる埋め込みに",
+    "sub": "35問すべてで正しい抜粋"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/anythingllm/caps/sp-embedder.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で使える形に",
+    "sub": "日本語導入キット付き・愛知県内"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "AnythingLLMのカスタマイズを\n2日で — 第63弾",
+   "sub": "AnythingLLM 日本語導入キット付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-anythingllm",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "社内の規程の質問、\n何度も来ていませんか",
+  "sub": "AnythingLLMのカスタマイズを2日で",
+  "badge": "2日シリーズ 第63弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-anythingllm-b-8s.mp4"
+ }
+}

@@ -1,0 +1,118 @@
+{
+ "id": "ai-2days-docmost-pv-40s",
+ "name": "2日シリーズ第55弾 Docmostの日本語導入・カスタマイズ 40秒PV 縦長（ショート兼用）",
+ "width": 1080,
+ "height": 1920,
+ "narration": {
+  "reading": "手順書や議事録、ウィキの月額が、人数で増えていませんか。社内ウィキのオープンソース、ドックモストを、日本語で、御社のサーバーに置きます。部署ごとのスペース、検索で見つかる書き方、ノーションやコンフルエンスからの移行まで、御社の書き方に合わせて直します。エンジニアと一緒に、二日で、使える形にします。",
+  "delay": 1.0,
+  "must_hear": [
+   "議事録",
+   "日本語"
+  ],
+  "file": "/home/kojima/work/kappstore/ai2days/docmost/narration.wav"
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-docmost-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "社内Wikiの月額、人数で増えていませんか",
+    "sub": "手順書・議事録・顧客メモ",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/docmost/caps/sp-home.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "Docmostを日本語で御社のサーバーに",
+    "sub": "社内Wikiのオープンソース"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/docmost/caps/sp-page.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "スペースとページの階層を御社の部署に",
+    "sub": "手順書・議事録・顧客・決定事項"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-docmost-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "御社の要件に合わせて直す",
+    "sub": "検索で見つかる書き方・テンプレート",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/docmost/caps/sp-settings.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "メンバーは招待で",
+    "sub": "通知もメールで届く"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/docmost/caps/sp-members.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で使える形に",
+    "sub": "日本語導入キット付き・愛知県内"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "Docmostのカスタマイズを\n2日で — 第55弾",
+   "sub": "Docmost 日本語導入キット付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-docmost",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "社内Wikiの月額、\n人数で増えていませんか",
+  "sub": "Docmostのカスタマイズを2日で",
+  "badge": "2日シリーズ 第55弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-docmost-b-8s.mp4"
+ }
+}

@@ -1,0 +1,117 @@
+{
+ "id": "ai-2days-listmonk-pv-40s",
+ "name": "2日シリーズ第62弾 listmonkの日本語導入・カスタマイズ 40秒PV 縦長（ショート兼用）",
+ "width": 1080,
+ "height": 1920,
+ "narration": {
+  "reading": "お知らせのメール、だれに送って、だれが配信停止したか、わからなくなっていませんか。メール配信のオープンソース、リストモンクを、日本語にして、御社のサーバーに置きます。顧客と見込み客のリストの分け方、名簿の取り込み、配信停止の案内まで、御社の配信の仕方に合わせて直します。エンジニアと一緒に、二日で、使える形にします。",
+  "delay": 1.0,
+  "must_hear": [
+   "配信停止",
+   "日本語"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-listmonk-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "お知らせのメール、誰に送ったか分からなくなっていませんか",
+    "sub": "配信停止を頼まれた人を外せているか心もとない",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/listmonk/caps/sp-lists.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "listmonkを日本語で御社のサーバーに",
+    "sub": "メール配信のオープンソース"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/listmonk/caps/sp-campaigns.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "リストを御社の取引に合わせて",
+    "sub": "顧客・見込み客・休眠顧客"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-listmonk-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "御社の要件に合わせて直す",
+    "sub": "ステップ配信・基幹との連携・画面の言葉",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/listmonk/caps/sp-mail.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "配信停止のページも日本語で",
+    "sub": "特定電子メール法の表示はフッターに"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/listmonk/caps/sp-unsub.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で使える形に",
+    "sub": "日本語導入キット付き・愛知県内"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "listmonkのカスタマイズを\n2日で — 第62弾",
+   "sub": "listmonk 日本語導入キット付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-listmonk",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "お知らせのメール、\n誰に送ったか分かりますか",
+  "sub": "listmonkのカスタマイズを2日で",
+  "badge": "2日シリーズ 第62弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-listmonk-b-8s.mp4"
+ }
+}

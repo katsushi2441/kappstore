@@ -1,0 +1,117 @@
+{
+ "id": "ai-2days-openvpm-pv-40s",
+ "name": "2日シリーズ第70弾 OpenVPMの日本語導入・カスタマイズ 40秒PV 縦長（ショート兼用）",
+ "width": 1080,
+ "height": 1920,
+ "narration": {
+  "reading": "紙のカルテのままで、限界を感じていませんか。動物病院の電子カルテのオープンソース、オープンブイピーエムを、日本語で、御院のサーバーに置きます。診療項目と料金、スタッフと予約表を設定して、紙のカルテも取り込みます。御院の要件に合わせて直し、エンジニアと一緒に、二日で、使える形にします。",
+  "delay": 1.0,
+  "must_hear": [
+   "カルテ",
+   "日本語"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-openvpm-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "紙カルテのままで、限界を感じていませんか",
+    "sub": "月額のクラウドは避けたい",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/openvpm/caps/sp-schedule.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "OpenVPMを日本語で御院のサーバーに",
+    "sub": "動物病院の電子カルテのオープンソース"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/openvpm/caps/sp-patients.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "診療項目・スタッフ・予約表を御院に合わせて",
+    "sub": "円・消費税10%で登録"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-openvpm-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "御院の要件に合わせて直す",
+    "sub": "文面・呼び方・項目",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/openvpm/caps/sp-billing.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "紙カルテはCSVで取り込む",
+    "sub": "試し実行で確かめてから確定"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/openvpm/caps/sp-import.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で使える形に",
+    "sub": "日本語導入キット付き・愛知県内"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "OpenVPMのカスタマイズを\n2日で — 第70弾",
+   "sub": "OpenVPM 日本語版 導入キット付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-openvpm",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "紙カルテのままで、\n限界を感じていませんか",
+  "sub": "OpenVPMのカスタマイズを2日で",
+  "badge": "2日シリーズ 第70弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-openvpm-b-8s.mp4"
+ }
+}

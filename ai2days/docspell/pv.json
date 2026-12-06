@@ -1,0 +1,117 @@
+{
+ "id": "ai-2days-docspell-pv-40s",
+ "name": "2日シリーズ第61弾 Docspellの日本語導入・カスタマイズ 40秒PV 縦長（ショート兼用）",
+ "width": 1080,
+ "height": 1920,
+ "narration": {
+  "reading": "請求書や見積書が、共有フォルダや受信箱に散らばっていませんか。書類管理のオープンソース、ドックスペルを、日本語にして、御社のサーバーに置きます。スキャナやメールからの自動の取り込み、取引先とタグと期限の決め方まで、御社の書類の流れに合わせて直します。エンジニアと一緒に、二日で、使える形にします。",
+  "delay": 1.0,
+  "must_hear": [
+   "書類",
+   "日本語"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-docspell-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "請求書や見積書、あちこちに散らばっていませんか",
+    "sub": "あの書類はどこにあったか、毎回探している",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/docspell/caps/sp-dashboard.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "Docspellを日本語で御社のサーバーに",
+    "sub": "書類管理のオープンソース"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/docspell/caps/sp-items.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "取り込みと取引先・タグ・期限を御社の流れに",
+    "sub": "スキャナ・フォルダ・メールから自動で"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-docspell-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "御社の要件に合わせて直す",
+    "sub": "画面の言葉・通知・ほかのシステムとの連携",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/docspell/caps/sp-upload.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "書類は月ごとにカードで",
+    "sub": "タグ・フォルダ・期限で絞り込む"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/docspell/caps/sp-menu.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で使える形に",
+    "sub": "日本語導入キット付き・愛知県内"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "Docspellのカスタマイズを\n2日で — 第61弾",
+   "sub": "Docspell 日本語導入キット付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-docspell",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "請求書や見積書、\nあちこちに散らばっていませんか",
+  "sub": "Docspellのカスタマイズを2日で",
+  "badge": "2日シリーズ 第61弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-docspell-b-8s.mp4"
+ }
+}

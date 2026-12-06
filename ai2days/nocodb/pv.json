@@ -1,0 +1,117 @@
+{
+ "id": "ai-2days-nocodb-pv-40s",
+ "name": "2日シリーズ第58弾 NocoDBの日本語導入・カスタマイズ 40秒PV 縦長（ショート兼用）",
+ "width": 1080,
+ "height": 1920,
+ "narration": {
+  "reading": "エクセルの台帳、誰かの上書きで、消えていませんか。ノーコードのデータベース、ノコディービーを、日本語にして、御社のサーバーに置きます。顧客や案件の台帳の形、エクセルからの移し替え、社外から入力してもらうフォームまで、御社の回し方に合わせて直します。エンジニアと一緒に、二日で、使える形にします。",
+  "delay": 1.0,
+  "must_hear": [
+   "台帳",
+   "日本語"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-nocodb-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "Excelの台帳、上書きで消えていませんか",
+    "sub": "どれが最新か分からない",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/nocodb/caps/sp-grid.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "NocoDBを日本語で御社のサーバーに",
+    "sub": "ノーコードのデータベース"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/nocodb/caps/sp-kanban.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "台帳の形を御社の回し方に",
+    "sub": "顧客・案件・備品をビューで見る"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-nocodb-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "御社の要件に合わせて直す",
+    "sub": "Excelの移行・項目・役割",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/nocodb/caps/sp-upload.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "社外からはフォームで入力",
+    "sub": "送った行がそのまま台帳に"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/nocodb/caps/sp-form.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で使える形に",
+    "sub": "日本語導入キット付き・愛知県内"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "NocoDBのカスタマイズを\n2日で — 第58弾",
+   "sub": "NocoDB 日本語導入キット付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-nocodb",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "Excelの台帳、\n上書きで消えていませんか",
+  "sub": "NocoDBのカスタマイズを2日で",
+  "badge": "2日シリーズ 第58弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-nocodb-b-8s.mp4"
+ }
+}

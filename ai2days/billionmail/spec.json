@@ -1,0 +1,219 @@
+{
+ "php": {
+  "no": 68,
+  "app": "495b5aca4ee119db",
+  "product": "BillionMail",
+  "short": "BillionMail（メールサーバー＋メルマガ配信）のカスタマイズ",
+  "src_line": "BillionMail 日本語導入キット付き",
+  "base_card": [
+   "BillionMail",
+   "オープンソース＋日本語導入キット"
+  ],
+  "no_demo": true,
+  "includes": "BillionMail（オープンソース・AGPL-3.0）の導入、BillionMail 日本語導入キット（構築手順書・DNS 確認スクリプト・AI 用の指示書と運用の文面）、御社の要件に合わせた設定と調整、使い方と直し方のお伝え",
+  "seo_title": "BillionMailを日本語で導入・カスタマイズ｜2日で",
+  "seo_desc": "メールサーバーとメルマガ配信が1つになったオープンソース BillionMail を、日本語の画面で御社の VPS に入れ、SPF・DKIM・DMARC・逆引きの設定、送信元とリストの設計、テンプレート、送る量の増やし方まで、1日4時間×2日・税別10万円でエンジニアと一緒に進めます。愛知県内。",
+  "title": "BillionMailを日本語で導入・カスタマイズ｜メールサーバーとメルマガ配信のオープンソースを、御社の要件に合わせて2日で使える形に（愛知県・税別10万円）",
+  "h1": "BillionMail を入れてみたけれど、送ったメールが迷惑メール箱に入る・自社の配信に合わない。届く設定と、御社の要件に合わせるところまで、2日で",
+  "desc": "メールサーバー・メルマガ配信・テンプレート・配信の解析が1つになったオープンソース BillionMail を、御社の VPS に日本語の画面で入れ、SPF・DKIM・DMARC・逆引き（PTR）の設定、25番ポートの解除の確認、送信元アドレスとリストの設計、配信停止リンクを入れたテンプレート、新しい IP からの送る量の増やし方まで、1日4時間×2日・税別10万円で、エンジニアと一緒にバイブコーディングで進めます。土台は当社が実際に構築して作った BillionMail 日本語導入キットです。愛知県内の会社さま向け。",
+  "lead": "会員向けのメルマガや顧客への一斉案内を月額の配信サービスで送っていて、リストが増えるほど料金が上がっていく。メールサーバーとメルマガ配信が1つになったオープンソース BillionMail を見つけて入れてみたものの、テストで送ったメールが Gmail の迷惑メール箱に入ったり、そもそも送れなかったりして、結局元のサービスに戻ってしまう。BillionMail を日本語の画面で御社の VPS に置き、届くための設定と、御社の配信の仕方に合わせるところまで、エンジニアと一緒に2日で進めます。",
+  "pains": [
+   [
+    "リストが増えるほど料金が上がる",
+    "会員や顧客へのメルマガを月額の配信サービスで送っていて、登録アドレスや通数が増えるたびに料金が上がっていく。"
+   ],
+   [
+    "入れたけれど届かない",
+    "BillionMail を入れてテスト送信したが、Gmail の迷惑メール箱に入る、25番ポートが塞がっていて送れないなど、ソフトの外側でつまずいている。"
+   ],
+   [
+    "自社の配信に合わない",
+    "送信元アドレスやリストの分け方、配信停止の入れ方が決まらず、いきなり全員に送ってよいのかも分からないまま止まっている。"
+   ]
+  ],
+  "gets": [
+   [
+    "日本語の画面で動く BillionMail を御社の VPS に",
+    "BillionMail を御社の専用 VPS に入れます。インストールで PostgreSQL・Redis・Postfix・Dovecot・Rspamd・Roundcube・管理画面の9個のコンテナが立ち上がります（当社の実測で、管理画面のログインまで30分以内）。画面は右上から日本語に切り替えて使います。"
+   ],
+   [
+    "届くための DNS の設定",
+    "A・MX・SPF・DKIM・DMARC・逆引き（PTR）を揃え、VPS の25番ポートの解除を確かめます。自分の Gmail に1通送ってメールのソースで SPF・DKIM・DMARC が PASS になっているかを見て、mail-tester で10点中9点以上を目指して直します。"
+   ],
+   [
+    "送信元・リスト・テンプレートの設計",
+    "送信元アドレス（news@ など）を作り、配信先のリストを御社の分け方で作って、今の名簿を CSV から取り込みます。メルマガのテンプレートには、特定電子メール法で必要な配信停止リンクを入れます。"
+   ],
+   [
+    "送る量の増やし方と、御社の要件に合わせた調整",
+    "新しい IP からいきなり大量に送らないよう、御社のリストの規模に合わせて、数十通から数百通へと送る量を増やしていく計画を立てます。ほかのサービスが動いているサーバーに置くときのポートの付け替えなど、御社の環境に合わせて調整します。"
+   ],
+   [
+    "手順書と運用の仕組み",
+    "BillionMail 日本語導入キット（構築手順書・DNS と25番ポートの確認スクリプト・AI に構築を任せる指示書・テンプレート作成やリストの取り込みを頼む文面5本）と、バックアップと更新の手順をお渡しします。"
+   ]
+  ],
+  "days": [
+   [
+    "1日目・4時間",
+    "DNS を整えて、日本語の画面で立てる",
+    "先に DNS と25番ポートを確かめてから、御社の VPS に BillionMail を入れ、日本語の画面にします。ドメインを足して DKIM を登録し、送信元アドレスを作って、自分宛のテスト送信で SPF・DKIM・DMARC の PASS を確かめます。"
+   ],
+   [
+    "2日目・4時間",
+    "御社の配信に合わせて直す",
+    "リストを作って名簿を取り込み、配信停止リンク入りのテンプレートを作ります。mail-tester の減点を直し、送る量の増やし方を御社のリストの規模で決めて、バックアップと更新の手順を確かめます。"
+   ]
+  ],
+  "need_data": "配信に使う独自ドメインと、その DNS を編集できるアカウント、今の配信先の名簿（許可を得たアドレスだけの CSV）、送信元にしたいアドレス、今使っているメルマガの文面。",
+  "need_place": "BillionMail 専用の VPS（2コア・メモリ4GB・ディスク40GB から、Ubuntu 22.04／24.04）。逆引き（PTR）を設定できる事業者を選びます。",
+  "faq_place": "BillionMail 専用の VPS です。ポート80・443・25などを使うので、ほかの Web サイトとは同居させず、2コア・メモリ4GB・ディスク40GB から、Ubuntu 22.04／24.04 で動かします。逆引き（PTR）を設定できること、国内の VPS では25番ポートの解除を申請できることが条件です。VPS を持っていない場合は、ご相談のときに事業者選びから決めます。",
+  "shots_note": "当社が BillionMail 日本語導入キットを作るときに、v4.9.0 をインストールしてログインし、まだ1通も送っていない状態で撮った管理画面です。言語を日本語に切り替える前なので、画面は英語のままです。",
+  "shots": [
+   [
+    "/home/kojima/work/billionmail/outputs/bm_dash.png",
+    "管理画面の概要（Overview）",
+    "届いた（Delivered）・開封（Opened）・クリック（Clicked）・バウンス（Bounced）の割合と、遅れているキューの数を、ドメインと日付で絞って見る画面です。左のメニューに、メルマガ配信・テンプレート・連絡先・ドメイン・メールボックス・SMTP・ログが並びます。まだ送っていないので、数字はすべて0です。"
+   ]
+  ],
+  "faq": [
+   [
+    "BillionMail は無料ですか？ なぜ10万円かかるのですか？",
+    "BillionMail 本体はオープンソース（AGPL-3.0）で、ソフトの利用料も、配信数・登録アドレス数・ユーザー数による課金もかかりません。かかるのは VPS の費用です。10万円は、御社の VPS への導入、届くための DNS の設定、送信元とリストの設計、御社の要件に合わせた調整を、エンジニアが8時間で行う費用です。"
+   ],
+   [
+    "AGPL-3.0 で、ソースを公開しないといけませんか？",
+    "社内で使うだけなら、公開の義務はありません。改修した BillionMail を社外の人にも使ってもらう形で公開する場合は、改修したソースを、その人たちに出す義務が出ます。そうした使い方のときは、ご相談のときにお伝えします。"
+   ],
+   [
+    "第67弾の listmonk とは、どう違いますか？",
+    "listmonk は配信の仕組みだけを持ち、送信は契約中のメールサーバーや送信サービスに任せます。BillionMail はメールサーバーまで自社の VPS に置き、自前の IP から直接送る形で、届くための DNS や IP の評判も自社で整えます。すでにメールサーバーか送信サービスの契約があるなら listmonk、配信のための基盤を丸ごと自社で持ちたいなら BillionMail が向いています。"
+   ],
+   [
+    "入れれば必ず届くようになりますか？",
+    "届くかどうかは、ソフトではなく DNS の設定と IP の評判で決まります。2日の中で SPF・DKIM・DMARC の PASS と mail-tester の点数を確かめ、送る量の増やし方を決めますが、その後も計画どおりに少しずつ量を増やしていくことが要ります。購入したリストなど、許可を得ていない相手への配信はお受けしません。"
+   ],
+   [
+    "2日で終わらない要件はどうなりますか？",
+    "1日目に要件を伺い、8時間で入るものから順に進めます。入りきらないものは、何にどれだけかかるかをお見積りしてからお受けします。"
+   ]
+  ]
+ },
+ "links": {
+  "label": "BillionMail（メールサーバー＋メルマガ配信）",
+  "rx": "(?<![A-Za-z])billion ?mail(?![A-Za-z])",
+  "ctitle": "BillionMailのカスタマイズを2日で",
+  "ctext": "メールサーバーとメルマガ配信のオープンソースを、届く設定まで御社の VPS に"
+ },
+ "blog": {
+  "file": "2026-12-06-billionmail-nihongo-customize-2days",
+  "date": "2026-12-06",
+  "title": "BillionMailを日本語で導入・カスタマイズ｜メールサーバーとメルマガ配信のオープンソースを、届く設定まで2日で使える形に",
+  "title_aixsns": "メールサーバーとメルマガ配信が1つになったオープンソース BillionMail を入れてみたけれど、テストのメールが迷惑メール箱に入る、25番ポートが塞がっていて送れないといったところで止まっていませんか。BillionMail を日本語の画面で御社の VPS に置き、SPF・DKIM・DMARC・逆引きの設定、送信元とリストの設計、配信停止リンク入りのテンプレート、送る量の増やし方まで、エンジニアと一緒に2日で進めます。シリーズ第68弾、オープンソースをカスタマイズする回です",
+  "title_hatena": "BillionMail を入れたのに届かない・自社の配信に合わない会社に、届く設定と御社の要件に合わせるところまで2日で",
+  "title_blogger": "BillionMail 日本語 使い方 導入 カスタマイズ メルマガ配信 メールサーバー オープンソース OSS SPF DKIM DMARC 逆引き OP25B ウォームアップ VPS 愛知県 名古屋 2日",
+  "tags": [
+   "BillionMail",
+   "メルマガ配信",
+   "オープンソース",
+   "OSSカスタマイズ"
+  ],
+  "seo_title": "BillionMailを日本語で導入・カスタマイズ｜2日で",
+  "head_keyword": "BillionMail",
+  "og_stat_label": "届く設定まで、御社の VPS に",
+  "intro": [
+   "会員向けのメルマガや顧客への一斉案内を月額の配信サービスで送っていると、リストが増えるほど料金が上がっていきます。メールサーバーとメルマガ配信が1つになったオープンソース BillionMail を見つけて入れてみたものの、テストで送ったメールが Gmail の迷惑メール箱に入ったり、VPS の25番ポートが塞がっていて送れなかったりして、元のサービスに戻ってしまう。そんな話をよく聞きます。",
+   "第68弾は、BillionMail を日本語の画面で御社の VPS に置き、SPF・DKIM・DMARC・逆引きの設定、送信元とリストの設計、配信停止リンク入りのテンプレート、送る量の増やし方まで、エンジニアと一緒に2日で進める回です。"
+  ],
+  "base_line": "土台にするのは、当社が v4.9.0 を実際に構築して作った [BillionMail 日本語導入キット](https://kappstore.exbridge.jp/app.php?id=495b5aca4ee119db#ref=vibeblog-2days-billionmail) です。",
+  "base_note": "インストールそのものは、当社の実測で管理画面のログインまで30分以内で終わります。本当の難所は、送ったメールを迷惑メール箱に入れさせないことです。キットには、管理画面の入口になる SafePath やポートの取り合いといった落とし穴、SPF・DKIM・DMARC・逆引きの設定表、テスト送信で PASS を確かめる順序、届かないときの逆引き表、送る量の増やし方を頼む文面までを入れてあるので、2日間は立てることではなく、届く設定と御社の配信に合わせることに使えます。",
+  "demo": "当社がキットを作るときに、v4.9.0 をインストールしてログインし、まだ1通も送っていない状態で撮った管理画面です。言語を日本語に切り替える前なので、画面は英語のままです。",
+  "ai_heading": "御社の要件に合わせて直すところ",
+  "ai": [
+   "BillionMail の画面は、右上のアイコンから日本語に切り替えられます。御社に合わせるのは画面よりも、その外側です。ドメインを足すと管理画面に DKIM の値が出るので DNS に登録し、SPF・DMARC・逆引きと合わせて、自分の Gmail へのテスト送信で PASS になるまで直します。",
+   "リストは御社の分け方で作り、今の名簿を CSV から取り込みます。重複や明らかに無効なアドレスを除き、取り込む前と後の件数を確かめます。メルマガのテンプレートには配信停止リンクを入れ、新しい IP からの送る量を、御社のリストの規模に合わせて少しずつ増やす計画にします。",
+   "本体のライセンスは AGPL-3.0 で、社内で使うだけならソースを公開する義務はありません。更新は手順どおり update.sh で行い、バックアップの取り方も一緒に確かめます。"
+  ],
+  "need_ai": "",
+  "extra_faq": [],
+  "related": "シリーズを始めた理由は「[AIで業務効率化する業務システムを、エンジニアと2日(8時間)でつくる](2026-12-03-ai-gyomu-system-2days.html)」に書きました。BillionMail そのものの使い方は「[BillionMail の日本語の解説](https://exbridge.jp/ai-system/billionmail/#ref=vibeblog-2days-billionmail)」に、キットを出したときの話は「[メール配信の月額をゼロにする4つの方法——BillionMail日本語導入キットを出しました](2026-08-27-billionmail-kit.html)」にまとめています。"
+ },
+ "caps": [
+  {
+   "key": "menu",
+   "src": "/home/kojima/work/billionmail/outputs/bm_dash.png",
+   "box": [
+    0,
+    0,
+    640,
+    640
+   ]
+  },
+  {
+   "key": "stats",
+   "src": "/home/kojima/work/billionmail/outputs/bm_dash.png",
+   "box": [
+    215,
+    150,
+    855,
+    295
+   ]
+  },
+  {
+   "key": "send",
+   "src": "/home/kojima/work/billionmail/outputs/bm_dash.png",
+   "box": [
+    740,
+    300,
+    1255,
+    645
+   ]
+  },
+  {
+   "key": "rate",
+   "src": "/home/kojima/work/billionmail/outputs/bm_dash.png",
+   "box": [
+    215,
+    655,
+    905,
+    932
+   ]
+  }
+ ],
+ "pv": {
+  "reading": "会員へのメルマガ、リストが増えるたびに、料金が上がっていませんか。メールサーバーと配信がひとつになったオープンソース、ビリオンメールを、御社のサーバーに日本語で置きます。迷惑メールに入らないための設定から、名簿の取り込み、テンプレートまで、御社の配信に合わせて整えます。エンジニアと一緒に、二日で、使える形にします。",
+  "must_hear": [
+   "メルマガ",
+   "日本語"
+  ],
+  "telops": [
+   [
+    "会員へのメルマガ、リストが増えるたびに料金が上がっていませんか",
+    "配信数・アドレス数で上がる月額"
+   ],
+   [
+    "BillionMailを日本語で御社のサーバーに",
+    "メールサーバーとメルマガ配信のオープンソース"
+   ],
+   [
+    "SPF・DKIM・DMARCを先に整える",
+    "迷惑メール箱に入れさせない"
+   ],
+   [
+    "御社の配信に合わせて直す",
+    "送信元・リスト・テンプレート・送る量"
+   ],
+   [
+    "届いた・開いた・押されたを自社で見る",
+    "配信の結果を外に預けない"
+   ],
+   [
+    "エンジニアと一緒に、2日で使える形に",
+    "日本語導入キット付き・愛知県内"
+   ]
+  ],
+  "poster_main": "会員へのメルマガ、\n料金が上がっていませんか",
+  "h3_a": "Cinematic shot inside a small Japanese membership fitness club office in the late afternoon. A worried Japanese woman in her 30s in a navy cardigan sits at a desk looking at a monthly invoice printout and then at her laptop with a frown, a colleague leaning over her shoulder, warm indoor light, shallow depth of field, paper and screen softly blurred with no readable text, no logos, no captions, no subtitles, 8 seconds, slow push-in camera.",
+  "h3_b": "Cinematic shot in the same small Japanese membership fitness club office in bright morning light. A translucent jellyfish made of soft glowing light floats gently above the desk like a quiet helper as the relaxed Japanese woman in her 30s in a navy cardigan and a colleague look at a large monitor showing simple charts rising steadily, one of them checking a newsletter on a smartphone and smiling, clean morning daylight, shallow depth of field, screens softly blurred with no readable text, no logos, no captions, no subtitles, 8 seconds, slow orbit camera."
+ }
+}

@@ -1,0 +1,118 @@
+{
+ "id": "ai-2days-krayin-pv-40s",
+ "name": "2日シリーズ第56弾 Krayin CRMの日本語導入・カスタマイズ 40秒PV 縦長（ショート兼用）",
+ "width": 1080,
+ "height": 1920,
+ "narration": {
+  "reading": "営業の案件が、エクセルや担当者の頭の中に散らばっていませんか。案件をかんばんで動かす顧客管理のオープンソースを、日本語にして、御社のサーバーに置きます。段階の名前、リードの項目、エクセルやキントーンからの移行まで、御社の営業の回し方に合わせて直します。エンジニアと一緒に、二日で、使える形にします。",
+  "delay": 1.0,
+  "must_hear": [
+   "営業",
+   "日本語"
+  ],
+  "file": "/home/kojima/work/kappstore/ai2days/krayin/narration.wav"
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-krayin-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "営業の案件、Excelに散らばっていませんか",
+    "sub": "どれがどこまで進んでいるのかが見えない",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/krayin/caps/sp-kanban.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "Krayin CRMを日本語で御社のサーバーに",
+    "sub": "案件をかんばんで動かすオープンソース"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/krayin/caps/sp-dashboard.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "段階と項目を御社の営業の言い方に",
+    "sub": "カードをドラッグして段階を進める"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-krayin-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "御社の要件に合わせて直す",
+    "sub": "項目・見積の書式・移行・権限",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/krayin/caps/sp-locale.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "数字はダッシュボードで",
+    "sub": "受注金額・リード総数・見積総数"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/krayin/caps/sp-login.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で使える形に",
+    "sub": "日本語導入キット付き・愛知県内"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "Krayin CRMのカスタマイズを\n2日で — 第56弾",
+   "sub": "Krayin CRM 日本語導入キット付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-krayin",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "営業の案件、\nExcelに散らばっていませんか",
+  "sub": "Krayin CRMのカスタマイズを2日で",
+  "badge": "2日シリーズ 第56弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-krayin-b-8s.mp4"
+ }
+}

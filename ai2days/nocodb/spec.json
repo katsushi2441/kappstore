@@ -1,0 +1,230 @@
+{
+ "php": {
+  "no": 58,
+  "app": "105556250f6cfa8d",
+  "product": "NocoDB",
+  "short": "NocoDB（Excel台帳のWebデータベース化）のカスタマイズ",
+  "src_line": "NocoDB 日本語導入キット付き",
+  "base_card": [
+   "NocoDB",
+   "オープンソース＋日本語導入キット"
+  ],
+  "no_demo": true,
+  "includes": "NocoDB（Sustainable Use License 1.0）の導入、NocoDB 日本語導入キット（手順書・日本語の差し込み・台帳の型・Excel の整形スクリプト）、御社の要件に合わせた設定と改修、使い方と直し方のお伝え",
+  "seo_title": "NocoDBを日本語で導入・カスタマイズ｜2日で御社の要件に",
+  "seo_desc": "ノーコードのデータベース NocoDB を、日本語にして御社のサーバーに入れ、顧客・案件・備品などの台帳の設計、Excel からの移行、公開フォームと共有ビュー、御社の要件に合わせた改修まで、1日4時間×2日・税別10万円でエンジニアと一緒に進めます。愛知県内。",
+  "title": "NocoDBを日本語で導入・カスタマイズ｜Excelの台帳を、御社の要件に合わせて2日で社内のWebデータベースに（愛知県・税別10万円）",
+  "h1": "NocoDB を入れてみたけれど、英語が残る・Excel がうまく入らない。日本語にして、御社の要件に合わせるところまで、2日で",
+  "desc": "ノーコードのデータベース NocoDB を、御社のサーバーに日本語で入れ、顧客・案件・備品などの台帳の型の設計、日付や全角数字が崩れない Excel からの移行、社外から入力してもらう公開フォーム、パスワード付きの共有ビュー、役割の決め方、API・Webhook や既存のデータベースとの接続まで、御社の要件に合わせて1日4時間×2日・税別10万円で、エンジニアと一緒にバイブコーディングで進めます。土台は当社が実測して作った NocoDB 日本語導入キットです。愛知県内の会社さま向け。",
+  "lead": "顧客台帳や案件台帳を Excel で回していて、何人かで開くと誰かの上書きで消える、どれが最新か分からない。ノーコードのデータベース NocoDB を見つけて入れてみたものの、メンバーや設定の画面に英語が残り、Excel を取り込むと日付が数字になったり、行が黙って落ちたりして、結局 Excel に戻ってしまう。NocoDB を日本語にして御社のサーバーに置き、御社の台帳と回し方に合わせて直すところまで、エンジニアと一緒に2日で進めます。",
+  "pains": [
+   [
+    "Excel の台帳が上書きで消える",
+    "顧客台帳や案件台帳を何人かで開いていて、誰かの上書きで入力が消えたり、どのファイルが最新か分からなくなったりする。"
+   ],
+   [
+    "入れたけれど英語が残る",
+    "NocoDB を入れてみたが、メンバーとチーム、ワークスペースの設定、連携の画面に英語が残り、社員に案内しにくい。"
+   ],
+   [
+    "Excel がうまく入らない",
+    "Excel を取り込むと、シート名が Sheet1 になり、日付が 44287 のような数字になり、全角数字や令和の日付の行が何の表示も残さずに落ちる。"
+   ]
+  ],
+  "gets": [
+   [
+    "日本語で動く NocoDB を御社のサーバーに",
+    "NocoDB を PostgreSQL と一緒に Docker で御社のサーバーに置きます（当社の実測で、起動から使える状態まで初回18秒）。本体の日本語訳は8,799項目中7,051（80.1%）で、当社の訳1,556項目を差し込むと8,606項目（97.8%）が日本語になります。"
+   ],
+   [
+    "台帳の型とビューの設計",
+    "顧客・案件・備品など御社の台帳を、先頭の0が消えない番号、通貨、日付、単一選択といった型で決め、グリッド・フォーム・ギャラリー・カンバン・カレンダーのビューを作ります。キットの台帳3つの型は、スクリプトで3テーブル・12ビューが1.7秒でできます。"
+   ],
+   [
+    "崩れない Excel からの移行",
+    "Excel を整形スクリプトで整えてから取り込み、日付・全角数字・令和の日付・全角のハイフン入りの電話番号まで、正しい型で入れます。直せなかった値は捨てずに、Excel の行番号つきで一覧に出し、取り込みの前後で件数を確かめます。"
+   ],
+   [
+    "公開フォーム・共有ビューと、御社の要件に合わせた改修",
+    "取引先や現場の人に入力してもらう公開フォーム、役員や現場に一覧だけを見せるパスワード付きの共有ビュー、閲覧者・編集者・作成者などの役割を、御社の回し方に合わせて決めます。API と Webhook、既存の PostgreSQL・MySQL との接続で、ほかのシステムとつなぐこともできます。"
+   ],
+   [
+    "手順書と運用の仕組み",
+    "NocoDB 日本語導入キット（インストール・日本語・台帳と Excel 取り込み・運用・API と Webhook・トラブル22件の手順書とテンプレート）と、毎日のバックアップと別の場所への復元の仕組みをお渡しします。"
+   ]
+  ],
+  "days": [
+   [
+    "1日目・4時間",
+    "日本語で立てて、御社の台帳を移す",
+    "御社のサーバーに NocoDB を置いて日本語にし、顧客・案件・備品など御社の台帳の型とビューを決めて作ります。今の Excel を整えて取り込み、件数と中身を確かめます。"
+   ],
+   [
+    "2日目・4時間",
+    "御社の要件に合わせて直す",
+    "1日目に触ってみて出た「ここが合わない」を、項目・ビュー・公開フォーム・共有ビュー・役割・連携など御社の要件に合わせて直します。バックアップと復元を確かめ、社員に案内できる状態にします。"
+   ]
+  ],
+  "need_data": "今の台帳の Excel（顧客・案件・備品など）、それぞれの台帳を誰が入力して誰が見るか、社外から入力してもらいたい項目、使う人の名前とメールアドレス。",
+  "need_place": "Docker が動く Linux のサーバー（NocoDB 本体と PostgreSQL を docker compose で動かします。2GB のサーバーでも動き、他のものと同居させるなら 4GB）。社内のマシンでもクラウドでも置けます。",
+  "faq_place": "Docker が動く Linux のサーバーです。NocoDB 本体と PostgreSQL を docker compose で動かします（当社の実測で、使える状態まで初回18秒、待機中のメモリは本体680〜892MB・PostgreSQL 68〜72MB）。2GB のサーバーでも動きますが、他のものと同居させるなら 4GB を見ます。サーバーを持っていない場合は、ご相談のときに置き場所から決めます。",
+  "shots_note": "当社が NocoDB 日本語導入キットを作るときに、2026.10.1 を日本語の設定で立て、見本の台帳（顧客台帳・案件台帳・備品台帳）を作って撮った画面です。左のメニューの「Sheet1」「Sheet2」「Sheet3」は、Excel をそのまま取り込んだときにシート名が消えた表です。",
+  "shots": [
+   [
+    "/home/kojima/work/nocodb-kit/outputs/shots/70_grid_kokyaku.png",
+    "顧客台帳のグリッド",
+    "顧客ID・会社名・ふりがな・担当者の列で、顧客台帳を一覧にしたところです。左のメニューに、同じ台帳の登録フォーム・ギャラリー・カンバン・カレンダーのビューが並びます。"
+   ],
+   [
+    "/home/kojima/work/nocodb-kit/outputs/shots/70_kanban_kokyaku.png",
+    "業種ごとのカンバン",
+    "同じ顧客台帳を、未分類・製造・建設・卸売の業種の列でカードにしたところです。列の下に、その列の件数が出ます。"
+   ],
+   [
+    "/home/kojima/work/nocodb-kit/outputs/shots/16_upload_mapping_CSV.png",
+    "CSV のアップロード",
+    "整えた CSV を顧客台帳に入れるときの、列の対応の画面です。顧客ID・会社名・郵便番号・住所などが、同じ名前の項目に自動で対応しています。"
+   ],
+   [
+    "/home/kojima/work/nocodb-kit/outputs/shots/21_public_form_filled.png",
+    "公開フォームへの入力",
+    "ログインしていない人が、公開フォームに郵便番号・改行入りの住所・電話番号・メールを入れたところです。送信すると、その行がそのまま顧客台帳に入ります。"
+   ]
+  ],
+  "faq": [
+   [
+    "NocoDB は無料ですか？ なぜ10万円かかるのですか？",
+    "NocoDB 本体はソースが公開されているソフトで、自社の社内業務で使うぶんには利用料はかかりません。10万円は、御社のサーバーへの導入、日本語の仕上げ、台帳の設計と Excel からの移行、御社の要件に合わせた改修を、エンジニアが8時間で行う費用です。"
+   ],
+   [
+    "NocoDB のライセンスで、気をつけることはありますか？",
+    "NocoDB 本体は、2026年1月29日付で AGPL-3.0 から Sustainable Use License 1.0 に変わっています。自社の社内業務のために使う・改修するのは問題ありません。他者へ配布・提供してよいのは無償かつ非商用の場合だけなので、NocoDB を組み込んだサービスを有償で他社に提供する使い方はできません。判断に迷う使い方のときは、ご相談のときにお伝えします。"
+   ],
+   [
+    "有料版でないと使えない機能はありますか？",
+    "当社の実測では、テーブル・フィールド単位の権限（データ権限）などに「ビジネス」の印が付いていて、自前で立てた版では使えませんでした。台帳・ビュー・フォーム・共有ビュー・API・Webhook・外部データベースの接続・ベース単位の役割は使えます。見せたくない列がある台帳は、テーブルやベースを分けて設計します。"
+   ],
+   [
+    "2日で終わらない要件はどうなりますか？",
+    "1日目に要件を伺い、8時間で入るものから順に進めます。入りきらないものは、何にどれだけかかるかをお見積りしてからお受けします。"
+   ]
+  ]
+ },
+ "links": {
+  "label": "NocoDB（Excel台帳のWebデータベース化）",
+  "rx": "(?<![A-Za-z])nocodb(?![A-Za-z])",
+  "ctitle": "NocoDBのカスタマイズを2日で",
+  "ctext": "Excel の台帳を日本語の Web データベースに移して、御社の回し方に合わせて直す"
+ },
+ "blog": {
+  "file": "2026-12-06-nocodb-nihongo-customize-2days",
+  "date": "2026-12-06",
+  "title": "NocoDBを日本語で導入・カスタマイズ｜Excelの台帳を、御社の回し方に合わせて2日で社内のWebデータベースに",
+  "title_aixsns": "ノーコードのデータベース NocoDB を入れてみたけれど、設定の画面に英語が残り、Excel を取り込むと日付が数字になったり行が黙って落ちたりして、Excel の台帳に戻っていませんか。NocoDB を日本語にして御社のサーバーに置き、台帳の型の設計、崩れない Excel からの移行、公開フォームと共有ビュー、御社の要件に合わせた改修まで、エンジニアと一緒に2日で進めます。シリーズ第58弾です",
+  "title_hatena": "NocoDB を入れたのに英語が残る・Excel がうまく入らない会社に、日本語にして御社の要件に合わせるところまで2日で",
+  "title_blogger": "NocoDB 日本語 使い方 導入 カスタマイズ ノーコード データベース オープンソース Excel 台帳 移行 顧客台帳 公開フォーム 自社サーバー Docker 愛知県 名古屋 2日",
+  "tags": [
+   "NocoDB",
+   "Excel台帳",
+   "ノーコード",
+   "OSSカスタマイズ"
+  ],
+  "seo_title": "NocoDBを日本語で導入・カスタマイズ｜2日で御社の要件に",
+  "head_keyword": "NocoDB",
+  "og_stat_label": "日本語にして、御社の台帳に合わせる",
+  "intro": [
+   "顧客台帳や案件台帳を Excel で回していると、何人かで開いたときに誰かの上書きで入力が消えたり、どのファイルが最新か分からなくなったりします。ノーコードのデータベース NocoDB を見つけて入れてみたものの、メンバーや設定の画面に英語が残り、Excel を取り込むと日付が 44287 のような数字になったり、全角数字の行が黙って落ちたりして、元の Excel に戻ってしまう。そんな話をよく聞きます。",
+   "第58弾は、NocoDB を日本語にして御社のサーバーに置き、台帳の型とビューの設計、崩れない Excel からの移行、公開フォームと共有ビュー、役割の決め方、御社の要件に合わせた改修まで、エンジニアと一緒に2日で進める回です。"
+  ],
+  "base_line": "土台にするのは、当社が 2026.10.1 で実測して作った [NocoDB 日本語導入キット](https://kappstore.exbridge.jp/app.php?id=105556250f6cfa8d#ref=vibeblog-2days-nocodb) です。",
+  "base_note": "本体の日本語訳は8,799項目中7,051（80.1%）で、当社の訳1,556項目を差し込むと8,606項目（97.8%）が日本語になります。Excel 取り込みで日付が数字になる、全角数字や令和の日付の行が黙って落ちるといった問題を実測し、整形スクリプトで8行すべてが正しい型で入ることを確かめてあります。インストール、台帳3つの型、公開フォーム・共有ビュー・役割の設計、API と Webhook の実測、バックアップと別の場所への復元、トラブル22件までを手順にしてあるので、2日間は立てることではなく、御社の台帳に合わせることに使えます。",
+  "demo": "当社がキットを作るときに、2026.10.1 を日本語の設定で立て、見本の台帳（顧客台帳・案件台帳・備品台帳）を作って撮った画面です。左のメニューの「Sheet1」「Sheet2」「Sheet3」は、Excel をそのまま取り込んだときにシート名が消えた表です。",
+  "ai_heading": "御社の要件に合わせて直すところ",
+  "ai": [
+   "NocoDB の台帳は、項目の型の選び方で使い勝手が決まります。顧客IDや郵便番号を数値にすると先頭の0が消えるので1行テキストに、金額は通貨に、状態や業種は単一選択にして、カンバンの列や絞り込みに使えるようにします。「自分の担当だけ」「今月受注予定だけ」のような、絞り込みを保存したビューも御社の回し方に合わせて作ります。",
+   "社外の人との受け渡しも決めます。取引先や現場の人には公開フォームから入力してもらい、その行がそのまま台帳に入ります。外の人の画面では送信ボタンが「Submit」と英語で出るので、説明文に一言書いておきます。役員や現場に一覧だけを見せるときは、パスワード付きの共有ビューにします。共有ビューからは CSV で持ち出せるので、渡す台帳は選びます。",
+   "ほかのシステムとつなぐこともできます。API でレコードを読み書きし、Webhook で行が増えたときに別のシステムへ知らせられます。既存の PostgreSQL や MySQL をつなげば、そのテーブルを NocoDB の画面から見て直せます。本体のライセンスは Sustainable Use License 1.0 で、自社の社内業務のために使う・改修するのは問題ありません。"
+  ],
+  "need_ai": "",
+  "extra_faq": [],
+  "related": "シリーズを始めた理由は「[AIで業務効率化する業務システムを、エンジニアと2日(8時間)でつくる](2026-12-03-ai-gyomu-system-2days.html)」に書きました。NocoDB で Excel の台帳を移すときに踏んだ穴は「[Excelの台帳をみんなで使いたい会社へ（NocoDB）](2026-11-05-nocodb-excel-daicho-nihongo-dounyu-kit.html)」に、NocoDB そのものの使い方は「[NocoDB の日本語の解説](https://exbridge.jp/ai-system/nocodb/#ref=vibeblog-2days-nocodb)」にまとめています。"
+ },
+ "caps": [
+  {
+   "key": "grid",
+   "src": "/home/kojima/work/nocodb-kit/outputs/shots/70_grid_kokyaku.png",
+   "box": [
+    325,
+    90,
+    1010,
+    445
+   ]
+  },
+  {
+   "key": "kanban",
+   "src": "/home/kojima/work/nocodb-kit/outputs/shots/70_kanban_kokyaku.png",
+   "box": [
+    330,
+    100,
+    1190,
+    500
+   ]
+  },
+  {
+   "key": "upload",
+   "src": "/home/kojima/work/nocodb-kit/outputs/shots/16_upload_mapping_CSV.png",
+   "box": [
+    380,
+    125,
+    990,
+    605
+   ]
+  },
+  {
+   "key": "form",
+   "src": "/home/kojima/work/nocodb-kit/outputs/shots/21_public_form_filled.png",
+   "box": [
+    370,
+    110,
+    1000,
+    560
+   ]
+  }
+ ],
+ "pv": {
+  "reading": "エクセルの台帳、誰かの上書きで、消えていませんか。ノーコードのデータベース、ノコディービーを、日本語にして、御社のサーバーに置きます。顧客や案件の台帳の形、エクセルからの移し替え、社外から入力してもらうフォームまで、御社の回し方に合わせて直します。エンジニアと一緒に、二日で、使える形にします。",
+  "must_hear": [
+   "台帳",
+   "日本語"
+  ],
+  "telops": [
+   [
+    "Excelの台帳、上書きで消えていませんか",
+    "どれが最新か分からない"
+   ],
+   [
+    "NocoDBを日本語で御社のサーバーに",
+    "ノーコードのデータベース"
+   ],
+   [
+    "台帳の形を御社の回し方に",
+    "顧客・案件・備品をビューで見る"
+   ],
+   [
+    "御社の要件に合わせて直す",
+    "Excelの移行・項目・役割"
+   ],
+   [
+    "社外からはフォームで入力",
+    "送った行がそのまま台帳に"
+   ],
+   [
+    "エンジニアと一緒に、2日で使える形に",
+    "日本語導入キット付き・愛知県内"
+   ]
+  ],
+  "poster_main": "Excelの台帳、\n上書きで消えていませんか",
+  "h3_a": "Cinematic shot inside a small Japanese manufacturing company office in the late afternoon. A worried Japanese woman in her 40s in an office cardigan sits at a desk staring at a monitor full of spreadsheet grids, a printed ledger with handwritten corrections beside the keyboard, as a male colleague leans over from the next desk holding a laptop with a confused look, warm indoor light, shallow depth of field, screens and papers softly blurred with no readable text, no logos, no captions, no subtitles, 8 seconds, slow push-in camera.",
+  "h3_b": "Cinematic shot in the same small Japanese manufacturing company office in bright morning light. A translucent jellyfish made of soft glowing light floats gently above the desk like a quiet helper as the relaxed Japanese woman in her 40s and two colleagues look at a large monitor showing a tidy shared database with neat rows and colored cards, one of them entering data on a tablet and smiling, clean morning daylight, shallow depth of field, screens softly blurred with no readable text, no logos, no captions, no subtitles, 8 seconds, slow orbit camera."
+ }
+}

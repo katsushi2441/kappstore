@@ -1,0 +1,117 @@
+{
+ "id": "ai-2days-penpot-pv-40s",
+ "name": "2日シリーズ第67弾 Penpotの日本語導入・カスタマイズ 40秒PV 縦長（ショート兼用）",
+ "width": 1080,
+ "height": 1920,
+ "narration": {
+  "reading": "取引先のデザインのデータを、社外のクラウドに置いたままにしていませんか。デザインのオープンソース、ペンポットを、日本語にして、御社のサーバーに置きます。日本語の書体の登録、取引先の招待と共有のリンク、社外に出さない設定まで、御社の使い方に合わせて直します。エンジニアと一緒に、二日で、使える形にします。",
+  "delay": 1.0,
+  "must_hear": [
+   "デザイン",
+   "日本語"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-penpot-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "デザインのデータ、社外のクラウドに置いたままですか",
+    "sub": "取引先の案件も社外にある",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/penpot/caps/sp-board.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "Penpotを日本語で御社のサーバーに",
+    "sub": "デザインのオープンソース"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/penpot/caps/sp-members.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "チームと権限を御社の体制に",
+    "sub": "社内は編集者、取引先は閲覧者"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-penpot-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "御社の要件に合わせて直す",
+    "sub": "日本語の書体・社外に出さない設定",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/penpot/caps/sp-fonts.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "取引先には共有リンクで",
+    "sub": "ログインなしで見てもらえる"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/penpot/caps/sp-share.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で使える形に",
+    "sub": "日本語導入キット付き・愛知県内"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "Penpotのカスタマイズを\n2日で — 第67弾",
+   "sub": "Penpot 日本語導入キット付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-penpot",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "デザインのデータ、\n社外に置いたままですか",
+  "sub": "Penpotのカスタマイズを2日で",
+  "badge": "2日シリーズ 第67弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-penpot-b-8s.mp4"
+ }
+}

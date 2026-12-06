@@ -1,0 +1,117 @@
+{
+ "id": "ai-2days-docuseal-pv-40s",
+ "name": "2日シリーズ第57弾 DocuSealの日本語導入・カスタマイズ 40秒PV 縦長（ショート兼用）",
+ "width": 1080,
+ "height": 1920,
+ "narration": {
+  "reading": "契約書の郵送と押印に、何日もかかっていませんか。電子契約のオープンソース、ドキュシールを、日本語にして、御社のサーバーに置きます。御社の契約書をテンプレートにして、署名の順番、日本語の名前が消えない書類、社内のシステムとの連携まで、御社の要件に合わせて直します。エンジニアと一緒に、二日で、使える形にします。",
+  "delay": 1.0,
+  "must_hear": [
+   "契約書",
+   "日本語"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-docuseal-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "契約書の郵送と押印、何日もかかっていませんか",
+    "sub": "どこまで戻ってきたのかが追えない",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/docuseal/caps/sp-sign.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "DocuSealを日本語で御社のサーバーに",
+    "sub": "電子契約のオープンソース"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/docuseal/caps/sp-submission.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "御社の契約書をテンプレートに",
+    "sub": "相手と自社の署名の順番を決める"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-docuseal-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "御社の要件に合わせて直す",
+    "sub": "日本語の氏名・完成PDF・社内との連携",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/docuseal/caps/sp-templates.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "相手はスマホで署名",
+    "sub": "署名画面は日本語"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/docuseal/caps/sp-torihiki.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で使える形に",
+    "sub": "日本語導入キット付き・愛知県内"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "DocuSealのカスタマイズを\n2日で — 第57弾",
+   "sub": "DocuSeal 日本語導入キット付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-docuseal",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "契約書の郵送と押印、\n何日もかかっていませんか",
+  "sub": "DocuSealのカスタマイズを2日で",
+  "badge": "2日シリーズ 第57弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-docuseal-b-8s.mp4"
+ }
+}

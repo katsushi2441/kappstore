@@ -1,0 +1,117 @@
+{
+ "id": "ai-2days-rustdesk-pv-40s",
+ "name": "2日シリーズ第65弾 RustDeskの日本語導入・カスタマイズ 40秒PV 縦長（ショート兼用）",
+ "width": 1080,
+ "height": 1920,
+ "narration": {
+  "reading": "在宅の社員や取引先のパソコンに、社外のサービスを通してつないでいませんか。リモートデスクトップのオープンソース、ラストデスクの中継サーバーを、御社のサーバーに立てます。鍵の設定、社員への配り方、取引先への一時的な接続まで、御社の回し方に合わせて直します。エンジニアと一緒に、二日で、使える形にします。",
+  "delay": 1.0,
+  "must_hear": [
+   "パソコン",
+   "サーバー"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-rustdesk-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "社外のサービスを通してつないでいませんか",
+    "sub": "通信の経路も記録も自社に無い",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/rustdesk/caps/sp-main.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "RustDeskの中継を御社のサーバーに",
+    "sub": "リモートデスクトップのオープンソース"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/rustdesk/caps/sp-network.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "鍵を強制して、社員のPCに配る",
+    "sub": "設定はサーバーの3項目だけ"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-rustdesk-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "御社の要件に合わせて直す",
+    "sub": "無人アクセス・取引先への案内",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/rustdesk/caps/sp-connect.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "中継を通して画面が届く",
+    "sub": "御社のサーバー経由で"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/rustdesk/caps/sp-relay.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で使える形に",
+    "sub": "日本語導入キット付き・愛知県内"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "RustDeskのカスタマイズを\n2日で — 第65弾",
+   "sub": "RustDesk 日本語導入キット付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-rustdesk",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "社外のサービスで、\nつないでいませんか",
+  "sub": "RustDeskのカスタマイズを2日で",
+  "badge": "2日シリーズ 第65弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-rustdesk-b-8s.mp4"
+ }
+}

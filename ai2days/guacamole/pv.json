@@ -1,0 +1,117 @@
+{
+ "id": "ai-2days-guacamole-pv-40s",
+ "name": "2日シリーズ第66弾 Apache Guacamoleの日本語導入・カスタマイズ 40秒PV 縦長（ショート兼用）",
+ "width": 1080,
+ "height": 1920,
+ "narration": {
+  "reading": "在宅から社内のパソコンにつなぐために、ソフトを一台ずつ入れていませんか。ブラウザだけで社内のパソコンやサーバーにつなぐオープンソース、グアカモーレを、日本語で御社のサーバーに立てます。部署ごとのつなぎ先、二段階認証、接続の記録まで、御社の要件に合わせて直します。エンジニアと一緒に、二日で、使える形にします。",
+  "delay": 1.0,
+  "must_hear": [
+   "ブラウザ",
+   "日本語"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-guacamole-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "在宅からの接続、一台ずつ入れていませんか",
+    "sub": "VPN の設定と管理が追いつかない",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/guacamole/caps/sp-home.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "Apache Guacamoleを御社のサーバーに",
+    "sub": "ブラウザから社内のPC・サーバーへ"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/guacamole/caps/sp-ssh.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "SSH も日本語で",
+    "sub": "フォントを指定して崩れない"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-guacamole-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "御社の要件に合わせて直す",
+    "sub": "部署ごとの接続先・2段階認証",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/guacamole/caps/sp-group.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "誰がいつつないだかを残す",
+    "sub": "接続の履歴"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/guacamole/caps/sp-history.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で使える形に",
+    "sub": "日本語導入キット付き・愛知県内"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "Apache Guacamoleのカスタマイズを\n2日で — 第66弾",
+   "sub": "Apache Guacamole 日本語導入キット付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-guacamole",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "在宅からの接続、\n一台ずつ入れていませんか",
+  "sub": "Apache Guacamoleのカスタマイズを2日で",
+  "badge": "2日シリーズ 第66弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-guacamole-b-8s.mp4"
+ }
+}

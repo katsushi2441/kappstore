@@ -1,0 +1,117 @@
+{
+ "id": "ai-2days-theyworkforyou-pv-40s",
+ "name": "2日シリーズ第74弾 TheyWorkForYouの日本語導入・カスタマイズ 40秒PV 縦長（ショート兼用）",
+ "width": 1080,
+ "height": 1920,
+ "narration": {
+  "reading": "議員が国会で何を言ったのか、毎回、会議録を探し直していませんか。英国の議会透明化のオープンソース、ゼイワークフォーユーを、日本の国会会議録で動かして、御社のサーバーに置きます。日本語での全文検索、郵便番号から選挙区と議員を引く画面、参議院の賛否まで、御社の使い方に合わせて直します。エンジニアと一緒に、二日で、使える形にします。",
+  "delay": 1.0,
+  "must_hear": [
+   "国会",
+   "日本語"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-theyworkforyou-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "議員の発言、毎回探し直していませんか",
+    "sub": "会議録と名簿を行ったり来たり",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/theyworkforyou/caps/sp-search.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "TheyWorkForYouを国会会議録で御社のサーバーに",
+    "sub": "議会透明化のオープンソース"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/theyworkforyou/caps/sp-postcode.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "日本語の言葉で発言を引く",
+    "sub": "索引側と検索側の両方を直す"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-theyworkforyou-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "御社の要件に合わせて直す",
+    "sub": "英語の残り・画面の呼び方・取り込む期間",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/theyworkforyou/caps/sp-votes.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "郵便番号から選挙区と議員を",
+    "sub": "政令市は区まで見る"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/theyworkforyou/caps/sp-top.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で使える形に",
+    "sub": "日本語導入キット付き・愛知県内"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "TheyWorkForYouのカスタマイズを\n2日で — 第74弾",
+   "sub": "TheyWorkForYou 日本語導入キット付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-theyworkforyou",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "議員の発言、\n毎回探し直していませんか",
+  "sub": "TheyWorkForYouのカスタマイズを2日で",
+  "badge": "2日シリーズ 第74弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-theyworkforyou-b-8s.mp4"
+ }
+}

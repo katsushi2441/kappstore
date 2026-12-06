@@ -1,0 +1,230 @@
+{
+ "php": {
+  "no": 64,
+  "app": "df2772d5a2620760",
+  "product": "Vaultwarden",
+  "short": "Vaultwarden（パスワード管理）のカスタマイズ",
+  "src_line": "Vaultwarden 日本語導入キット付き",
+  "base_card": [
+   "Vaultwarden",
+   "オープンソース＋日本語導入キット"
+  ],
+  "no_demo": true,
+  "includes": "Vaultwarden（オープンソース・AGPL-3.0）の導入、Vaultwarden 日本語導入キット（手順書・スクリプト・社内規程のひな形）、御社の要件に合わせた設定と改修、使い方と直し方のお伝え",
+  "seo_title": "Vaultwardenを日本語で導入・カスタマイズ｜2日で",
+  "seo_desc": "パスワード管理のオープンソース Vaultwarden を、御社のサーバーに HTTPS で立て、部署ごとの共有、Chrome や Excel の一覧からの移行、2段階認証の必須化、退職者の外し方、御社の要件に合わせた改修まで、1日4時間×2日・税別10万円でエンジニアと一緒に進めます。愛知県内。",
+  "title": "Vaultwardenを日本語で導入・カスタマイズ｜社内のパスワード管理を、御社のサーバーで2日で使える形に（愛知県・税別10万円）",
+  "h1": "Vaultwarden を入れてみたけれど、部署ごとの共有や退職者の外し方が分からない。御社の回し方に合わせて使えるところまで、2日で",
+  "desc": "パスワード管理のオープンソース Vaultwarden（Bitwarden 互換）を、御社のサーバーに HTTPS で立て、部署ごとのコレクションでの共有、Chrome の書き出しや Excel の一覧からの移行、2段階認証の必須化、退職者の外し方、毎日のバックアップまで、1日4時間×2日・税別10万円で、エンジニアと一緒にバイブコーディングで進めます。土台は当社が実測して作った Vaultwarden 日本語導入キットです。愛知県内の会社さま向け。",
+  "lead": "ネットバンキングや取引先の発注ポータル、会計ソフトのパスワードを、Excel の一覧や各自のブラウザに保存して部署で回している。人が辞めるたびに、どのパスワードを変えればよいのかが分からなくなる。パスワード管理のオープンソース Vaultwarden を見つけて入れてみたものの、組織とコレクションの分け方や、取り込みと2段階認証の扱いが分からず、そのままになってしまう。Vaultwarden を御社のサーバーに立て、部署ごとの共有と退職時の手順まで、御社の回し方に合わせて使える形にするところを、エンジニアと一緒に2日で進めます。",
+  "pains": [
+   [
+    "パスワードが Excel やブラウザに散らばる",
+    "部署で使うアカウントのパスワードが、Excel の一覧や各自のブラウザに保存されていて、誰が何を知っているのかが分からない。"
+   ],
+   [
+    "人が辞めるたびに困る",
+    "退職や異動のたびに、どのパスワードを変えればよいか、どこまで見せていたかを洗い出せない。"
+   ],
+   [
+    "入れたけれど分け方が分からない",
+    "Vaultwarden を入れてみたが、組織とコレクションの分け方、取り込み、2段階認証の扱いが分からず、社員に配れていない。"
+   ]
+  ],
+  "gets": [
+   [
+    "御社のサーバーに HTTPS で立てた Vaultwarden",
+    "Vaultwarden を Docker と Caddy で御社のサーバーに置きます（当社の実測で、稼働中のメモリは本体40MB・Caddy 60MB）。管理画面の鍵を平文で置かない作り方、招待した社員だけが登録できる締め切り、管理画面を社外から開けない設定まで入れます。"
+   ],
+   [
+    "部署ごとのコレクションでの共有",
+    "全社共通・経理部・営業部のように、部署ごとに見える範囲を分けます。当社の実測で、経理と営業がお互いの項目を見られないことを確かめた分け方です。"
+   ],
+   [
+    "Chrome や Excel の一覧からの移行",
+    "今のパスワードを取り込みます。Shift_JIS の CSV が黙って文字化けする、部署名つきで取り込むと同じ名前のコレクションが増えて社員から見えない、という落とし穴を、部署ごとに分けて取り込むスクリプトで避けます。"
+   ],
+   [
+    "2段階認証・退職時の手順と、御社の要件に合わせた改修",
+    "2段階認証を組織で必須にします。オーナーと管理者には効かないことも踏まえて決めます。退職者を取り消すと直後から同期もログインも拒否されることを確かめた手順を、御社の規程に合わせて直します。"
+   ],
+   [
+    "手順書と運用の仕組み",
+    "Vaultwarden 日本語導入キット（導入・招待・共有・移行・運用・トラブルの手順書）、社内規程のひな形3つ（パスワードの決め方・共有のルール・退職と異動のときの手順）と、毎日のバックアップの仕組みをお渡しします。"
+   ]
+  ],
+  "days": [
+   [
+    "1日目・4時間",
+    "立てて、部署ごとの共有を入れる",
+    "御社のサーバーに Vaultwarden を HTTPS で立て、組織と部署ごとのコレクションを決めて社員を招待します。Chrome の書き出しや Excel の一覧から、今のパスワードを部署ごとに取り込みます。"
+   ],
+   [
+    "2日目・4時間",
+    "御社の要件に合わせて直す",
+    "1日目に使ってみて出た「ここが合わない」を、2段階認証・退職と異動の手順・社内規程など御社の要件に合わせて直します。バックアップと復元を確かめ、社員に案内できる状態にします。"
+   ]
+  ],
+  "need_data": "今のパスワードの一覧（Excel、または Chrome・Edge の書き出し）、部署の分け方と誰がどこまで見てよいか、使う人の名前とメールアドレス。",
+  "need_place": "Docker が動く Linux のサーバーと、HTTPS で使うホスト名。社内のマシンでもクラウドでも置けます。",
+  "faq_place": "Docker が動く Linux のサーバーです。当社の実測では、稼働中のメモリは本体40MB・Caddy 60MB で、利用者5人・項目約20件でデータは1MB未満でした。社員の画面からは HTTPS でつなぐので、ホスト名と証明書もご相談のときに決めます。",
+  "shots_note": "当社が Vaultwarden 日本語導入キットを作るときに、1.37.5 を日本語のブラウザで立て、架空の会社（株式会社サンプル商事）と架空のアカウントを入れて撮った画面です。「Get started with your vault」の案内のように、英語のまま残る所があります。",
+  "shots": [
+   [
+    "/home/kojima/work/vaultwarden-kit/verify/shots/02_vault_list_ja.png",
+    "保管庫",
+    "総務の山田さんの保管庫です。ネットバンキングや運送会社の集荷予約などの項目が並び、左に営業部・経理部などのコレクションが出ます。"
+   ],
+   [
+    "/home/kojima/work/vaultwarden-kit/verify/shots/03_org_members_ja.png",
+    "メンバーと部署",
+    "組織のメンバーの画面です。営業の鈴木さんは全社共通と営業部、経理の佐藤さんは全社共通と経理部のコレクションに入っています。"
+   ],
+   [
+    "/home/kojima/work/vaultwarden-kit/verify/shots/08_members_revoked_tab.png",
+    "取り消し済みのメンバー",
+    "メンバーの「取り消し済み」の一覧に、退職予定の田中さんが入ったところです。"
+   ],
+   [
+    "/home/kojima/work/vaultwarden-kit/verify/shots/04_search_soumu.png",
+    "日本語で探す",
+    "検索の欄に「総務」と入れたところです。項目名に「総務」が入った項目のほか、メモに「総務」と書いた項目も出ます。"
+   ]
+  ],
+  "faq": [
+   [
+    "Vaultwarden は無料ですか？ なぜ10万円かかるのですか？",
+    "Vaultwarden 本体はオープンソース（AGPL-3.0）で、ソフトの利用料はかかりません。10万円は、御社のサーバーへの導入、部署ごとの共有の設計と移行、2段階認証と退職時の手順、御社の要件に合わせた改修を、エンジニアが8時間で行う費用です。"
+   ],
+   [
+    "AGPL-3.0 で、ソースを公開しないといけませんか？",
+    "社内で使うだけなら、公開の義務はありません。改修した Vaultwarden を社外の人にも使ってもらう形で公開する場合は、改修したソースを、その人たちに出す義務が出ます。そうした使い方のときは、ご相談のときにお伝えします。"
+   ],
+   [
+    "Bitwarden 社の製品ですか？",
+    "違います。Vaultwarden は Bitwarden 互換のサーバーを別に作ったオープンソースで、Bitwarden 社とは関係のないプロジェクトです。社員は、公開されている Bitwarden の Web 画面などからつなぎます。キットで確かめたのは Web 画面で、ブラウザ拡張とスマホのアプリはまだ確かめていないので、1日目に御社の端末で確かめながら進めます。"
+   ],
+   [
+    "2日で終わらない要件はどうなりますか？",
+    "1日目に要件を伺い、8時間で入るものから順に進めます。入りきらないものは、何にどれだけかかるかをお見積りしてからお受けします。"
+   ]
+  ]
+ },
+ "links": {
+  "label": "Vaultwarden（パスワード管理）",
+  "rx": "(?<![A-Za-z])vaultwarden(?![A-Za-z])|(?<![A-Za-z])bitwarden(?![A-Za-z])",
+  "ctitle": "Vaultwardenのカスタマイズを2日で",
+  "ctext": "パスワード管理のオープンソースを、御社の部署と退職時の手順に合わせて直す"
+ },
+ "blog": {
+  "file": "2026-12-06-vaultwarden-nihongo-customize-2days",
+  "date": "2026-12-06",
+  "title": "Vaultwardenを日本語で導入・カスタマイズ｜社内のパスワード管理を、御社の部署と退職時の手順に合わせて2日で使える形に",
+  "title_aixsns": "部署で使うパスワードを Excel やブラウザに保存して回していて、人が辞めるたびに何を変えればよいか分からなくなっていませんか。パスワード管理のオープンソース Vaultwarden を御社のサーバーに立て、部署ごとの共有、今の一覧からの移行、2段階認証の必須化、退職時の手順、御社の要件に合わせた改修まで、エンジニアと一緒に2日で進めます。シリーズ第64弾、オープンソースをカスタマイズする回です",
+  "title_hatena": "Vaultwarden を入れたのに部署ごとの共有や退職者の外し方が分からない会社に、御社の回し方に合わせて使えるところまで2日で",
+  "title_blogger": "Vaultwarden 日本語 使い方 導入 カスタマイズ パスワード管理 Bitwarden 互換 オープンソース OSS 共有 退職者 2段階認証 移行 自社サーバー Docker 愛知県 名古屋 2日",
+  "tags": [
+   "Vaultwarden",
+   "パスワード管理",
+   "オープンソース",
+   "OSSカスタマイズ"
+  ],
+  "seo_title": "Vaultwardenを日本語で導入・カスタマイズ｜2日で",
+  "head_keyword": "Vaultwarden",
+  "og_stat_label": "部署ごとの共有と、退職時の手順まで",
+  "intro": [
+   "ネットバンキングや取引先の発注ポータル、会計ソフトのパスワードを、Excel の一覧や各自のブラウザに保存して部署で回していると、人が辞めたり異動したりするたびに、どのパスワードを変えればよいのかが分からなくなります。パスワード管理のオープンソース Vaultwarden を見つけて入れてみたものの、組織とコレクションの分け方や、取り込みと2段階認証の扱いが分からず、そのままになってしまう。そんな話をよく聞きます。",
+   "第64弾は、Vaultwarden を御社のサーバーに HTTPS で立て、部署ごとのコレクションでの共有、今の一覧からの移行、2段階認証の必須化、退職時の手順、御社の要件に合わせた改修まで、エンジニアと一緒に2日で進める回です。"
+  ],
+  "base_line": "土台にするのは、当社が 1.37.5 で実測して作った [Vaultwarden 日本語導入キット](https://kappstore.exbridge.jp/app.php?id=df2772d5a2620760#ref=vibeblog-2days-vaultwarden) です。",
+  "base_note": "部署ごとのコレクションで経理と営業がお互いの項目を見られないこと、退職者を取り消すと直後から同期もログインも拒否されること、2段階認証を組織で必須にしてもオーナーと管理者には効かないことを確かめてあります。Shift_JIS の CSV が黙って文字化けする、部署名つきで取り込むと同じ名前のコレクションが増えるという取り込みの穴も、部署ごとに分けて取り込むスクリプトで避けられます。稼働中のバックアップを空の環境に戻し、ログインと日本語のメモ・添付まで元どおりになることも確かめてあるので、2日間は立てることではなく、御社の回し方に合わせることに使えます。",
+  "demo": "当社がキットを作るときに、1.37.5 を日本語のブラウザで立て、架空の会社（株式会社サンプル商事）と架空のアカウントを入れて撮った画面です。「Get started with your vault」の案内のように、英語のまま残る所があります。",
+  "ai_heading": "御社の要件に合わせて直すところ",
+  "ai": [
+   "部署の分け方は、会社ごとに違います。全社共通・経理部・営業部のようなコレクションを、誰がどこまで見てよいかを伺いながら決め、今の Excel の一覧やブラウザの書き出しを、部署ごとに分けて取り込みます。",
+   "画面はほぼ日本語ですが、管理画面・招待のメール・初回の案内・方針の説明文は英語のまま残ります。キットにある一覧をもとに、社員への案内を御社向けに作ります。退職と異動のときの手順は、キットの社内規程のひな形を、御社の呼び方と決まりに合わせて直します。",
+   "本体のライセンスは AGPL-3.0 で、社内で使うだけならソースを公開する義務はありません。直した設定は一覧にしてお渡しするので、Vaultwarden を新しい版にするときに当て直せます。"
+  ],
+  "need_ai": "",
+  "extra_faq": [],
+  "related": "シリーズを始めた理由は「[AIで業務効率化する業務システムを、エンジニアと2日(8時間)でつくる](2026-12-03-ai-gyomu-system-2days.html)」に書きました。Vaultwarden そのものの使い方は「[Vaultwarden を Docker で自社に立てる](2026-12-03-vaultwarden-nihongo-dounyu-kit.html)」に、機能とライセンスは「[Vaultwarden の日本語の解説](https://kurage.exbridge.jp/oss/vaultwarden/#ref=vibeblog-2days-vaultwarden)」にまとめています。"
+ },
+ "caps": [
+  {
+   "key": "vault",
+   "src": "/home/kojima/work/vaultwarden-kit/verify/shots/02_vault_list_ja.png",
+   "box": [
+    560,
+    280,
+    1250,
+    860
+   ]
+  },
+  {
+   "key": "members",
+   "src": "/home/kojima/work/vaultwarden-kit/verify/shots/03_org_members_ja.png",
+   "box": [
+    320,
+    170,
+    1130,
+    420
+   ]
+  },
+  {
+   "key": "revoked",
+   "src": "/home/kojima/work/vaultwarden-kit/verify/shots/08_members_revoked_tab.png",
+   "box": [
+    320,
+    100,
+    1000,
+    380
+   ]
+  },
+  {
+   "key": "search",
+   "src": "/home/kojima/work/vaultwarden-kit/verify/shots/04_search_soumu.png",
+   "box": [
+    340,
+    330,
+    1130,
+    560
+   ]
+  }
+ ],
+ "pv": {
+  "reading": "部署で使うパスワードが、エクセルやブラウザに散らばっていませんか。パスワード管理のオープンソース、ボルトウォーデンを、御社のサーバーに立てます。部署ごとの共有、今の一覧からの移行、二段階認証と退職のときの手順まで、御社の回し方に合わせて直します。エンジニアと一緒に、二日で、使える形にします。",
+  "must_hear": [
+   "パスワード",
+   "共有"
+  ],
+  "telops": [
+   [
+    "部署のパスワード、Excelに散らばっていませんか",
+    "人が辞めるたびに洗い出せない"
+   ],
+   [
+    "Vaultwardenを御社のサーバーに",
+    "パスワード管理のオープンソース"
+   ],
+   [
+    "部署ごとに見える範囲を分ける",
+    "全社共通・経理部・営業部"
+   ],
+   [
+    "御社の要件に合わせて直す",
+    "2段階認証・退職の手順・社内規程"
+   ],
+   [
+    "日本語で探せる",
+    "メモに書いた語でも引ける"
+   ],
+   [
+    "エンジニアと一緒に、2日で使える形に",
+    "日本語導入キット付き・愛知県内"
+   ]
+  ],
+  "poster_main": "部署のパスワード、\nExcelに散らばっていませんか",
+  "h3_a": "Cinematic shot inside the accounting office of a small Japanese trading company in the late afternoon. A worried Japanese man in his 40s in a gray suit sits at a desk scrolling through a long spreadsheet on his monitor, a sticky note on the edge of the screen and a paper list beside the keyboard, glancing at an empty desk where a colleague used to sit, warm indoor light, shallow depth of field, screen and papers softly blurred with no readable text, no logos, no captions, no subtitles, 8 seconds, slow push-in camera.",
+  "h3_b": "Cinematic shot in the same small Japanese trading company office in bright morning light. A translucent jellyfish made of soft glowing light floats gently above the desk like a quiet helper as the relaxed Japanese man in his 40s in a gray suit and a female colleague look at a monitor showing a neat list of accounts sorted into folders, the colleague nodding while checking her phone, clean morning daylight, shallow depth of field, screens softly blurred with no readable text, no logos, no captions, no subtitles, 8 seconds, slow orbit camera."
+ }
+}

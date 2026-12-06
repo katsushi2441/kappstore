@@ -1,0 +1,117 @@
+{
+ "id": "ai-2days-baserow-pv-40s",
+ "name": "2日シリーズ第59弾 Baserowの日本語導入・カスタマイズ 40秒PV 縦長（ショート兼用）",
+ "width": 1080,
+ "height": 1920,
+ "narration": {
+  "reading": "顧客や備品の台帳を、エクセルで回して、困っていませんか。オープンソースのデータベース、ベースロウを、日本語にして、御社のサーバーに置きます。台帳の作り方、エクセルの取り込み、取引先が入力するフォームまで、御社の要件に合わせて直します。エンジニアと一緒に、二日で、使える形にします。",
+  "delay": 1.0,
+  "must_hear": [
+   "台帳",
+   "日本語"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-baserow-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "Excelの台帳、上書きで消えていませんか",
+    "sub": "最新版がどれか分からない",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/baserow/caps/sp-grid.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "Baserowを日本語で御社のサーバーに",
+    "sub": "Excel台帳をWebデータベースに"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/baserow/caps/sp-import.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "台帳を御社の項目で設計",
+    "sub": "顧客・案件・備品"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-baserow-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "御社の要件に合わせて直す",
+    "sub": "Excelの取り込み・同じ番号は上書き",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/baserow/caps/sp-form.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "外の人は公開フォームから",
+    "sub": "入力がそのまま台帳に入る"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/baserow/caps/sp-gallery.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で使える形に",
+    "sub": "日本語導入キット付き・愛知県内"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "Baserowのカスタマイズを\n2日で — 第59弾",
+   "sub": "Baserow 日本語導入キット付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-baserow",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "Excelの台帳、\n上書きで消えていませんか",
+  "sub": "Baserowのカスタマイズを2日で",
+  "badge": "2日シリーズ 第59弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-baserow-b-8s.mp4"
+ }
+}

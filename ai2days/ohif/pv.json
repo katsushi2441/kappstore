@@ -1,0 +1,117 @@
+{
+ "id": "ai-2days-ohif-pv-40s",
+ "name": "2日シリーズ第71弾 OHIF Viewerの日本語導入・カスタマイズ 40秒PV 縦長（ショート兼用）",
+ "width": 1080,
+ "height": 1920,
+ "narration": {
+  "reading": "シーティーやエムアールアイの画像、決まったパソコンでしか見られなくて、困っていませんか。ブラウザで開くダイコムビューア、オーヒフビューアを、日本語にして、院内のサーバーに置きます。検査の一覧から三つの断面、長さの計測まで、ブラウザでそのまま。入口の認証や画像の入れ方も、御社の要件に合わせて直します。エンジニアと一緒に、二日で、使える形にします。",
+  "delay": 1.0,
+  "must_hear": [
+   "画像",
+   "日本語"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-ohif-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "CT・MRIの画像、決まったパソコンでしか見られない",
+    "sub": "別の部屋や研究室から開けない",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/ohif/caps/sp-studylist.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "OHIF Viewerを日本語で院内のサーバーに",
+    "sub": "ブラウザで開く DICOM ビューア"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/ohif/caps/sp-mpr.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "検査一覧から3断面まで",
+    "sub": "アキシャル・サジタル・コロナル"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-ohif-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "御社の要件に合わせて直す",
+    "sub": "入口の認証・画像の入れ方・画面の言葉",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/ohif/caps/sp-measure.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "長さの計測もブラウザで",
+    "sub": "mm で測れる・参考閲覧用"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/ohif/caps/sp-mri.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で使える形に",
+    "sub": "日本語導入キット付き・愛知県内"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "OHIF Viewerのカスタマイズを\n2日で — 第71弾",
+   "sub": "OHIF Viewer＋Orthanc 日本語導入キット付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-ohif",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "CT・MRIの画像、\n決まったパソコンでしか見られない",
+  "sub": "OHIF Viewerのカスタマイズを2日で",
+  "badge": "2日シリーズ 第71弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-ohif-b-8s.mp4"
+ }
+}

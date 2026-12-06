@@ -1,0 +1,230 @@
+{
+ "php": {
+  "no": 63,
+  "app": "6022426ba813b4a0",
+  "product": "AnythingLLM",
+  "short": "AnythingLLM（社内文書AI）のカスタマイズ",
+  "src_line": "AnythingLLM 日本語導入キット付き",
+  "base_card": [
+   "AnythingLLM",
+   "オープンソース＋日本語導入キット"
+  ],
+  "no_demo": true,
+  "includes": "AnythingLLM（オープンソース・MIT ライセンス）の導入、AnythingLLM 日本語導入キット（手順書・設定・スクリプト・ひな形）、御社の文書と要件に合わせた設定と改修、使い方と直し方のお伝え",
+  "seo_title": "AnythingLLMを日本語で導入・カスタマイズ｜2日で",
+  "seo_desc": "社内文書に答えるAIのオープンソース AnythingLLM を、御社のサーバーと社内の Ollama で動かし、日本語で当たる検索の設定、部署ごとのワークスペース、作り話を止める日本語の指示文、御社の要件に合わせた改修まで、1日4時間×2日・税別10万円でエンジニアと一緒に進めます。愛知県内。",
+  "title": "AnythingLLMを日本語で導入・カスタマイズ｜社内文書に答えるAIを、御社のサーバーで2日で使える形に（愛知県・税別10万円）",
+  "h1": "AnythingLLM を入れてみたけれど、日本語の質問がうまく当たらない・文書に無いことまで答える。御社の文書で使える形にするところまで、2日で",
+  "desc": "社内の文書に答えるAIのオープンソース AnythingLLM を、御社のサーバーと社内の Ollama で動かし、日本語で当たる埋め込みと区切り方の設定、部署ごとのワークスペースと権限、文書に無いことは無いと答えさせる日本語の指示文、社外への通信を止める設定まで、1日4時間×2日・税別10万円で、エンジニアと一緒にバイブコーディングで進めます。土台は当社が実測して作った AnythingLLM 日本語導入キットです。愛知県内の会社さま向け。",
+  "lead": "就業規則や経費の規程、製品のマニュアルについて、同じ質問が何度も総務や詳しい人に来る。社内の文書に答えるAIを使いたいけれど、文書を社外のクラウドに出すのは避けたい。オープンソースの AnythingLLM を見つけて入れてみたものの、日本語で聞いても見当違いの抜粋が出たり、文書に無いことをもっともらしく答えたりして、社員に出せないまま止まってしまう。AnythingLLM を御社のサーバーと社内の Ollama で動かし、御社の文書で日本語の質問に答えられる形にするところまで、エンジニアと一緒に2日で進めます。",
+  "pains": [
+   [
+    "同じ質問が何度も来る",
+    "就業規則・経費の規程・製品のマニュアルについての同じ質問が、総務や詳しい人に何度も来て、そのたびに文書を探して答えている。"
+   ],
+   [
+    "文書を社外に出したくない",
+    "社内文書に答えるAIを使いたいが、規程や顧客向けの資料をクラウドのAIに読ませるのは避けたい。"
+   ],
+   [
+    "入れたけれど日本語で当たらない",
+    "AnythingLLM を入れてみたが、日本語の質問に見当違いの抜粋が出たり、文書に無いことまで答えたりして、社員に出せない。"
+   ]
+  ],
+  "gets": [
+   [
+    "社内の Ollama で答える AnythingLLM を御社のサーバーに",
+    "AnythingLLM を Docker で御社のサーバーに置き、答えを作る LLM には社内の Ollama をつなぎます。当社の実測では、gemma4:12b-it-qat で答えまでの時間は中央値3.9秒でした。テレメトリを止め、社外への通信を確かめる手順も入れます。"
+   ],
+   [
+    "日本語で当たる検索の設定",
+    "既定の英語用の埋め込みでは、正しい抜粋が上位4件に入ったのは35問中5問でした。内蔵の multilingual-e5-small に替え、400字・重なり20字で区切ると35問とも入りました。この設定を土台に、御社の文書で当たり方を確かめます。"
+   ],
+   [
+    "部署ごとのワークスペースと権限",
+    "全社共通・人事総務・製品サポートのように、部署ごとにワークスペースを分け、見られる人を決めます。古い版の規程を入れない、同じ事柄で対象の違う文書を分けるなど、答えが混ざらない分け方にします。"
+   ],
+   [
+    "作り話を止める指示文と、御社の要件に合わせた改修",
+    "既定のままでは文書に無い5問のうち2問で作り話をしましたが、キットの日本語の指示文では5問とも断りました。ブラウザで使うか、社内のページに埋め込むチャットや API でつなぐかなど、御社の要件に合わせて直します。"
+   ],
+   [
+    "手順書と運用の仕組み",
+    "AnythingLLM 日本語導入キット（導入・日本語の検索・Ollama・ワークスペースの設計・利用者と配り方・運用・トラブルの手順書と、当たり方の評価やバックアップのスクリプト）と、社内向け利用ガイドのひな形をお渡しします。"
+   ]
+  ],
+  "days": [
+   [
+    "1日目・4時間",
+    "御社のサーバーで日本語で答えるところまで",
+    "御社のサーバーに AnythingLLM を置いて社内の Ollama とつなぎ、日本語向けの埋め込みと区切り方を設定します。御社の規程やマニュアルを部署ごとのワークスペースに入れ、よく来る質問で当たり方を確かめます。"
+   ],
+   [
+    "2日目・4時間",
+    "御社の要件に合わせて直す",
+    "1日目に聞いてみて出た「ここが当たらない」「ここは答えさせたくない」を、文書の分け方・指示文・権限・配り方など御社の要件に合わせて直します。社外への通信とバックアップを確かめ、社員に案内できる状態にします。"
+   ]
+  ],
+  "need_data": "AIに答えさせたい文書（就業規則・規程・マニュアル・FAQ など。PDF・Word・テキスト）、社員からよく来る質問の例、部署の分け方と使う人の名前。",
+  "need_place": "Docker が動く Linux のサーバーと、答えを作る LLM を動かす Ollama（GPU のあるサーバー）。社内のマシンに置けば、文書を社外に出さずに使えます。",
+  "faq_place": "Docker が動く Linux のサーバーと、Ollama を動かす GPU のあるサーバーです。当社の実測では、AnythingLLM のコンテナは文書9件・利用者3人で約1.1GB のメモリを使い、イメージは展開後約3.5GB、日本語の埋め込みモデルの保存に約470MB かかりました。Ollama を持っていない場合は、ご相談のときに置き場所から決めます。",
+  "shots_note": "当社が AnythingLLM 日本語導入キットを作るときに、1.20.0 を立て、架空の会社「株式会社みほん工業」の規程やマニュアルを入れて撮った画面です。管理者の設定画面には、英語のまま残る文言があります。",
+  "shots": [
+   [
+    "/home/kojima/work/anythingllm-kit/outputs/shots/30-chat-sources.png",
+    "出典つきの答え",
+    "全社共通のワークスペースで「出張で大阪に泊まるときのホテル代の上限はいくらですか？」と聞いたところです。答えに出典の文書名が付き、右に参照した文書が並びます。"
+   ],
+   [
+    "/home/kojima/work/anythingllm-kit/outputs/shots/34-chat-citation-snippet.png",
+    "出典の抜粋",
+    "出典の文書を開くと、答えのもとになった経費規程の条文が、どれだけ一致したかと一緒に出ます。"
+   ],
+   [
+    "/home/kojima/work/anythingllm-kit/outputs/shots/16-settings-workspaces.png",
+    "部署ごとのワークスペース",
+    "全社共通・人事総務・製品サポートなどのワークスペースと、それぞれを使える人の数が並ぶ管理画面です。見出しなど、英語のまま残る文言があります。"
+   ],
+   [
+    "/home/kojima/work/anythingllm-kit/outputs/shots/11-settings-embedder.png",
+    "埋め込みの設定",
+    "日本語で当たるように、埋め込みを内蔵の multilingual-e5-small に替えたところです。"
+   ]
+  ],
+  "faq": [
+   [
+    "AnythingLLM は無料ですか？ なぜ10万円かかるのですか？",
+    "AnythingLLM 本体はオープンソース（MIT ライセンス）で、ソフトの利用料はかかりません。10万円は、御社のサーバーへの導入、日本語の検索の調整、部署ごとの設計と文書の取り込み、御社の要件に合わせた改修を、エンジニアが8時間で行う費用です。"
+   ],
+   [
+    "MIT ライセンスで、ソースを公開しないといけませんか？",
+    "公開の義務はありません。MIT ライセンスは、著作権とライセンスの表示を残せば、改修したものを社内で使うのも社外に出すのも自由です。"
+   ],
+   [
+    "文書は社外に出ませんか？",
+    "文書の取り込み・検索・回答は、御社のサーバーと社内の Ollama で行います。当社の実測では、テレメトリを止めると PostHog への接続は0本になり、社外に出られないネットワークでも起動・取り込み・検索ができました。起動のたびに LLM の一覧を取りに行く接続（models.dev など）はあるので、その扱いもご相談のときにお伝えします。"
+   ],
+   [
+    "2日で終わらない要件はどうなりますか？",
+    "1日目に要件を伺い、8時間で入るものから順に進めます。入りきらないものは、何にどれだけかかるかをお見積りしてからお受けします。"
+   ]
+  ]
+ },
+ "links": {
+  "label": "AnythingLLM（社内文書AI）",
+  "rx": "(?<![A-Za-z])anythingllm(?![A-Za-z])|(?<![A-Za-z])anything llm(?![A-Za-z])",
+  "ctitle": "AnythingLLMのカスタマイズを2日で",
+  "ctext": "社内文書に答えるAIのオープンソースを、御社のサーバーと文書に合わせて直す"
+ },
+ "blog": {
+  "file": "2026-12-06-anythingllm-nihongo-customize-2days",
+  "date": "2026-12-06",
+  "title": "AnythingLLMを日本語で導入・カスタマイズ｜社内文書に答えるAIを、御社のサーバーと文書に合わせて2日で使える形に",
+  "title_aixsns": "社内文書に答えるAIのオープンソース AnythingLLM を入れてみたけれど、日本語の質問に見当違いの抜粋が出たり、文書に無いことまで答えたりして、社員に出せないままになっていませんか。AnythingLLM を御社のサーバーと社内の Ollama で動かし、日本語で当たる検索の設定、部署ごとのワークスペース、作り話を止める日本語の指示文、御社の要件に合わせた改修まで、エンジニアと一緒に2日で進めます。シリーズ第63弾、オープンソースをカスタマイズする回です",
+  "title_hatena": "AnythingLLM を入れたのに日本語で当たらない・作り話をする会社に、御社の文書で使える形にするところまで2日で",
+  "title_blogger": "AnythingLLM 日本語 使い方 導入 カスタマイズ 社内文書 AI RAG オープンソース OSS Ollama ローカルLLM 埋め込み 自社サーバー Docker 愛知県 名古屋 2日",
+  "tags": [
+   "AnythingLLM",
+   "社内文書AI",
+   "オープンソース",
+   "OSSカスタマイズ"
+  ],
+  "seo_title": "AnythingLLMを日本語で導入・カスタマイズ｜2日で",
+  "head_keyword": "AnythingLLM",
+  "og_stat_label": "御社の文書で、日本語で答える形に",
+  "intro": [
+   "就業規則や経費の規程、製品のマニュアルについての同じ質問が、総務や詳しい人に何度も来る会社は多いと思います。社内の文書に答えるAIを使いたいけれど、文書を社外のクラウドに出すのは避けたい。オープンソースの AnythingLLM を見つけて入れてみたものの、日本語で聞くと見当違いの抜粋が出たり、文書に無いことをもっともらしく答えたりして、社員に出せないまま止まってしまう。そんな話をよく聞きます。",
+   "第63弾は、AnythingLLM を御社のサーバーと社内の Ollama で動かし、日本語で当たる検索の設定、部署ごとのワークスペースと権限、作り話を止める日本語の指示文、御社の要件に合わせた改修まで、エンジニアと一緒に2日で進める回です。"
+  ],
+  "base_line": "土台にするのは、当社が 1.20.0 と社内の Ollama（gemma4:12b-it-qat）で実測して作った [AnythingLLM 日本語導入キット](https://kappstore.exbridge.jp/app.php?id=6022426ba813b4a0#ref=vibeblog-2days-anythingllm) です。",
+  "base_note": "架空の会社の文書9件と35問の質問集で測ると、既定の英語用の埋め込みで正しい抜粋が上位4件に入ったのは5問、内蔵の multilingual-e5-small に替えて400字・重なり20字で区切ると35問すべてでした。Ollama が止まらずに答えた33問は全問正解で、出典も正しい文書でした。導入、Ollama との文脈長の揃え方、ワークスペースの設計、利用者と権限、社外への通信の確かめ方、バックアップと復元までを手順にしてあるので、2日間は立てることではなく、御社の文書と要件に合わせることに使えます。",
+  "demo": "当社がキットを作るときに、1.20.0 を立て、架空の会社「株式会社みほん工業」の規程やマニュアルを入れて撮った画面です。管理者の設定画面には、英語のまま残る文言があります。",
+  "ai_heading": "御社の要件に合わせて直すところ",
+  "ai": [
+   "答えの当たり外れの多くは、同じ事柄について版や対象の違う文書が、同じワークスペースに入っているときに起きます。当社の実測でも、古い版の就業規則を入れたままにすると、40問のうち16問で古い数字も並べて答えました。御社の文書を見ながら、古い版を外し、正社員と契約社員、機種ごとのマニュアルなどを分けて入れます。",
+   "文書に無いことを聞かれたときは、キットの日本語の指示文で「文書に無い」と答えさせます。社員への配り方も、ブラウザで使うか、社内のページに埋め込むチャットにするか、ほかのシステムから API で呼ぶかを、御社の要件に合わせて決めます。gemma4 のような考えるモデルは、API の答えに英語の考えの過程が付くので、その扱いも手順に沿って決めます。",
+   "本体のライセンスは MIT で、改修したものを社内で使っても社外に出しても、ソースを公開する義務はありません。直した箇所は一覧にしてお渡しするので、AnythingLLM を新しい版にするときに当て直せます。"
+  ],
+  "need_ai": "",
+  "extra_faq": [],
+  "related": "シリーズを始めた理由は「[AIで業務効率化する業務システムを、エンジニアと2日(8時間)でつくる](2026-12-03-ai-gyomu-system-2days.html)」に書きました。AnythingLLM そのものの使い方は「[AnythingLLM の使い方を自社サーバーで](2026-12-03-anythingllm-nihongo-dounyu-kit.html)」にまとめています。"
+ },
+ "caps": [
+  {
+   "key": "answer",
+   "src": "/home/kojima/work/anythingllm-kit/outputs/shots/30-chat-sources.png",
+   "box": [
+    285,
+    30,
+    900,
+    300
+   ]
+  },
+  {
+   "key": "citation",
+   "src": "/home/kojima/work/anythingllm-kit/outputs/shots/34-chat-citation-snippet.png",
+   "box": [
+    330,
+    60,
+    950,
+    590
+   ]
+  },
+  {
+   "key": "workspaces",
+   "src": "/home/kojima/work/anythingllm-kit/outputs/shots/16-settings-workspaces.png",
+   "box": [
+    300,
+    30,
+    900,
+    380
+   ]
+  },
+  {
+   "key": "embedder",
+   "src": "/home/kojima/work/anythingllm-kit/outputs/shots/11-settings-embedder.png",
+   "box": [
+    300,
+    30,
+    980,
+    470
+   ]
+  }
+ ],
+ "pv": {
+  "reading": "社内の規程やマニュアルについて、同じ質問が何度も来ていませんか。社内文書に答えるAIのオープンソース、エニシングエルエルエムを、御社のサーバーと社内のオラマで動かします。日本語で当たる検索の設定、部署ごとの分け方、文書に無いことは無いと答えさせる指示まで、御社の要件に合わせて直します。エンジニアと一緒に、二日で、使える形にします。",
+  "must_hear": [
+   "質問",
+   "日本語"
+  ],
+  "telops": [
+   [
+    "社内の規程の質問、何度も来ていませんか",
+    "同じ答えを、そのたびに探している"
+   ],
+   [
+    "AnythingLLMを御社のサーバーに",
+    "社内文書に答えるAIのオープンソース"
+   ],
+   [
+    "出典つきで、日本語で答える",
+    "規程の条文まで開ける"
+   ],
+   [
+    "御社の要件に合わせて直す",
+    "部署ごとのワークスペース・権限・配り方"
+   ],
+   [
+    "日本語で当たる埋め込みに",
+    "35問すべてで正しい抜粋"
+   ],
+   [
+    "エンジニアと一緒に、2日で使える形に",
+    "日本語導入キット付き・愛知県内"
+   ]
+  ],
+  "poster_main": "社内の規程の質問、\n何度も来ていませんか",
+  "h3_a": "Cinematic shot inside the general affairs office of a small Japanese manufacturing company in the late afternoon. A tired Japanese woman in her 40s in a navy cardigan sits at a desk piled with thick binders of company rules and manuals, flipping through pages while a younger colleague stands beside her asking a question and another colleague waits behind him, warm indoor light, shallow depth of field, binders and papers softly blurred with no readable text, no logos, no captions, no subtitles, 8 seconds, slow push-in camera.",
+  "h3_b": "Cinematic shot in the same small Japanese manufacturing company office in bright morning light. A translucent jellyfish made of soft glowing light floats gently above the desk like a quiet helper as the relaxed Japanese woman in her 40s in a navy cardigan and a younger colleague look at a monitor showing a chat with short answers, the colleague nodding and smiling, clean morning daylight, shallow depth of field, screen softly blurred with no readable text, no logos, no captions, no subtitles, 8 seconds, slow orbit camera."
+ }
+}

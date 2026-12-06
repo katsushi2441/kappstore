@@ -1,0 +1,117 @@
+{
+ "id": "ai-2days-budibase-pv-40s",
+ "name": "2日シリーズ第60弾 Budibaseの日本語導入・カスタマイズ 40秒PV 縦長（ショート兼用）",
+ "width": 1080,
+ "height": 1920,
+ "narration": {
+  "reading": "申請と承認を、紙やメールの回覧で回していませんか。ローコードの業務アプリ基盤、バディベースを、御社のサーバーに置きます。台帳と、社員が日本語で使う入力の画面、承認と差し戻しのボタンまで、御社の申請の流れに合わせて作ります。エンジニアと一緒に、二日で、使える形にします。",
+  "delay": 1.0,
+  "must_hear": [
+   "承認",
+   "日本語"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-budibase-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "申請と承認、紙やメールの回覧で回していませんか",
+    "sub": "誰の承認で止まっているのかが見えない",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/budibase/caps/sp-shonin-list.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "Budibaseを御社のサーバーに",
+    "sub": "ローコードの業務アプリ基盤"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/budibase/caps/sp-shonin.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "台帳と画面を御社の項目に",
+    "sub": "社員が見る画面は日本語で"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-budibase-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "御社の要件に合わせて直す",
+    "sub": "承認・差戻し・通知の連携",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/budibase/caps/sp-kiroku.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "承認の記録が残る",
+    "sub": "差戻しの理由も一緒に"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/budibase/caps/sp-builder.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で使える形に",
+    "sub": "日本語導入キット付き・愛知県内"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "Budibaseのカスタマイズを\n2日で — 第60弾",
+   "sub": "Budibase 日本語導入キット付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-budibase",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "申請と承認、\n回覧で止まっていませんか",
+  "sub": "Budibaseのカスタマイズを2日で",
+  "badge": "2日シリーズ 第60弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-budibase-b-8s.mp4"
+ }
+}

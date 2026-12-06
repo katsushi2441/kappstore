@@ -1,0 +1,117 @@
+{
+ "id": "ai-2days-vaultwarden-pv-40s",
+ "name": "2日シリーズ第64弾 Vaultwardenの日本語導入・カスタマイズ 40秒PV 縦長（ショート兼用）",
+ "width": 1080,
+ "height": 1920,
+ "narration": {
+  "reading": "部署で使うパスワードが、エクセルやブラウザに散らばっていませんか。パスワード管理のオープンソース、ボルトウォーデンを、御社のサーバーに立てます。部署ごとの共有、今の一覧からの移行、二段階認証と退職のときの手順まで、御社の回し方に合わせて直します。エンジニアと一緒に、二日で、使える形にします。",
+  "delay": 1.0,
+  "must_hear": [
+   "パスワード",
+   "共有"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-vaultwarden-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "部署のパスワード、Excelに散らばっていませんか",
+    "sub": "人が辞めるたびに洗い出せない",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/vaultwarden/caps/sp-vault.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "Vaultwardenを御社のサーバーに",
+    "sub": "パスワード管理のオープンソース"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/vaultwarden/caps/sp-members.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "部署ごとに見える範囲を分ける",
+    "sub": "全社共通・経理部・営業部"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-vaultwarden-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "御社の要件に合わせて直す",
+    "sub": "2段階認証・退職の手順・社内規程",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/vaultwarden/caps/sp-revoked.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "日本語で探せる",
+    "sub": "メモに書いた語でも引ける"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/vaultwarden/caps/sp-search.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で使える形に",
+    "sub": "日本語導入キット付き・愛知県内"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "Vaultwardenのカスタマイズを\n2日で — 第64弾",
+   "sub": "Vaultwarden 日本語導入キット付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-vaultwarden",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "部署のパスワード、\nExcelに散らばっていませんか",
+  "sub": "Vaultwardenのカスタマイズを2日で",
+  "badge": "2日シリーズ 第64弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-vaultwarden-b-8s.mp4"
+ }
+}

@@ -1,0 +1,225 @@
+{
+ "php": {
+  "no": 69,
+  "app": "8adb859f30cb8cc5",
+  "product": "PDFMathTranslate",
+  "short": "PDFMathTranslate（英語PDFの日本語化）のカスタマイズ",
+  "src_line": "PDFMathTranslate 日本語導入・運用キット付き",
+  "base_card": [
+   "PDFMathTranslate",
+   "オープンソース＋日本語導入キット"
+  ],
+  "no_demo": true,
+  "includes": "PDFMathTranslate（オープンソース・AGPL-3.0）の導入、PDFMathTranslate 日本語導入・運用キット（手順書・テンプレート・スクリプト）、御社の要件に合わせた設定と改修、使い方と直し方のお伝え",
+  "seo_title": "PDFMathTranslate導入・カスタマイズ｜2日で御社に",
+  "seo_desc": "英語のPDFをレイアウト・数式・図表を保ったまま日本語にするオープンソース PDFMathTranslate を、御社のサーバーに入れ、文書を社外に出さない翻訳エンジンの設定、用語集と翻訳しない語、社内のブラウザから使える画面と一括翻訳まで、1日4時間×2日・税別10万円でエンジニアと一緒に進めます。愛知県内。",
+  "title": "PDFMathTranslateの導入・カスタマイズ｜英語のPDFを社外に出さずに日本語にする仕組みを、御社の要件に合わせて2日で使える形に（愛知県・税別10万円）",
+  "h1": "PDFMathTranslate を入れてみたけれど、起動しない・中国語になる・社外に出せない。御社のサーバーで日本語にするところまで、2日で",
+  "desc": "英語の論文・技術文書・海外メーカーの仕様書を、レイアウト・数式・図表を保ったまま日本語の PDF にするオープンソース PDFMathTranslate（pdf2zh）を、御社のサーバーに入れ、文書を社外に出さないローカルLLM または完全オフラインの翻訳エンジンの設定、用語集と翻訳しない語の指定、社内のブラウザから使える画面、フォルダごとの一括翻訳と品質チェックまで、御社の要件に合わせて1日4時間×2日・税別10万円で、エンジニアと一緒にバイブコーディングで進めます。土台は当社が実測して作った PDFMathTranslate 日本語導入・運用キットです。愛知県内の会社さま向け。",
+  "lead": "海外メーカーの仕様書や英語の論文を読むたびに、文章をコピーして翻訳サイトに貼り、数式や表は崩れたまま読んでいる。未公開の資料なので、クラウドの翻訳サービスにそのまま渡すのもためらわれる。PDF のレイアウトを保ったまま日本語にするオープンソース PDFMathTranslate を見つけて入れてみたものの、起動しない、訳すと中国語になる、やけに遅い、と止まってしまう。PDFMathTranslate を御社のサーバーに置き、文書を外に出さずに日本語にして、御社の使い方に合わせて直すところまで、エンジニアと一緒に2日で進めます。",
+  "pains": [
+   [
+    "英語の資料を読むのに時間がかかる",
+    "仕様書や論文の文章を1段落ずつ翻訳サイトに貼って読んでいて、数式や表、図との対応がばらばらになってしまう。"
+   ],
+   [
+    "社外の翻訳サービスに出せない",
+    "未公開の仕様書・図面・契約書・お客様の資料なので、クラウドの翻訳サービスに PDF をそのまま渡すわけにはいかない。"
+   ],
+   [
+    "入れてみたけれど動かない",
+    "PDFMathTranslate を入れてみたが、起動しない、訳すと中国語になる、1ページに1分以上かかるなどで、使える形にならないまま止まっている。"
+   ]
+  ],
+  "gets": [
+   [
+    "御社のサーバーで動く PDFMathTranslate",
+    "PDFMathTranslate（pdf2zh 1.9.11）を御社のサーバーに置きます。そのまま pip install すると依存パッケージの更新で起動しないので、当社が動作を確かめた版に固定して入れます。訳すと日本語だけの PDF と、原文と訳文を並べた対訳の PDF の2つができます。"
+   ],
+   [
+    "文書を社外に出さない翻訳エンジン",
+    "GPU のあるサーバーがあれば、社内のローカルLLM で訳します（当社の実測で、数式と表のある英語の論文15ページが179秒、1ページ11秒）。思考型のモデルは既定のままだと1ページ81秒かかるので、止める修正を当てて14秒にします。GPU が無ければ、CPU だけで動く完全オフラインの Argos Translate を使います。"
+   ],
+   [
+    "用語集と、翻訳しない語の指定",
+    "型番・製品名・社名など訳してほしくない語を除外し、御社の製品の呼び方を用語集にまとめて、訳語が文書ごとに揺れないようにします。"
+   ],
+   [
+    "社内のブラウザから使える画面と、一括翻訳",
+    "PDF をドラッグして訳せる画面を常駐させ、Basic 認証・アップロードの上限・時間切れの設定をして社内に開きます。フォルダの PDF をまとめて訳す仕組みと、日本語の文字数が0のページ（訳し漏れ）を見つける品質チェックも入れます。"
+   ],
+   [
+    "手順書と運用の仕組み",
+    "PDFMathTranslate 日本語導入・運用キット（全体像・導入・翻訳エンジン・ローカルLLM・日本語・実務の設計・社内公開・トラブルの手順書8章、棚卸し表・用語集などのテンプレート5点、一括翻訳と品質チェックのスクリプト）をお渡しします。本体を更新すると依存の固定と思考を止める修正が消えるので、その当て直しも手順にしてあります。"
+   ]
+  ],
+  "days": [
+   [
+    "1日目・4時間",
+    "御社のサーバーで、日本語に訳せるようにする",
+    "御社のサーバーに PDFMathTranslate を置き、文書を社外に出さない翻訳エンジン（ローカルLLM または Argos Translate）につなぎます。御社の実際の英語の PDF を代表的なページから訳し、数式・表・訳語の出方を一緒に確かめます。"
+   ],
+   [
+    "2日目・4時間",
+    "御社の要件に合わせて直す",
+    "1日目に訳してみて出た「ここが合わない」を、用語集・翻訳しない語・数式の判定の調整など御社の文書に合わせて直します。社内のブラウザから使える画面と一括翻訳・品質チェックを入れ、社員に案内できる状態にします。"
+   ]
+  ],
+  "need_data": "訳したい英語の PDF の見本（種類ごとに数本）、訳さずに残したい型番・製品名・社名、決めておきたい訳語、文書を社外に出してよいかどうかの区分。",
+  "need_place": "Python 3.10 以上が動く Linux のサーバー（導入後のサイズは約1.3GB）。ローカルLLM で訳すなら GPU のあるサーバー、GPU が無ければ CPU だけで動く Argos Translate を使います。社内のマシンに置きます。",
+  "faq_place": "Python 3.10 以上が動く Linux のサーバーです。PDFMathTranslate 本体はレイアウト解析のモデルなどを含めて約1.3GBになります。ローカルLLM で訳すなら GPU のあるサーバーが1台要り、当社の実測では GPU 1枚で英語の論文15ページが179秒でした。GPU が無い場合は CPU だけで動く Argos Translate を使いますが、固有名詞や専門用語の訳はローカルLLM より落ちます。閉じたネットワークで使う場合は、モデルと日本語のフォントを先に持ち込みます。サーバーを持っていない場合は、ご相談のときに置き場所から決めます。",
+  "shots_note": "当社が PDFMathTranslate 日本語導入・運用キットを作るときに、公開されている英語の学術論文（15ページ・数式と表と図つき）を、自社サーバーのローカルLLM で日本語にした実際の出力です。操作の画面ではなく、訳す前と訳した後の PDF のページです。",
+  "shots": [
+   [
+    "/home/kojima/work/vwork/articles/pdf2zh-en-page.png",
+    "訳す前の英語のページ",
+    "論文の5ページ目です。マルチヘッドアテンションの数式、3つの箇条書き、式番号(2)のついた式が、英語の本文の間に並んでいます。"
+   ],
+   [
+    "/home/kojima/work/pdfmathtranslate-kit/outputs/shot_full-05.png",
+    "日本語にした同じページ",
+    "同じ5ページ目を日本語にしたところです。数式・式番号(2)・節番号（3.2.3、3.3、3.4）・箇条書き・引用番号はそのままで、本文だけが日本語に入れ替わっています。"
+   ],
+   [
+    "/home/kojima/work/pdfmathtranslate-kit/outputs/shot_src-03.png",
+    "図のある英語のページ",
+    "モデルの構成図（Figure 1）が載った3ページ目の原文です。当社の実測では、図と表は訳した後も元の位置と画像のまま残りました。"
+   ]
+  ],
+  "faq": [
+   [
+    "PDFMathTranslate は無料ですか？ なぜ10万円かかるのですか？",
+    "PDFMathTranslate 本体はオープンソース（AGPL-3.0）で、ソフトの利用料はかかりません。ローカルLLM や Argos Translate で訳す場合は、翻訳の従量課金もありません。10万円は、御社のサーバーへの導入、翻訳エンジンの設定、用語集と社内に開く画面づくりなど御社の要件に合わせた改修を、エンジニアが8時間で行う費用です。"
+   ],
+   [
+    "AGPL-3.0 で、ソースを公開しないといけませんか？",
+    "御社のサーバーに置いて社員が使うだけなら、改修していても公開の義務はありません。改修した PDFMathTranslate を、社外の人がネットワーク越しに使える翻訳サービスとして開く場合は、改修したソースをその人たちに出す義務が出ます。訳してできた PDF には、このライセンスは及びません。"
+   ],
+   [
+    "スキャンした PDF も訳せますか？",
+    "文字の入っていない、画像だけの PDF は訳せません。先に OCR で文字を付けてから訳します。御社の PDF がどちらかは、1日目に見本で確かめます。"
+   ],
+   [
+    "2日で終わらない要件はどうなりますか？",
+    "1日目に要件を伺い、8時間で入るものから順に進めます。入りきらないものは、何にどれだけかかるかをお見積りしてからお受けします。"
+   ]
+  ]
+ },
+ "links": {
+  "label": "PDFMathTranslate（英語PDFの日本語化）",
+  "rx": "(?<![A-Za-z])pdf ?math ?translate(?![A-Za-z])|(?<![A-Za-z])pdf2zh(?![A-Za-z])",
+  "ctitle": "PDFMathTranslateのカスタマイズを2日で",
+  "ctext": "英語のPDFを社外に出さずに日本語にする仕組みを、御社のサーバーに"
+ },
+ "blog": {
+  "file": "2026-12-06-pdfmathtranslate-nihongo-customize-2days",
+  "date": "2026-12-06",
+  "title": "PDFMathTranslateの導入・カスタマイズ｜英語のPDFを社外に出さずに日本語にする仕組みを、御社の要件に合わせて2日で使える形に",
+  "title_aixsns": "英語の仕様書や論文を、社外の翻訳サービスに出せずに1段落ずつ訳していませんか。PDF のレイアウト・数式・図表を保ったまま日本語にするオープンソース PDFMathTranslate を御社のサーバーに置き、文書を外に出さない翻訳エンジン、用語集と翻訳しない語、社内のブラウザから使える画面と一括翻訳まで、エンジニアと一緒に2日で進めます。シリーズ第69弾です",
+  "title_hatena": "PDFMathTranslate を入れたのに起動しない・中国語になる・社外に出せない会社に、御社のサーバーで日本語にするところまで2日で",
+  "title_blogger": "PDFMathTranslate pdf2zh 日本語 使い方 導入 カスタマイズ PDF翻訳 英語PDF 論文 仕様書 数式 レイアウト保持 ローカルLLM Ollama オフライン 自社サーバー 愛知県 名古屋 2日",
+  "tags": [
+   "PDFMathTranslate",
+   "PDF翻訳",
+   "オープンソース",
+   "OSSカスタマイズ"
+  ],
+  "seo_title": "PDFMathTranslate導入・カスタマイズ｜2日で御社に",
+  "head_keyword": "PDFMathTranslate",
+  "og_stat_label": "英語のPDFを、社外に出さずに日本語に",
+  "intro": [
+   "海外メーカーの仕様書や英語の論文を読むとき、文章を1段落ずつ翻訳サイトに貼っていると、数式や表、図との対応がばらばらになり、読むのに時間がかかります。しかも未公開の資料だと、クラウドの翻訳サービスに PDF をそのまま渡すわけにもいきません。PDF のレイアウトを保ったまま日本語にするオープンソース PDFMathTranslate を見つけて入れてみたものの、起動しない、訳すと中国語になる、1ページに1分以上かかる、と止まってしまう。そんな話をよく聞きます。",
+   "第69弾は、PDFMathTranslate を御社のサーバーに置き、文書を社外に出さない翻訳エンジンの設定、用語集と翻訳しない語の指定、社内のブラウザから使える画面、フォルダごとの一括翻訳と品質チェックまで、エンジニアと一緒に2日で進める回です。"
+  ],
+  "base_line": "土台にするのは、当社が pdf2zh 1.9.11 で実測して作った [PDFMathTranslate 日本語導入・運用キット](https://kappstore.exbridge.jp/app.php?id=8adb859f30cb8cc5#ref=vibeblog-2days-pdfmathtranslate) です。",
+  "base_note": "当社の実測では、数式と表のある英語の論文15ページを、自社サーバーのローカルLLM で179秒（1ページ11秒）で日本語にし、数式・図表・箇条書き・節番号・式番号・引用番号が残りました。そのまま pip install すると起動しない依存の罠、-lo ja を付けないと中国語になること、思考型のモデルで1ページ81秒かかるのを14秒にする修正、社内に開くときの認証・アップロードの上限・時間切れ、一括翻訳と品質チェックのスクリプトまでを手順にしてあるので、2日間は立てることではなく、御社の文書に合わせることに使えます。",
+  "demo": "当社がキットを作るときに、公開されている英語の学術論文（15ページ）を、自社サーバーのローカルLLM で日本語にした実際の出力です。操作の画面ではなく、訳す前と訳した後の PDF のページです。",
+  "ai_heading": "御社の要件に合わせて直すところ",
+  "ai": [
+   "訳の質を御社の文書に合わせるところから始めます。型番・製品名・社名のように訳してほしくない語は正規表現で除外し、御社の製品の呼び方は用語集にまとめて、ローカルLLM への指示に差し込みます。数式が訳されてしまう、逆に本文が数式と判定されて訳されないときは、その判定の指定を御社の PDF に合わせて調整します。",
+   "使い方も御社に合わせます。コマンドを打たない部署には、PDF をドラッグして訳せるブラウザの画面を常駐させ、Basic 認証を付けて社内だけに開きます。フォルダに入れた PDF をまとめて訳し、日本語の文字数が0のページを訳し漏れとして知らせる仕組みも入れられます。",
+   "翻訳エンジンは、文書を社外に出してよいかで決めます。GPU のあるサーバーがあれば社内のローカルLLM、無ければ CPU だけで動く Argos Translate（MIT）を使います。当社の比較では、Argos は「Transformer」を「トランス」と訳すなど固有名詞が崩れやすいので、その場合は用語集で補います。本体のライセンスは AGPL-3.0 で、社内で使うだけならソースを公開する義務はありません。"
+  ],
+  "need_ai": "",
+  "extra_faq": [],
+  "related": "シリーズを始めた理由は「[AIで業務効率化する業務システムを、エンジニアと2日(8時間)でつくる](2026-12-03-ai-gyomu-system-2days.html)」に書きました。PDFMathTranslate そのものの使い方は「[PDFMathTranslate の日本語の解説](https://exbridge.jp/ai-system/pdfmathtranslate/#ref=vibeblog-2days-pdfmathtranslate)」に、当社の実測は「[PDFMathTranslate の自社構築と翻訳の実測](2026-09-04-pdf-translation-selfhosted.html)」にまとめています。"
+ },
+ "caps": [
+  {
+   "key": "en",
+   "src": "/home/kojima/work/vwork/articles/pdf2zh-en-page.png",
+   "box": [
+    100,
+    70,
+    590,
+    310
+   ]
+  },
+  {
+   "key": "ja",
+   "src": "/home/kojima/work/pdfmathtranslate-kit/outputs/shot_full-05.png",
+   "box": [
+    100,
+    70,
+    590,
+    310
+   ]
+  },
+  {
+   "key": "ja-ffn",
+   "src": "/home/kojima/work/pdfmathtranslate-kit/outputs/shot_full-05.png",
+   "box": [
+    100,
+    545,
+    590,
+    810
+   ]
+  },
+  {
+   "key": "figure",
+   "src": "/home/kojima/work/pdfmathtranslate-kit/outputs/shot_src-03.png",
+   "box": [
+    200,
+    70,
+    480,
+    470
+   ]
+  }
+ ],
+ "pv": {
+  "reading": "英語の仕様書や論文を、社外の翻訳サービスに出せずに困っていませんか。ピーディーエフ・マス・トランスレートを御社のサーバーに置いて、数式や図表を残したまま、日本語のピーディーエフにします。翻訳は社内のエーアイで行い、文書を外に出しません。用語集や一括翻訳まで、御社の使い方に合わせて直します。エンジニアと一緒に、二日で、使える形にします。",
+  "must_hear": [
+   "翻訳",
+   "日本語"
+  ],
+  "telops": [
+   [
+    "英語のPDF、社外の翻訳に出せずにいませんか",
+    "仕様書・論文・契約書"
+   ],
+   [
+    "PDFMathTranslateを御社のサーバーに",
+    "英語のPDFを日本語のPDFに"
+   ],
+   [
+    "翻訳は社内のAIで",
+    "文書を外に出さない"
+   ],
+   [
+    "御社の要件に合わせて直す",
+    "用語集・翻訳しない語・一括翻訳"
+   ],
+   [
+    "数式と図表はそのまま",
+    "式番号・引用番号も残る"
+   ],
+   [
+    "エンジニアと一緒に、2日で使える形に",
+    "日本語導入キット付き・愛知県内"
+   ]
+  ],
+  "poster_main": "英語のPDF、\n社外の翻訳に出せずにいませんか",
+  "h3_a": "Cinematic shot inside a small Japanese manufacturing company's engineering office in the late afternoon. A tired Japanese engineer in his 40s in a light gray work jacket sits at a desk with a thick printed English technical manual open beside his keyboard, switching between the paper and his monitor while copying sentences, rubbing his eyes with a puzzled look, warm indoor light, shallow depth of field, papers and screen softly blurred with no readable text, no logos, no captions, no subtitles, 8 seconds, slow push-in camera.",
+  "h3_b": "Cinematic shot in the same small Japanese engineering office in bright morning light. A translucent jellyfish made of soft glowing light floats gently above the desk like a quiet helper as the relaxed Japanese engineer in his 40s in a light gray work jacket and a younger colleague look at a large monitor showing two document pages side by side with diagrams and formulas, the colleague nodding and smiling, clean morning daylight, shallow depth of field, screens softly blurred with no readable text, no logos, no captions, no subtitles, 8 seconds, slow orbit camera."
+ }
+}
