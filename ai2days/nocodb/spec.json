@@ -171,16 +171,6 @@
    ]
   },
   {
-   "key": "upload",
-   "src": "/home/kojima/work/nocodb-kit/outputs/shots/16_upload_mapping_CSV.png",
-   "box": [
-    380,
-    125,
-    990,
-    605
-   ]
-  },
-  {
    "key": "form",
    "src": "/home/kojima/work/nocodb-kit/outputs/shots/21_public_form_filled.png",
    "box": [
@@ -188,6 +178,16 @@
     110,
     1000,
     560
+   ]
+  },
+  {
+   "key": "upload",
+   "src": "/home/kojima/work/nocodb-kit/outputs/shots/16_upload_mapping_CSV.png",
+   "box": [
+    380,
+    125,
+    990,
+    605
    ]
   }
  ],

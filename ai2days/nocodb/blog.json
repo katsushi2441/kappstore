@@ -29,5 +29,6 @@
  ],
  "need_ai": "",
  "extra_faq": [],
- "related": "シリーズを始めた理由は「[AIで業務効率化する業務システムを、エンジニアと2日(8時間)でつくる](2026-12-03-ai-gyomu-system-2days.html)」に書きました。NocoDB で Excel の台帳を移すときに踏んだ穴は「[Excelの台帳をみんなで使いたい会社へ（NocoDB）](2026-11-05-nocodb-excel-daicho-nihongo-dounyu-kit.html)」に、NocoDB そのものの使い方は「[NocoDB の日本語の解説](https://exbridge.jp/ai-system/nocodb/#ref=vibeblog-2days-nocodb)」にまとめています。"
+ "related": "シリーズを始めた理由は「[AIで業務効率化する業務システムを、エンジニアと2日(8時間)でつくる](2026-12-03-ai-gyomu-system-2days.html)」に書きました。NocoDB で Excel の台帳を移すときに踏んだ穴は「[Excelの台帳をみんなで使いたい会社へ（NocoDB）](2026-11-05-nocodb-excel-daicho-nihongo-dounyu-kit.html)」に、NocoDB そのものの使い方は「[NocoDB の日本語の解説](https://exbridge.jp/ai-system/nocodb/#ref=vibeblog-2days-nocodb)」にまとめています。",
+ "video": true
 }
