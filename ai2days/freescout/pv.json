@@ -1,0 +1,118 @@
+{
+ "id": "ai-2days-freescout-pv-40s",
+ "name": "2日シリーズ第81弾 FreeScoutの日本語導入・カスタマイズ 40秒PV 縦長（ショート兼用）",
+ "width": 1080,
+ "height": 1920,
+ "narration": {
+  "reading": "問い合わせのメール、誰が返したのか、分からなくなっていませんか。オープンソースのヘルプデスク、フリースカウトを、日本語にして、御社のサーバーに置きます。担当の割り当てと、自動返信、営業時間、署名とテンプレまで、御社の窓口に合わせて直します。エンジニアと一緒に、二日で、使える形にします。",
+  "delay": 1.0,
+  "must_hear": [
+   "ヘルプデスク",
+   "日本語"
+  ],
+  "file": "/home/kojima/work/kappstore/ai2days/freescout/narration.wav"
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-freescout-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "問い合わせメール、誰が返したか分からなくなっていませんか",
+    "sub": "二重に返す・返し忘れる",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/freescout/caps/sp-mailbox.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "FreeScoutを日本語で御社のサーバーに",
+    "sub": "support@に届くメールを、チームの会話に"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/freescout/caps/sp-assign.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "担当を決めて、二重対応を防ぐ",
+    "sub": "誰が受け持っているかが一目で"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-freescout-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "御社の窓口に合わせて直す",
+    "sub": "自動返信・営業時間・署名とテンプレ",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/freescout/caps/sp-reply.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "返信は同じ画面で",
+    "sub": "署名が入り、状態と担当も一緒に"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/freescout/caps/sp-conversation.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "エンジニアと一緒に、2日で使える形に",
+    "sub": "日本語導入キット付き・愛知県内"
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "FreeScoutのカスタマイズを\n2日で — 第81弾",
+   "sub": "FreeScout 日本語導入キット付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-freescout",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "問い合わせメール、\n誰が返したか分かりますか",
+  "sub": "FreeScoutのカスタマイズを2日で",
+  "badge": "2日シリーズ 第81弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-freescout-b-8s.mp4"
+ }
+}
