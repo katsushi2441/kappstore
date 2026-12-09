@@ -1,0 +1,26 @@
+<html><head><meta charset="utf-8"><style>
+body{margin:0;background:#1e1f24;font-family:"Noto Sans CJK JP","Noto Sans JP",sans-serif;color:#e6e6e6}
+.win{margin:28px 14px 0;background:#1a1b20;border:1px solid #3a3b42;border-radius:14px;overflow:hidden}
+.bar{height:34px;background:#2a2b31;display:flex;align-items:center;padding:0 14px;gap:7px;color:#9aa0aa;font-size:13px}
+.dot{width:11px;height:11px;border-radius:50%;display:inline-block}
+.body{padding:16px 18px 20px;font-size:15.5px;line-height:1.7}
+.q{color:#fff;font-weight:700;margin:4px 0 12px}.q:before{content:"＞ ";color:#d97757}
+.t{color:#8fd3a0;font-size:13px;margin:8px 0}.t:before{content:"AI → ";color:#d97757}
+.a{color:#d6dae2;margin:10px 0 0}.a b{color:#ffd27a}.n{color:#9aa0aa;font-size:12.5px;margin-top:16px;border-top:1px solid #33343b;padding-top:10px}
+ul{margin:6px 0 0;padding-left:1.2em}li{margin:3px 0}
+body.pc .win{width:900px;margin:40px auto 0}body.pc .body{font-size:19px;padding:22px 30px}body.pc .t{font-size:16px}body.pc .n{font-size:15px}body.pc .bar{font-size:15px}
+</style></head><body><script>if(location.search.indexOf('pc=1')>=0)document.body.className='pc'</script>
+<div class="win"><div class="bar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span>　AI に聞く（Kurage 点検につないだ Claude）</div>
+<div class="body">
+<div class="q">点検を忘れている設備はどれ？</div>
+<div class="t">kt_due（点検が要る設備を読む）</div>
+<div class="a">点検が要る設備は <b>8台</b> です。
+<ul>
+<li><b>不良あり</b>：消火器 2階 会議室（安全栓の封が切れている）、消火器 1階 倉庫東（本体の底にさび）</li>
+<li><b>期限切れ</b>：消火器 2階 給湯室前、社用車 ハイエース</li>
+<li><b>未点検</b>：消火器 工場 第1ライン</li>
+<li><b>今日が期限</b>：フォークリフト 1号車</li>
+<li><b>まもなく期限</b>：AED 1階 受付、空調機 屋上 室外機A</li>
+</ul></div>
+<div class="n">AI は読むだけです。設備の登録や、点検の記録の追加・修正はできません。</div>
+</div></div></body></html>

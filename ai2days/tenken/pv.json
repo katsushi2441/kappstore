@@ -1,0 +1,118 @@
+{
+ "id": "ai-2days-tenken-pv-40s",
+ "name": "2日シリーズ第82弾 QRコードのスマホアプリ・設備点検（Kurage 点検）40秒PV 縦長（ショート兼用）",
+ "width": 1080,
+ "height": 1920,
+ "narration": {
+  "reading": "設備の点検表、紙のまま、月末に集めていませんか。クラゲ点検は、設備に貼ったキューアールコードをスマホで撮ると、その設備の点検表が開きます。良好か、不良かを選んで、写真を付けて保存。アイフォンでもアンドロイドでも、アプリを入れずに使えます。点検を忘れている設備と、不良の付いた設備が、一覧の上に出ます。エーアイに聞けば、点検の記録を調べて答えます。この仕組みを、エンジニアと一緒に、二日で、御社に合わせます。ソースコードごと、御社に残ります。",
+  "delay": 1.0,
+  "must_hear": [
+   "点検",
+   "スマホ"
+  ],
+  "file": "/home/kojima/work/kappstore/ai2days/tenken/narration.wav"
+ },
+ "scenes": [
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-tenken-a-8s.mp4",
+   "duration": 6.5,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "紙の点検表、月末まで分からない",
+    "sub": "忘れている設備も、不良の丸も",
+    "at": 0.5
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/tenken/caps/sp-scan.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "設備のQRコードを、スマホで撮る",
+    "sub": "Kurage 点検 — QRを撮ると点検表が開く"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/tenken/caps/sp-check.png",
+   "duration": 6.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "良・不良を選んで、写真を付けて保存",
+    "sub": "iPhone・Android 両対応・アプリを入れずに"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/tenken/caps/sp-home2.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "忘れている設備が、一覧の上に",
+    "sub": "不良あり・期限切れを数で"
+   }
+  },
+  {
+   "type": "image",
+   "file": "/home/kojima/work/kappstore/ai2days/tenken/caps/sp-ai.png",
+   "duration": 4.5,
+   "zoom_from": 1.0,
+   "zoom_to": 1.04,
+   "origin": [
+    "50%",
+    "40%"
+   ],
+   "telop": {
+    "main": "AIに聞けば、記録を調べて答える",
+    "sub": "AIは読むだけ"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-tenken-b-8s.mp4",
+   "duration": 6,
+   "fit": "blur",
+   "audio_volume": 0.12,
+   "telop": {
+    "main": "エンジニアと一緒に、2日で御社に",
+    "sub": "ソースコードごと御社に残る",
+    "at": 0.3
+   }
+  },
+  {
+   "type": "endcard",
+   "duration": 6,
+   "title": "QRコードのスマホアプリを\n2日で — 第82弾",
+   "sub": "Kurage 点検のソースコード付き・愛知県内",
+   "url1": "kappstore.exbridge.jp/ai-2days-tenken",
+   "url2": "株式会社エクスブリッジ（名古屋）",
+   "image": "/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png",
+   "credit": "映像生成: MiniMax H3（セルフホスト）"
+  }
+ ],
+ "poster": {
+  "time": 7.0,
+  "main": "設備のQRコードを、\nスマホで撮る",
+  "sub": "QRコードのスマホアプリを2日で御社に — 設備点検",
+  "badge": "2日シリーズ 第82弾",
+  "file": "/home/kojima/work/kpvgen/outputs/h3_queue/h3-2d-tenken-b-8s.mp4"
+ }
+}
