@@ -18,4 +18,4 @@ echo "動画: $(echo "$P" | grep -c "ai-2days-$S-pv-40s.mp4")"
 printf '画像: '; for u in $(echo "$P" | grep -o 'src="[^"]*\.\(png\|jpg\|webp\)"' | sed 's/src="//;s/"$//' | head -8); do case $u in http*) ;; *) u="https://exbridge.jp/vibeblog/$u";; esac; curl -s -o /dev/null -w "%{http_code} " "$u"; done; echo
 cd /home/kojima/work/kappstore && git add ai2days/$S && git commit -qm "$NO $S PV公開・blog video
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" && git push -q 2>&1 | tail -1; git log -1 --format=%h
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>" && git push -q 2>&1 | tail -1; git log -1 --format=%h
