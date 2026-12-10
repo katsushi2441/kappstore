@@ -245,7 +245,9 @@ kapp_header('アプリ詳細', $logged_in, $user, $is_seller, $is_admin);
     <video src="<?php echo kapp_h($app['video_url']); ?>" controls playsinline preload="metadata"
            <?php /* 台帳の video_poster(絶対URL・製品名入りサムネ)を優先。無ければ商品画像。 */ ?>
            <?php if (!empty($app['video_poster'])): ?>poster="<?php echo kapp_h($app['video_poster']); ?>"<?php elseif (!empty($app['image'])): ?>poster="kapp_media/<?php echo kapp_h($app['image']); ?>"<?php endif; ?>
-           style="width:100%;border-radius:16px;border:1.5px solid var(--panel-line);display:block;background:#000"></video>
+           <?php /* 縦長（ショート・1080×1920）は幅いっぱいにすると画面の2倍の高さになるので、高さを画面の8割までにして中央に置く。
+                    横長は幅で決まる高さが8割より低いので、これまでどおり幅いっぱい（2026-12-11 Sculta キットの解説動画で追加）。 */ ?>
+           style="width:auto;height:auto;max-width:100%;max-height:80vh;margin:0 auto;border-radius:16px;border:1.5px solid var(--panel-line);display:block;background:#000"></video>
   </p>
 <?php elseif (!empty($app['image'])): ?>
   <p style="margin-bottom:18px">
