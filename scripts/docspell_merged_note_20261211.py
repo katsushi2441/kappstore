@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Docspell キット（7f9481c10a09b560）の商品ページの「本家へプルリクエスト提出中・本家反映前」を事実に直す（2026-12-11 ユーザー「書き換えて、zip も入れ替えて」）。
-本家 PR #3349 は 2026-12-11 05:16 JST に master へマージ（gh で確認）。正式版は v0.43.0 のまま、Nightly に入っている。
+本家 PR #3349 は 2026-12-11 05:16 JST に master へマージ（gh で確認）。正式版は v0.43.0 のまま。
+（同日 05:40 追記）マージ後の master はビルドが落ちていて（#3346 で増えた文言の ja が無い）Nightly にも入っていないため、
+「Nightly 版で使える」の1か所を消した。--fix-nightly で、その直しだけを当てる。
 直前の台帳を outputs/docspell_merged_20261211/ledger_backup_<日時>.json に控えてから、該当の文だけ書き換える。"""
 import json, subprocess, sys, os, shutil
 from datetime import datetime
@@ -22,6 +24,8 @@ R = [
  ('本家に取り込まれれば、以降のバージョンでは差し替えは不要になります',
   '日本語UIは本家に取り込まれたので、次の正式版からは差し替えは不要です'),
 ]
+if '--fix-nightly' in sys.argv:
+    R = [('：正式版が出るまでに使う3通り（本家の Nightly 版／公式イメージのまま', '：正式版が出るまでに使う2通り（公式イメージのまま')]
 for k in ('summary', 'body'):
     for old, new in R:
         if old in a.get(k, ''):
