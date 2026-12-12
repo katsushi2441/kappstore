@@ -15,6 +15,7 @@ function kapp_reviews_all() {
         '56bf3ddd46b5a457' => array($nagoya),   // 業務引き継ぎ（Kurage HR Post khrpost）
         'fe433e5061769cba' => array($nagoya),   // グループウェア（Kurage Vibe Groupware）
         'aab2d76b795ae2f3' => array($nagoya),   // Kurage AI Mail
+        '3ef73da280da2715' => array($nagoya),   // 校正・照査システム（Kurage Proofread・2026-12-12 出品）
     );
 }
 
