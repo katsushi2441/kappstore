@@ -91,6 +91,21 @@ if (!$app) {
 }
 $p = kapp_price_parts($app['price']);
 $is_free = ($p['total'] === 0);
+// 価格ごとの本数の上限（kapp_left_at_price）。いまの価格で売り切れたら、注文の受付を出さない
+$left = kapp_left_at_price($app);
+if (!$current && $left === 0) {
+    kapp_head('この価格での販売は終了しました | Kurage App Store', $app['name'] . ' の限定価格での販売は終了しました。',
+        'https://kappstore.exbridge.jp/order.php', true);
+    kapp_header('注文', $logged_in, $user, $is_seller, $is_admin);
+    echo '<main class="wrap narrow"><section><h1>この価格での販売は終了しました</h1>'
+       . '<p class="lead"><b>' . kapp_h($app['name']) . '</b></p>'
+       . '<div class="gate"><p class="price" style="text-decoration:line-through;color:var(--abyss-soft)">' . number_format($p['total']) . '円<small>税込</small></p>'
+       . '<p style="font-size:14px;margin-top:8px">この商品は、この価格では' . kapp_price_limit($app) . '本限定でした。次の価格は準備中です。ご購入をご希望の方は、お問い合わせください。</p>'
+       . '<p style="margin-top:14px"><a class="btn" href="' . kapp_h(kapp_next_price_contact_url($app)) . '" target="_blank" rel="noopener">次の価格を問い合わせる</a></p></div>'
+       . '<p style="margin-top:18px"><a href="app.php?id=' . kapp_h($app['id']) . '">アプリの説明へ戻る</a></p></section></main>';
+    kapp_footer();
+    exit;
+}
 
 /* ---- 注文登録 ----
  * 𝕏 のログインは求めない。5,500円のダウンロード商品を買うのに
@@ -172,12 +187,17 @@ kapp_header('注文', $logged_in, $user, $is_seller, $is_admin);
     try{history.replaceState({},'','order.php?order=<?php echo rawurlencode($current['id']); ?><?php echo !empty($current['token']) ? '&t=' . rawurlencode($current['token']) : ''; ?>');}catch(e){}
   </script>
   <?php endif; ?>
-  <h1><?php echo $current['status'] === 'paid' ? 'ご購入ありがとうございます' : 'ご注文を承りました'; ?></h1>
+  <h1><?php echo $current['status'] === 'paid' ? 'ご購入ありがとうございます' : ($current['status'] === 'cancelled' ? 'このご注文は取り消されました' : 'ご注文を承りました'); ?></h1>
   <p class="lead"><b><?php echo kapp_h($current['app_name']); ?></b><br>
     請求書番号 <b><?php echo kapp_h($current['invoice_no']); ?></b>
     （<?php echo kapp_h($current['billing_name']); ?> 様）</p>
 
-  <?php if ($current['status'] === 'paid'): ?>
+  <?php if ($current['status'] === 'cancelled'): ?>
+    <div class="gate">
+      <p style="font-size:14px">ご入金が確認できなかったため、このご注文は取り消しました。お支払いは不要です。ご購入をご希望の場合は、お問い合わせください。</p>
+      <p style="margin-top:14px"><a class="btn" href="<?php echo kapp_h(kapp_next_price_contact_url($app)); ?>" target="_blank" rel="noopener">問い合わせる</a></p>
+    </div>
+  <?php elseif ($current['status'] === 'paid'): ?>
     <div class="gate">
       <p class="price">ダウンロードできます</p>
       <p style="margin-top:14px">
@@ -229,7 +249,7 @@ kapp_header('注文', $logged_in, $user, $is_seller, $is_admin);
     <?php if ($logged_in): ?> · <a href="orders.php">購入履歴へ</a><?php endif; ?></p>
 </section>
 
-<?php if ($current['status'] !== 'paid' && KAPP_PAYPAL_CLIENT_ID !== ''): ?>
+<?php if ($current['status'] === 'unpaid' && KAPP_PAYPAL_CLIENT_ID !== ''): ?>
 <script src="https://www.paypal.com/sdk/js?client-id=<?php echo rawurlencode(KAPP_PAYPAL_CLIENT_ID); ?>&currency=JPY"></script>
 <script>
 (function () {
@@ -275,6 +295,7 @@ kapp_header('注文', $logged_in, $user, $is_seller, $is_admin);
       <p class="price"><?php echo number_format($p['total']); ?>円<small>税込</small></p>
       <p style="font-size:13.5px;margin-top:6px">
         本体 <?php echo number_format($p['amount']); ?>円 ＋ 消費税 <?php echo number_format($p['tax']); ?>円</p>
+      <?php if ($left !== null): ?><p class="kapp-limit">限定価格・残り<?php echo (int)$left; ?>本<small>この価格は<?php echo kapp_price_limit($app); ?>本限定です。売り切れたあとは価格が上がります。</small></p><?php endif; ?>
     <?php endif; ?>
   </div>
 

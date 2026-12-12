@@ -159,6 +159,11 @@ input[type=file]{font-size:13px;margin-top:6px}
 .tag{font-size:11px;font-weight:800;border-radius:999px;padding:2px 10px;border:1.5px solid var(--panel-line);color:var(--abyss-soft)}
 .tag.paid,.tag.free{border-color:var(--teal);color:var(--teal-deep)}
 .tag.draft{border-color:var(--gold-line);color:var(--gold)}
+/* 価格ごとの本数の上限（2026-12-12）。限定価格の残り本数と、売り切れ */
+.tag.limit{border-color:#c0392b;color:#c0392b}
+.tag.soldout{border-color:var(--panel-line);color:var(--abyss-soft);background:#f2f2f2}
+.kapp-limit{display:inline-block;margin-top:10px;padding:6px 12px;border:2px solid #c0392b;border-radius:10px;background:#fff;color:#c0392b;font-weight:800;font-size:15px}
+.kapp-limit small{display:block;font-weight:400;font-size:12px;color:var(--abyss-soft);margin-top:2px}
 table.kv{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px}
 table.kv th,table.kv td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--panel-line);vertical-align:top}
 table.kv td{overflow-wrap:anywhere}
@@ -243,7 +248,7 @@ function kapp_dashboard_badge($user, $is_admin) {
             if (kapp_seller_status($s) === 'applied') { $n++; }
         }
         foreach (kapp_all_orders() as $o) {
-            if ($o['status'] !== 'paid') { $n++; }     // 入金確認待ち
+            if ($o['status'] === 'unpaid') { $n++; }   // 入金確認待ち（取り消した注文は数えない）
         }
     }
     if (kapp_seller_can_complete($user)) { $n++; }      // 自分の詳細登録が未了
@@ -261,7 +266,7 @@ function kapp_subnav($current, $user, $is_seller, $is_admin) {
 
     if ($is_admin) {
         $waiting = 0;
-        foreach (kapp_all_orders() as $o) { if ($o['status'] !== 'paid') { $waiting++; } }
+        foreach (kapp_all_orders() as $o) { if ($o['status'] === 'unpaid') { $waiting++; } }
         $items[] = array('admin.php', '注文管理', $waiting);
 
         $applied = 0;

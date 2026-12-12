@@ -30,6 +30,7 @@ foreach (kapp_sellers() as $s) { $sellers[kapp_norm_user($s['x'])] = $s; }
 /* ---- 構造化データ ----
  * 商品一覧(ItemList)とよくある質問(FAQPage)を出す。検索結果での見え方に効く。 */
 $item_list = array();
+$all_orders = kapp_orders_all();   // 価格ごとの本数の上限（kapp_left_at_price）を数えるため1回だけ読む
 foreach ($all as $i => $app) {
     $p = kapp_price_parts($app['price']);
     $item_list[] = array(
@@ -44,7 +45,7 @@ foreach ($all as $i => $app) {
                 '@type'         => 'Offer',
                 'price'         => (string)$p['total'],
                 'priceCurrency' => 'JPY',
-                'availability'  => 'https://schema.org/InStock',
+                'availability'  => kapp_left_at_price($app, $all_orders) === 0 ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock',
             ),
         ),
     );
@@ -280,6 +281,9 @@ kapp_header('業務システムと導入キットのお店', $logged_in, $user, 
             <span class="yen">無料</span><span class="tag free">FREE</span>
           <?php else: ?>
             <span class="yen"><?php echo number_format($p['total']); ?>円<small>税込</small></span>
+            <?php $left = kapp_left_at_price($app, $all_orders); ?>
+            <?php if ($left === 0): ?><span class="tag soldout">この価格は終了</span>
+            <?php elseif ($left !== null): ?><span class="tag limit">限定価格・残り<?php echo (int)$left; ?>本</span><?php endif; ?>
           <?php endif; ?>
           <?php if (!empty($app['demo_url'])): ?><span class="tag">デモあり</span><?php endif; ?>
         </div>

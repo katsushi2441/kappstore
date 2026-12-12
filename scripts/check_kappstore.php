@@ -65,6 +65,8 @@ $app = array(
     'demo_url' => 'https://demo.example.com/', 'price' => 3000,
     'file' => 'stored.zip', 'filename' => 'mitsumori.zip', 'filesize' => 20480,
     'image' => '', 'status' => 'published', 'created_at' => time(),
+    // 注文の流れを何度も試すので、価格ごとの本数の上限（既定1本）はこの商品だけ広げる。上限そのものは末尾で見る
+    'price_limit' => 100,
 );
 kapp_save_app($app);
 
@@ -195,6 +197,31 @@ check('IDだけで引ける（本人でなくても）', kapp_find_order_any($ci
 // 宛先が無ければ送らない（誤送信しない）
 check('宛先なしでは送信しない', kapp_send_paid_mail(array('email' => '')), false);
 check('不正な宛先では送信しない', kapp_send_paid_mail(array('email' => 'not-an-email')), false);
+
+/* ---- 価格ごとの本数の上限（2026-12-12「今の限定価格で各1個づつ」）---- */
+$lim = $app; $lim['id'] = 'app0003'; $lim['name'] = '限定価格の商品'; $lim['price'] = 5000; unset($lim['price_limit']);
+kapp_save_app($lim);
+$lim = kapp_find_app('app0003');
+check('上限の対象になる', kapp_limit_applies($lim), true);
+check('無料は対象外', kapp_left_at_price(kapp_find_app('app0002')), null);
+check('最初は残り1本', kapp_left_at_price($lim), 1);
+$spam = kapp_create_order('', $lim, 'spam', '', 'bank', 'x@example.test', '', 'no-japanese');
+check('いたずら判定は数えない', kapp_left_at_price($lim), 1);
+$e1 = kapp_create_order('', $lim, '株式会社エー', '', 'bank', 'a@example.test');
+check('1本目は注文できる', $e1[0], true);
+check('注文が入ると残り0本（入金前でも）', kapp_left_at_price($lim), 0);
+$e2 = kapp_create_order('', $lim, '株式会社ビー', '', 'bank', 'b@example.test');
+check('2本目はこの価格では注文できない', $e2[0], false);
+check('取り消せる（未入金）', kapp_admin_cancel_order($e1[1])[0], true);
+check('取り消すと枠が戻る', kapp_left_at_price($lim), 1);
+check('取り消した注文は入金にできない', kapp_admin_mark_paid($e1[1], '')[0], false);
+check('取り消した注文は PayPal でも払えない', kapp_mark_paid('', $e1[1], 'PAYPAL-X', kapp_find_order_any($e1[1])['token'])[0], false);
+$e3 = kapp_create_order('', $lim, '株式会社シー', '', 'bank', 'c@example.test');
+kapp_admin_mark_paid($e3[1], '');
+check('入金済みは取り消せない', kapp_admin_cancel_order($e3[1])[0], false);
+check('売れたあとは残り0本', kapp_left_at_price($lim), 0);
+$lim['price'] = 10000; kapp_save_app($lim);
+check('価格を上げると新しい価格で残り1本', kapp_left_at_price(kapp_find_app('app0003')), 1);
 
 /* 後片付け */
 foreach (array('sellers.json', 'apps.json', 'orders.json') as $f) { @unlink($tmp . '/' . $f); }

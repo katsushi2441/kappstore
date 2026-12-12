@@ -15,8 +15,10 @@ header('X-Robots-Tag: noindex');  // 検索結果にJSONを出さない(発見�
 
 $base = 'https://kappstore.exbridge.jp/';
 $products = array();
+$all_orders = kapp_orders_all();
 foreach (kapp_apps_published() as $app) {
     $p = kapp_price_parts(isset($app['price']) ? $app['price'] : 0);
+    $left = kapp_left_at_price($app, $all_orders);   // 価格ごとの本数の上限（2026-12-12）
     $products[] = array(
         'id'          => $app['id'],
         'name'        => $app['name'],
@@ -31,7 +33,9 @@ foreach (kapp_apps_published() as $app) {
         'price_note'  => !empty($app['dev']) ? ($p['amount'] > 0 ? $app['dev'] . '・本体' . number_format($p['amount']) . '円（税別）・お申し込みはお問い合わせから'
                                                                   : $app['dev'] . '・価格は要お問い合わせ（導入のご相談を受付中）')
                                              : '税込(本体' . number_format($p['amount']) . '円+消費税)',
-        'status'      => !empty($app['dev']) ? 'in_development' : 'available',
+        'status'      => !empty($app['dev']) ? 'in_development' : ($left === 0 ? 'sold_out_at_this_price' : 'available'),
+        // この価格で残り何本か（null は本数の上限の対象外）。売り切れたら価格が上がる
+        'remaining_at_this_price' => $left,
         'demo_url'    => !empty($app['demo_url']) ? $app['demo_url'] : null,
         'guide_url'   => !empty($app['guide_url']) ? $app['guide_url'] : null,  // 自作派向けの開発手順書(Brain)
         'license'     => !empty($app['dev']) ? null : 'MIT',

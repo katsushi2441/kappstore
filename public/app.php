@@ -30,6 +30,8 @@ if (!$app || (isset($app['status']) && $app['status'] !== 'published'
 }
 
 $p = kapp_price_parts($app['price']);
+// 価格ごとの本数の上限（kapp_left_at_price・2026-12-12）。null は対象外、0 はこの価格で売り切れ
+$left = kapp_left_at_price($app);
 // 分野（kapp_categories.php）。パンくず・「同じ分野の商品」に使う
 require_once __DIR__ . '/kapp_categories.php';
 $app_cats = kapp_categories_of($app['id']);
@@ -63,7 +65,7 @@ $product_ld = array(
         '@type'         => 'Offer',
         'price'         => (string)$p_head['total'],
         'priceCurrency' => 'JPY',
-        'availability'  => 'https://schema.org/InStock',
+        'availability'  => $left === 0 ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock',
         'url'           => $canonical,
         'seller'        => array('@type' => 'Organization', 'name' => 'Kurage App Store'),
     ),
@@ -269,9 +271,16 @@ kapp_header('アプリ詳細', $logged_in, $user, $is_seller, $is_admin);
     <?php elseif ($p['total'] === 0): ?>
       <p class="price">無料<small><?php echo $external ? '公式サイトで配布' : 'ダウンロードいただけます'; ?></small></p>
     <?php else: ?>
-      <p class="price"><?php echo number_format($p['total']); ?>円<small>税込</small></p>
+      <p class="price"<?php if ($left === 0 && !$owned): ?> style="text-decoration:line-through;color:var(--abyss-soft)"<?php endif; ?>><?php echo number_format($p['total']); ?>円<small>税込</small></p>
       <p style="font-size:13.5px;margin-top:6px">
         本体 <?php echo number_format($p['amount']); ?>円 ＋ 消費税 <?php echo number_format($p['tax']); ?>円</p>
+      <?php if ($left !== null && !$owned): ?>
+        <?php if ($left > 0): ?>
+      <p class="kapp-limit">限定価格・残り<?php echo (int)$left; ?>本<small>この価格は<?php echo kapp_price_limit($app); ?>本限定です。売り切れたあとは価格が上がります。</small></p>
+        <?php else: ?>
+      <p class="kapp-limit" style="border-color:var(--panel-line);color:var(--abyss)">この価格での販売は終了しました<small>この価格は<?php echo kapp_price_limit($app); ?>本限定でした。次の価格は準備中です。ご購入をご希望の方はお問い合わせください。</small></p>
+        <?php endif; ?>
+      <?php endif; ?>
       <p style="font-size:12.5px;color:var(--abyss-soft);margin-top:8px">価格はデジタルコンテンツ（ソフトウェア一式：ソースコード・同梱データ・手順書）の商品代金です。ソフトウェアは<?php echo kapp_h(!empty($app['license']) ? $app['license'] : 'MIT'); ?>ライセンスなので、ライセンス料・使用料ではありません。</p>
       <p style="font-size:13px;margin-top:10px;padding:10px 12px;background:#fff;border:1.5px dashed var(--gold-line);border-radius:10px">🎁 <b>キャンペーン（期限未定）</b>：<a href="https://exbridge.jp/ai-it-komon.html#price">AI-IT顧問契約</a>（愛知県内・月16時間）の期間中に構築できる商品は、商品代金なしで当社が構築します。</p>
     <?php endif; ?>
@@ -297,6 +306,8 @@ kapp_header('アプリ詳細', $logged_in, $user, $is_seller, $is_admin);
         <a class="btn" href="<?php echo kapp_h($app['demo_url']); ?>" target="_blank" rel="noopener">公式サイトで入手する</a>
       <?php elseif ($p['total'] === 0): ?>
         <a class="btn" href="<?php echo $order_qs($app['id']); ?>">無料で受け取る</a>
+      <?php elseif ($left === 0): ?>
+        <a class="btn" href="<?php echo kapp_h(kapp_next_price_contact_url($app)); ?>" target="_blank" rel="noopener">次の価格を問い合わせる</a>
       <?php else: ?>
         <a class="btn" href="<?php echo $order_qs($app['id']); ?>">購入する</a>
       <?php endif; ?>

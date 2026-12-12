@@ -43,6 +43,15 @@ if ($is_admin && isset($_POST['unmark_paid'])) {
     }
 }
 
+/* ---- 入金されない注文の取り消し（その価格の枠が戻る・2026-12-12） ---- */
+if ($is_admin && isset($_POST['cancel_order'])) {
+    if (kapp_csrf_ok($csrf)) {
+        $res = kapp_admin_cancel_order((string)$_POST['cancel_order']);
+        if (empty($res[0])) { $error = isset($res[1]) ? $res[1] : ''; }
+        else { $notice = isset($res[1]) ? $res[1] : ''; }
+    }
+}
+
 /* ---- 案内メールの再送 ---- */
 if ($is_admin && isset($_POST['resend'])) {
     if (kapp_csrf_ok($csrf)) {
@@ -57,7 +66,7 @@ if ($is_admin && isset($_POST['resend'])) {
 
 $orders = $is_admin ? kapp_all_orders() : array();
 $unpaid = array();
-foreach ($orders as $o) { if ($o['status'] !== 'paid') { $unpaid[] = $o; } }
+foreach ($orders as $o) { if ($o['status'] === 'unpaid') { $unpaid[] = $o; } }
 
 kapp_head('注文管理 | Kurage App Store', '全注文の一覧と入金確認。',
     'https://kappstore.exbridge.jp/admin.php', true);
@@ -75,6 +84,7 @@ if ($logged_in) { kapp_subnav('admin.php', $user, $is_seller, $is_admin); }
 <?php else: ?>
   <p class="lead">
     <b>銀行振込は、ここで入金を確認するまでダウンロードできません。</b>
+    商品は、いまの価格で<?php echo (int)KAPP_PRICE_LIMIT; ?>本まで注文を受けます（注文が入った時点で数えます）。入金されない注文を「取り消す」と、その価格の枠が戻ります。
     入金を記録すると、ご注文時のメールアドレスへダウンロード案内を送ります。
   </p>
 
@@ -104,6 +114,12 @@ if ($logged_in) { kapp_subnav('admin.php', $user, $is_seller, $is_admin); }
         <button type="submit" name="mark_paid" value="<?php echo kapp_h($o['id']); ?>"
                 class="btn" style="padding:7px 16px;font-size:12.5px">入金を確認</button>
       </form>
+      <form method="post" style="margin:0"
+            onsubmit="return confirm('この注文を取り消します。この価格の枠が1本戻り、ほかの方が注文できるようになります。よろしいですか。')">
+        <input type="hidden" name="csrf" value="<?php echo kapp_h($csrf); ?>">
+        <button type="submit" name="cancel_order" value="<?php echo kapp_h($o['id']); ?>"
+                class="btn ghost" style="padding:7px 14px;font-size:12.5px">取り消す（枠を戻す）</button>
+      </form>
     </div>
     <?php endforeach; ?>
   </div>
@@ -132,7 +148,7 @@ if ($logged_in) { kapp_subnav('admin.php', $user, $is_seller, $is_admin); }
           <?php if (!empty($o['paid_note'])): ?><br>メモ: <?php echo kapp_h($o['paid_note']); ?><?php endif; ?>
         </span>
       </div>
-      <span class="tag <?php echo $paid ? 'paid' : ''; ?>"><?php echo $paid ? '入金済' : '未入金'; ?></span>
+      <span class="tag <?php echo $paid ? 'paid' : ''; ?>"><?php echo $paid ? '入金済' : ($o['status'] === 'cancelled' ? '取消' : '未入金'); ?></span>
       <?php if ($paid && !empty($o['email'])): ?>
       <form method="post" style="margin:0">
         <input type="hidden" name="csrf" value="<?php echo kapp_h($csrf); ?>">

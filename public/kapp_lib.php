@@ -542,6 +542,64 @@ function kapp_has_paid($user, $app_id) {
     return false;
 }
 
+// ---------------- 価格ごとの販売本数の上限（2026-12-12 ユーザー指示） ----------------
+// 「今の限定価格で各1個ずつダウンロード可能にしたい。売れたら高くしていく」。
+// 商品ごとに、いまの税別価格で入った注文の数を数え、上限（既定1本・台帳の price_limit で商品ごとに変えられる）に
+// 達したら、その価格では注文を受けない。価格を上げれば、新しい価格でまた上限まで売れる。
+//   - 数えるのは注文が入った時点（入金を待たない）。振込を待つ間に2人目が同じ価格で注文できないようにする
+//   - いたずら判定（spam）と取り消した注文（cancelled）は数えない。入金されない注文は admin.php で取り消せば枠が戻る
+//   - 無料・開発中・配布ファイルを持たない（公式サイトで配布する）掲載は対象外
+if (!defined('KAPP_PRICE_LIMIT')) { define('KAPP_PRICE_LIMIT', 1); }
+
+/** この商品が本数の上限の対象か */
+function kapp_limit_applies($app) {
+    return empty($app['dev']) && !empty($app['file']) && (int)(isset($app['price']) ? $app['price'] : 0) > 0;
+}
+
+/** いまの価格での上限の本数 */
+function kapp_price_limit($app) {
+    return (isset($app['price_limit']) && (int)$app['price_limit'] > 0) ? (int)$app['price_limit'] : (int)KAPP_PRICE_LIMIT;
+}
+
+/** いまの価格で入った注文の数（いたずら判定・取り消しを除く）。$orders を渡せば台帳を読み直さない */
+function kapp_sold_at_price($app, $orders = null) {
+    if ($orders === null) { $orders = kapp_orders_all(); }
+    $n = 0;
+    foreach ($orders as $o) {
+        if ($o['app_id'] !== $app['id'] || !empty($o['spam'])) { continue; }
+        if (isset($o['status']) && $o['status'] === 'cancelled') { continue; }
+        if ((int)$o['amount'] === (int)$app['price']) { $n++; }
+    }
+    return $n;
+}
+
+/** いまの価格で、あと何本売れるか。対象外の商品は null */
+function kapp_left_at_price($app, $orders = null) {
+    if (!kapp_limit_applies($app)) { return null; }
+    return max(0, kapp_price_limit($app) - kapp_sold_at_price($app, $orders));
+}
+
+/** 次の価格を問い合わせる先 */
+function kapp_next_price_contact_url($app) {
+    return 'https://exbridge.jp/contact.php#ref=kappstore-nextprice-' . rawurlencode($app['id']);
+}
+
+/** 入金されないままの注文を取り消し、その価格の枠を戻す（入金済みは取り消さない） */
+function kapp_admin_cancel_order($order_id) {
+    return kapp_ledger_update(KAPP_ORDERS, 'orders', function (&$data) use ($order_id) {
+        foreach ($data['orders'] as $i => $order) {
+            if ($order['id'] === $order_id) {
+                if ($order['status'] === 'paid') { return array(false, '入金済みの注文は取り消せません。先に入金の記録を取り消してください'); }
+                if ($order['status'] === 'cancelled') { return array(false, 'すでに取り消してあります'); }
+                $data['orders'][$i]['status'] = 'cancelled';
+                $data['orders'][$i]['cancelled_at'] = time();
+                return array(true, $order['invoice_no'] . ' を取り消しました。この価格の枠が1本戻りました');
+            }
+        }
+        return array(false, '注文が見つかりません');
+    });
+}
+
 function kapp_create_order($user, $app, $billing, $contact, $method, $email = '', $agent = '', $spam = '') {
     $price = kapp_price_parts(isset($app['price']) ? $app['price'] : 0);
     // 紹介した代理店と、そのときの率を注文に控える。あとから率を変えても
@@ -558,6 +616,11 @@ function kapp_create_order($user, $app, $billing, $contact, $method, $email = ''
     return kapp_ledger_update(KAPP_ORDERS, 'orders',
         function (&$data) use ($user, $app, $billing, $contact, $method, $email, $price,
                                $agent_key, $agent_rate, $agent_type, $agent_ref, $token, $spam) {
+            // 本数の上限は、台帳の鍵を持ったまま数える（同時に2人が注文しても1本を超えない）
+            $left = kapp_left_at_price($app, $data['orders']);
+            if ($left !== null && $left <= 0) {
+                return array(false, 'この価格での販売は終了しました（' . kapp_price_limit($app) . '本限定）。次の価格はお問い合わせください。');
+            }
             $data['seq'] = (int)$data['seq'] + 1;
             $order = array(
                 'id'           => kapp_random_hex(8),
@@ -684,6 +747,7 @@ function kapp_admin_mark_paid($order_id, $note = '') {
         foreach ($data['orders'] as $i => $order) {
             if ($order['id'] === $order_id) {
                 if ($order['status'] === 'paid') { return array(false, 'すでに入金済みです'); }
+                if ($order['status'] === 'cancelled') { return array(false, '取り消した注文です。入金があった場合は、新しく注文を作ってください'); }
                 $data['orders'][$i]['status'] = 'paid';
                 $data['orders'][$i]['paid_at'] = time();
                 $data['orders'][$i]['paid_by'] = 'admin';
@@ -726,6 +790,7 @@ function kapp_mark_paid($user, $order_id, $paypal_id, $token = '') {
             $by_token = ($token !== '' && isset($order['token']) && is_string($order['token'])
                          && $order['token'] !== '' && hash_equals($order['token'], $token));
             if ($order['id'] === $order_id && ($by_user || $by_token)) {
+                if ($order['status'] === 'cancelled') { return array(false, 'このご注文は取り消されています。お手数ですが、お問い合わせください'); }
                 $data['orders'][$i]['status'] = 'paid';
                 $data['orders'][$i]['paid_at'] = time();
                 $data['orders'][$i]['paypal_order_id'] = $paypal_id;

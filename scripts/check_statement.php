@@ -50,7 +50,7 @@ function pdf_has($pdf, $text) {
 /* ---- 元になる売上を作る ---- */
 $app = array(
     'id' => 'app0001', 'seller' => 'demo_maker', 'name' => '在庫管理プロトタイプ',
-    'summary' => 'テスト', 'body' => '', 'demo_url' => '', 'price' => 100000,
+    'summary' => 'テスト', 'body' => '', 'demo_url' => '', 'price' => 100000, 'price_limit' => 100,  // 同じ商品を何本も売る試験なので本数の上限を広げる
     'file' => 'x.zip', 'filename' => 'x.zip', 'filesize' => 100, 'image' => '',
     'status' => 'published', 'created_at' => time(),
 );

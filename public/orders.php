@@ -35,7 +35,7 @@ if ($logged_in) { kapp_subnav('orders.php', $user, $is_seller, $is_admin); }
           <?php echo (int)$order['total'] === 0 ? '無料' : number_format((int)$order['total']) . '円（税込）'; ?>
         </span>
       </div>
-      <span class="tag <?php echo $paid ? 'paid' : ''; ?>"><?php echo $paid ? '購入済' : '未入金'; ?></span>
+      <span class="tag <?php echo $paid ? 'paid' : ''; ?>"><?php echo $paid ? '購入済' : ($order['status'] === 'cancelled' ? '取消' : '未入金'); ?></span>
       <?php if ($paid): ?>
         <a class="chip" href="download.php?id=<?php echo kapp_h($order['app_id']); ?>">ダウンロード</a>
       <?php else: ?>
