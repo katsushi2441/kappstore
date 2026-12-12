@@ -32,6 +32,10 @@ if (!$app || (isset($app['status']) && $app['status'] !== 'published'
 $p = kapp_price_parts($app['price']);
 // 価格ごとの本数の上限（kapp_left_at_price・2026-12-12）。null は対象外、0 はこの価格で売り切れ
 $left = kapp_left_at_price($app);
+// 導入先からいただいた評価（kapp_reviews.php・2026-12-12）。いただいた評価だけを載せる
+require_once __DIR__ . '/kapp_reviews.php';
+$reviews = kapp_reviews_of($app['id']);
+$review_sum = kapp_review_summary($app['id']);
 // 分野（kapp_categories.php）。パンくず・「同じ分野の商品」に使う
 require_once __DIR__ . '/kapp_categories.php';
 $app_cats = kapp_categories_of($app['id']);
@@ -72,6 +76,19 @@ $product_ld = array(
 );
 // 商品データから正確なFAQを組む（可視のFAQ節と一致させる＝ガイドライン準拠）。
 if ($dev) { unset($product_ld['offers']); }   // 価格は未定。偽の価格を構造化データに書かない
+// 導入先の評価（画面に出している評価と同じものだけ。kapp_reviews.php）
+if ($review_sum) {
+    $product_ld['aggregateRating'] = array('@type' => 'AggregateRating', 'ratingValue' => (string)$review_sum['avg'],
+        'reviewCount' => $review_sum['count'], 'bestRating' => '5', 'worstRating' => '1');
+    $product_ld['review'] = array();
+    foreach ($reviews as $rv) {
+        $one = array('@type' => 'Review',
+            'reviewRating' => array('@type' => 'Rating', 'ratingValue' => (string)(int)$rv['rating'], 'bestRating' => '5', 'worstRating' => '1'),
+            'author' => array('@type' => 'Organization', 'name' => $rv['by']));
+        if (!empty($rv['comment'])) { $one['reviewBody'] = $rv['comment']; }
+        $product_ld['review'][] = $one;
+    }
+}
 $faq_items = array();
 // 「◯◯システム 買い切り」で探す人に届ける問い（2026-11-18 ユーザー指示）。題名の軸はオンプレミスのまま、FAQ の先頭と見出しで拾う
 require_once __DIR__ . '/kapp_kaikiri.php';
@@ -260,6 +277,16 @@ kapp_header('アプリ詳細', $logged_in, $user, $is_seller, $is_admin);
 
   <?php $external = empty($app['file']); /* 配布ファイルを持たない=公式サイト(LP)で配布する掲載 */ ?>
   <div class="gate">
+    <?php if ($review_sum): ?>
+    <div class="kapp-review">
+      <span class="stars" aria-label="5段階中<?php echo kapp_h($review_sum['avg']); ?>"><?php echo kapp_stars(round($review_sum['avg'])); ?></span>
+      <b><?php echo number_format($review_sum['avg'], 1); ?></b>
+      <span>導入先の評価</span>
+      <?php foreach ($reviews as $rv): ?>
+      <small><?php echo kapp_h($rv['by']); ?>（<?php echo kapp_h($rv['note']); ?>）<?php if (!empty($rv['comment'])): ?>：「<?php echo kapp_h($rv['comment']); ?>」<?php endif; ?></small>
+      <?php endforeach; ?>
+    </div>
+    <?php endif; ?>
     <?php if ($dev): ?>
       <p class="price"><?php echo kapp_h($app['dev']); ?><small>導入のご相談を受付中</small></p>
       <?php if ($p['amount'] > 0): /* 開発中でも価格を決めてある商品（2026-10-23 ktrackloop）。購入ボタンは出さず相談で受ける */ ?>

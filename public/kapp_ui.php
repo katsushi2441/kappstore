@@ -161,6 +161,12 @@ input[type=file]{font-size:13px;margin-top:6px}
 .tag.draft{border-color:var(--gold-line);color:var(--gold)}
 /* 価格ごとの本数の上限（2026-12-12）。限定価格の残り本数と、売り切れ */
 .tag.limit{border-color:#c0392b;color:#c0392b}
+/* 導入先の評価（kapp_reviews.php・2026-12-12） */
+.tag.review{border-color:#e0a800;color:#8a6500}
+.kapp-review{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin-bottom:12px;padding:8px 12px;background:#fff;border:1.5px solid #e0a800;border-radius:10px}
+.kapp-review .stars{color:#e0a800;font-size:20px;letter-spacing:1px}
+.kapp-review b{font-size:17px}
+.kapp-review small{flex-basis:100%;font-size:12px;color:var(--abyss-soft)}
 .tag.soldout{border-color:var(--panel-line);color:var(--abyss-soft);background:#f2f2f2}
 .kapp-limit{display:inline-block;margin-top:10px;padding:6px 12px;border:2px solid #c0392b;border-radius:10px;background:#fff;color:#c0392b;font-weight:800;font-size:15px}
 .kapp-limit small{display:block;font-weight:400;font-size:12px;color:var(--abyss-soft);margin-top:2px}

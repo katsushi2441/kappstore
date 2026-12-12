@@ -31,6 +31,7 @@ foreach (kapp_sellers() as $s) { $sellers[kapp_norm_user($s['x'])] = $s; }
  * 商品一覧(ItemList)とよくある質問(FAQPage)を出す。検索結果での見え方に効く。 */
 $item_list = array();
 $all_orders = kapp_orders_all();   // 価格ごとの本数の上限（kapp_left_at_price）を数えるため1回だけ読む
+require_once __DIR__ . '/kapp_reviews.php';   // 導入先の評価（一覧のカードに星を出す）
 foreach ($all as $i => $app) {
     $p = kapp_price_parts($app['price']);
     $item_list[] = array(
@@ -286,6 +287,7 @@ kapp_header('業務システムと導入キットのお店', $logged_in, $user, 
             <?php elseif ($left !== null): ?><span class="tag limit">限定価格・残り<?php echo (int)$left; ?>本</span><?php endif; ?>
           <?php endif; ?>
           <?php if (!empty($app['demo_url'])): ?><span class="tag">デモあり</span><?php endif; ?>
+          <?php $rsum = kapp_review_summary($app['id']); if ($rsum): ?><span class="tag review" title="導入先の評価（名古屋の企業）"><?php echo kapp_stars(round($rsum['avg'])); ?> 導入先の評価</span><?php endif; ?>
         </div>
         <p style="font-size:11.5px;color:var(--abyss-soft)">
           販売：<?php
