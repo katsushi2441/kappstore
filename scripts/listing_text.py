@@ -4,7 +4,7 @@
 使い方:
   python3 scripts/listing_text.py get <outdir> <id> [<id> ...]
       台帳 apps.json を <outdir>/apps.json.before に退避し、
-      各 id の summary と body を <outdir>/<id>.summary.txt / <id>.body.md に書き出す。
+      各 id の summary・body・seo_desc を <outdir>/<id>.summary.txt / <id>.body.md / <id>.seo.txt に書き出す。
   python3 scripts/listing_text.py put <outdir> <id> [<id> ...] [--go]
       <outdir> の summary/body を台帳に入れる。--go が無ければ差分の字数だけ出す。
       送る直前に台帳を読み直し、before と同じことを確かめてから apps.json.new → 名前の付け替え。
@@ -58,6 +58,7 @@ def main():
             a = apps[i]
             open(os.path.join(outdir, i + ".summary.txt"), "w", encoding="utf-8").write(a.get("summary", ""))
             open(os.path.join(outdir, i + ".body.md"), "w", encoding="utf-8").write(a.get("body", ""))
+            open(os.path.join(outdir, i + ".seo.txt"), "w", encoding="utf-8").write(a.get("seo_desc", ""))
             print(i, a.get("name"), "summary", len(a.get("summary", "")), "body", len(a.get("body", "")))
         return
     before = open(os.path.join(outdir, "apps.json.before"), "rb").read()
@@ -70,6 +71,13 @@ def main():
         b = open(os.path.join(outdir, i + ".body.md"), encoding="utf-8").read()
         print(i, a.get("name"), "summary", len(a.get("summary", "")), "→", len(s), "body", len(a.get("body", "")), "→", len(b))
         a["summary"], a["body"] = s, b
+        sp = os.path.join(outdir, i + ".seo.txt")   # 検索結果の説明文（seo_desc）。get で書き出したときだけ
+        if os.path.exists(sp):
+            sd = open(sp, encoding="utf-8").read().strip()
+            if sd != a.get("seo_desc", ""):
+                print("   seo_desc", len(a.get("seo_desc", "")), "→", len(sd))
+            if sd or "seo_desc" in a:
+                a["seo_desc"] = sd
         # 記事の URL は /vibeblog/ が正本（github.io は出さない）
         du = a.get("demo_url", "")
         if du.startswith("https://katsushi2441.github.io/vwork/articles/"):
