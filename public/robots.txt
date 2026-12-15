@@ -1,6 +1,8 @@
+# 注文画面（/order.php）は * では止めない（2026-12-15）。止めると Google が noindex を読めず、
+# 商品ページのボタンのリンクだけで注文画面の URL を検索結果に出していた（「◯◯ 通販」などで表示・クリック）。
+# 注文画面は <meta name="robots" content="noindex, follow"> を出しているので、読ませて検索結果から外させる。
 User-agent: *
 Allow: /
-Disallow: /order.php
 Disallow: /orders.php
 Disallow: /register.php
 Disallow: /download.php
