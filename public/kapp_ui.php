@@ -307,8 +307,20 @@ function kapp_exb_about() {
     return '<section class="exb-about" style="max-width:1080px;margin:32px auto 0;padding:18px 16px 8px;border-top:1px solid #d6dde3;font-size:13.5px;line-height:1.75;color:#33414d;background:transparent;box-sizing:border-box;text-align:left"><h2 style="font-size:15px;line-height:1.5;margin:0 0 6px;color:#1f2d38;font-weight:700">エクスブリッジについて</h2><p style="margin:0 0 8px">このページは、名古屋のシステム開発会社・株式会社エクスブリッジが運営しています。AIを使って中小企業の業務システムを作り、保守契約・月額のシステム利用料・要件定義なしで使える買い切りの業務システムを <a href="https://kappstore.exbridge.jp/#ref=exb-about-kappstore">Kurage App Store</a> で販売しています。</p><dl style="display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:0 0 8px"><dt style="font-weight:700">会社名</dt><dd style="margin:0">株式会社エクスブリッジ（EXBRIDGE, Inc.）</dd><dt style="font-weight:700">所在地</dt><dd style="margin:0">愛知県名古屋市瑞穂区内浜町34-9 305</dd><dt style="font-weight:700">設立</dt><dd style="margin:0">2004年4月</dd><dt style="font-weight:700">資本金</dt><dd style="margin:0">1億250万円</dd><dt style="font-weight:700">代表取締役</dt><dd style="margin:0">小嶋 篤</dd><dt style="font-weight:700">法人番号</dt><dd style="margin:0">4180001056508</dd><dt style="font-weight:700">事業</dt><dd style="margin:0">AIを使った業務システムの開発、Kurage App Store の運営、AI-IT顧問</dd></dl><p style="margin:0"><a href="https://exbridge.jp/profile.html#ref=exb-about-kappstore">会社概要</a>　<a href="https://exbridge.jp/vibeblog/2026-11-03-exbridge-yameta-3tsu-hoshu-getsugaku-youken.html#ref=exb-about-kappstore">エクスブリッジがやめた3つ</a>　<a href="https://exbridge.jp/ai-it-komon.html#ref=exb-about-kappstore">AI-IT顧問</a>　<a href="https://exbridge.jp/contact.php#ref=exb-about-kappstore">お問い合わせ</a></p></section>';
 }
 
+/** おすすめ書籍（2026-12-16 ユーザー指示「kappstoreにも同じようにおすすめ書籍を載せて」。vibeblog・exdirect.net/guide/ と同じ本）。 */
+function kapp_book_pick() {
+    return '<section class="kb-book" aria-label="おすすめ書籍"><span class="kb-k">おすすめ書籍</span><a class="kb-a" href="https://www.exdirect.net/mind/ai-kiban#ref=kappstore-book">'
+         . '<img src="https://www.exdirect.net/mind/pub/ai-kiban/cover.jpg" width="960" height="1536" alt="電子書籍『AIシステム基盤の作り方』の表紙" loading="lazy">'
+         . '<span class="kb-b"><b>AIシステム基盤の作り方</b><span class="kb-p">AIが受注・メール・会計などの業務システムを直接操作できる土台の作り方を、当社の実例で書いた電子書籍です。このお店の業務システムも、この作り方で作っています。</span><span class="kb-l">本のページを見る →</span></span></a></section>'
+         . '<style>.kb-book{max-width:1080px;margin:32px auto 0;padding:0 16px;box-sizing:border-box;text-align:left}.kb-k{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;color:#0a8f85;margin:0 2px 8px}'
+         . '.kb-a{display:flex;gap:16px;align-items:flex-start;max-width:620px;padding:14px 16px;background:#fff;border:1px solid #d6dde3;border-radius:14px;text-decoration:none;color:#1f2d38}'
+         . '.kb-a img{width:96px;height:auto;flex:none;border:1px solid #e2e8f0;border-radius:4px;box-shadow:0 3px 10px rgba(15,23,42,.15);background:#fff}'
+         . '.kb-b{display:flex;flex-direction:column;gap:5px;min-width:0}.kb-b b{font-size:16px;line-height:1.45}.kb-p{font-size:13px;line-height:1.75;color:#33414d}.kb-l{font-size:13.5px;font-weight:700;color:#b35c00}.kb-a:hover b{color:#b35c00}'
+         . '@media(max-width:600px){.kb-a{gap:12px;padding:12px}.kb-a img{width:72px}}</style>';
+}
+
 function kapp_footer() {
-    echo kapp_exb_about() . '<footer class="site"><div class="wrap">'
+    echo kapp_book_pick() . kapp_exb_about() . '<footer class="site"><div class="wrap">'
        . 'Kurage App Store — <a href="https://exbridge.jp/">株式会社エクスブリッジ</a>（<a href="https://exbridge.jp/leaflet.html#ref=kappstore-leaflet">会社案内</a>）<br>'
        . '<a href="https://kurage.exbridge.jp/terms.html">利用規約</a> · '
        . '<a href="https://kurage.exbridge.jp/tokusho.php">特定商取引法に基づく表記</a> · '
