@@ -94,7 +94,7 @@ $is_free = ($p['total'] === 0);
 // 価格ごとの本数の上限（kapp_left_at_price）。いまの価格で売り切れたら、注文の受付を出さない
 $left = kapp_left_at_price($app);
 if (!$current && $left === 0) {
-    kapp_head('この価格での販売は終了しました | Kurage App Store', $app['name'] . ' の限定価格での販売は終了しました。',
+    kapp_head('この価格での販売は終了しました | Kurage App Store', $app['name'] . ' の先行応援価格での販売は終了しました。',
         'https://kappstore.exbridge.jp/order.php', true);
     kapp_header('注文', $logged_in, $user, $is_seller, $is_admin);
     echo '<main class="wrap narrow"><section><h1>この価格での販売は終了しました</h1>'
@@ -295,7 +295,7 @@ kapp_header('注文', $logged_in, $user, $is_seller, $is_admin);
       <p class="price"><?php echo number_format($p['total']); ?>円<small>税込</small></p>
       <p style="font-size:13.5px;margin-top:6px">
         本体 <?php echo number_format($p['amount']); ?>円 ＋ 消費税 <?php echo number_format($p['tax']); ?>円</p>
-      <?php if ($left !== null): ?><p class="kapp-limit">限定価格・残り<?php echo (int)$left; ?>本<small>この価格は<?php echo kapp_price_limit($app); ?>本限定です。売り切れたあとは価格が上がります。</small></p><?php endif; ?>
+      <?php if ($left !== null): ?><p class="kapp-limit">先行応援価格・残り<?php echo (int)$left; ?>本<small>この価格は<?php echo kapp_price_limit($app); ?>本限定です。売り切れたあとは価格が上がります。</small></p><?php endif; ?>
     <?php endif; ?>
   </div>
 

@@ -303,7 +303,7 @@ kapp_header('アプリ詳細', $logged_in, $user, $is_seller, $is_admin);
         本体 <?php echo number_format($p['amount']); ?>円 ＋ 消費税 <?php echo number_format($p['tax']); ?>円</p>
       <?php if ($left !== null && !$owned): ?>
         <?php if ($left > 0): ?>
-      <p class="kapp-limit">限定価格・残り<?php echo (int)$left; ?>本<small>この価格は<?php echo kapp_price_limit($app); ?>本限定です。売り切れたあとは価格が上がります。</small></p>
+      <p class="kapp-limit">先行応援価格・残り<?php echo (int)$left; ?>本<small>この価格は<?php echo kapp_price_limit($app); ?>本限定です。売り切れたあとは価格が上がります。</small></p>
         <?php else: ?>
       <p class="kapp-limit" style="border-color:var(--panel-line);color:var(--abyss)">この価格での販売は終了しました<small>この価格は<?php echo kapp_price_limit($app); ?>本限定でした。次の価格は準備中です。ご購入をご希望の方はお問い合わせください。</small></p>
         <?php endif; ?>

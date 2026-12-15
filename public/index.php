@@ -284,7 +284,7 @@ kapp_header('業務システムと導入キットのお店', $logged_in, $user, 
             <span class="yen"><?php echo number_format($p['total']); ?>円<small>税込</small></span>
             <?php $left = kapp_left_at_price($app, $all_orders); ?>
             <?php if ($left === 0): ?><span class="tag soldout">この価格は終了</span>
-            <?php elseif ($left !== null): ?><span class="tag limit">限定価格・残り<?php echo (int)$left; ?>本</span><?php endif; ?>
+            <?php elseif ($left !== null): ?><span class="tag limit">先行応援価格・残り<?php echo (int)$left; ?>本</span><?php endif; ?>
           <?php endif; ?>
           <?php if (!empty($app['demo_url'])): ?><span class="tag">デモあり</span><?php endif; ?>
           <?php $rsum = kapp_review_summary($app['id']); if ($rsum): ?><span class="tag review" title="導入先の評価（名古屋の企業）"><?php echo kapp_stars(round($rsum['avg'])); ?> 導入先の評価</span><?php endif; ?>
