@@ -66,7 +66,9 @@ for f in FILES + ["config.php"]:
         r = subprocess.run(["php", "-l", str(KHELP / f)], capture_output=True, text=True)
         if r.returncode != 0:
             sys.exit(f"php -l で止める: {f}\n{r.stdout}{r.stderr}")
-extra = [p for p in ["ogp.png"] if (KHELP / p).exists()]
+# OGP は自社の保守サービスのもの（製品の repo には入れない）
+OGP = Path("/home/kojima/work/khelp-sales/ogp/helpdesk.png")
+extra = ["ogp.png"]
 print("置くもの:", ", ".join(FILES + ["config.php"] + extra))
 print("触らないもの: data/（台帳）")
 if not a.go:
@@ -78,7 +80,7 @@ for d in (REMOTE, REMOTE + "/inc"):
     try: f.mkd(d)
     except ftplib.error_perm: pass
 for name in FILES + ["config.php"] + extra:
-    with open(KHELP / name, "rb") as fp:
+    with open(OGP if name == "ogp.png" else KHELP / name, "rb") as fp:
         f.storbinary(f"STOR {REMOTE}/{name}.new", fp)
     f.rename(f"{REMOTE}/{name}.new", f"{REMOTE}/{name}")
     print("up:", name)
