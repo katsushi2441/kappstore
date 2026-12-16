@@ -79,6 +79,8 @@ $current = isset($_GET['order'])
     ? kapp_order_for_view($logged_in, $user, (string)$_GET['order'], $token) : null;
 if ($current) { $app_id = $current['app_id']; }
 $app = kapp_find_app($app_id);
+// サービスの掲載は、ここで注文を作らず専用のページで受ける（2026-12-17 X-Direct Kurage 保守サービス）。302（301 は使わない）
+if ($app && !$current && !empty($app['service_url'])) { header('Location: ' . $app['service_url'], true, 302); exit; }
 if (!$app) {
     http_response_code(404);
     kapp_head('見つかりません | Kurage App Store', 'アプリが見つかりません。',

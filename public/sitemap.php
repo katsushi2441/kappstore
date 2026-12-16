@@ -6,7 +6,7 @@ header('Content-Type: application/xml; charset=utf-8');
 $base = 'https://kappstore.exbridge.jp/';
 echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
 echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
-$fixed = array(array('', '1.0', 'daily'), array('sellers.php', '0.5', 'weekly'));
+$fixed = array(array('', '1.0', 'daily'), array('sellers.php', '0.5', 'weekly'), array('helpdesk/', '0.8', 'weekly'));  // helpdesk/ = X-Direct Kurage 保守サービス（2026-12-17）
 foreach ($fixed as $f) {
     echo "  <url><loc>" . htmlspecialchars($base . $f[0], ENT_QUOTES, 'UTF-8') . "</loc>"
        . "<changefreq>{$f[2]}</changefreq><priority>{$f[1]}</priority></url>\n";

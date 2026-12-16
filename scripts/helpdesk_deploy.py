@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""X-Direct Kurage 保守サービス（https://kappstore.exbridge.jp/helpdesk/）を置く。
+
+中身は製品 Kurage Help（/home/kojima/work/khelp/helpdesk/）。ここでは kappstore 用の設定
+（config.php）を作り、FTP で置く。サーバーの data/（台帳 SQLite）には触らない。
+
+  /usr/bin/python3 scripts/helpdesk_deploy.py          # 設定を作って確かめるだけ
+  /usr/bin/python3 scripts/helpdesk_deploy.py --go     # 置く
+
+- 管理画面のパスワードは /memo/・/cal/・/mind/admin と同じ（kmemo の本番設定の控えにあるハッシュを写す。画面には出さない）。
+- カード決済は exdirect.net の Kurage Mind と同じ Stripe（本番の exdirect/kv_config.php の $KV_STRIPE を、サーバー上で読む）。
+- 振込先は kappstore の注文画面（public/order.php）と同じ口座。
+"""
+import argparse, ftplib, os, re, subprocess, sys
+from pathlib import Path
+
+KHELP = Path("/home/kojima/work/khelp/helpdesk")
+HASH_SRC = Path("/home/kojima/work/kmemo/outputs/prod_backup_20261116/kmemo_config.php")
+REMOTE = "/web/kappstore_exbridge_jp/helpdesk"
+FILES = ["index.php", "order.php", "done.php", "my.php", "admin.php", "inc/lib.php", "inc/ui.php", "inc/.htaccess", ".htaccess"]
+
+ap = argparse.ArgumentParser(); ap.add_argument("--go", action="store_true"); a = ap.parse_args()
+
+m = re.search(r"\$2y\$\d\d\$[./A-Za-z0-9]{53}", HASH_SRC.read_text())
+if not m:
+    sys.exit("管理画面のパスワードのハッシュが見つからない")
+
+config = """<?php
+// kappstore.exbridge.jp/helpdesk/ の設定（scripts/helpdesk_deploy.py が作る。手で直さない）
+define('KHELP_SITE', 'https://kappstore.exbridge.jp');
+define('KHELP_BASE', '/helpdesk');
+define('KHELP_SERVICE_NAME', 'X-Direct Kurage 保守サービス');
+define('KHELP_OPERATOR', '株式会社エクスブリッジ');
+define('KHELP_HOURS_PER_TICKET', 10);
+define('KHELP_TICKET_PRICE', 100000);
+define('KHELP_UNIT_MIN', 60);
+define('KHELP_ADMIN_HASH', '%(hash)s');
+define('KHELP_ADMIN_EMAILS', 'info@exbridge.jp');
+define('KHELP_MAIL_FROM', 'info@exbridge.jp');
+define('KHELP_KV_CONFIG', dirname(__DIR__, 2) . '/exbridge_jp/exdirect/kv_config.php');
+define('KHELP_BANK', [
+    ['金融機関', '三井住友銀行 上前津支店'],
+    ['口座', '普通 7312531'],
+    ['口座名義', 'カ）エクスブリッジ（株式会社エクスブリッジ）'],
+]);
+define('KHELP_LEGAL_URL', 'https://kurage.exbridge.jp/tokusho.php');
+define('KHELP_TERMS_URL', 'https://kurage.exbridge.jp/terms.html');
+define('KHELP_LOGO', 'https://kappstore.exbridge.jp/assets/kurage-face-192.webp');
+define('KHELP_OG_IMAGE', 'https://kappstore.exbridge.jp/helpdesk/ogp.png');
+define('KHELP_NAV', [['Kurage App Store', 'https://kappstore.exbridge.jp/#ref=helpdesk'], ['お問い合わせ', 'https://exbridge.jp/contact.php#ref=helpdesk']]);
+define('KHELP_FOOTER_HTML', '<p>X-Direct Kurage 保守サービス — 運営 <a href="https://exbridge.jp/profile.html#ref=helpdesk">株式会社エクスブリッジ</a>（名古屋市瑞穂区）</p>');
+define('KHELP_EXTRA_HEAD', "<script>(function(){var s=document.createElement('script');s.src='https://kappstore.exbridge.jp/simpletrack.php?url='+encodeURIComponent(location.href)+'&ref='+encodeURIComponent(document.referrer);document.head.appendChild(s)})();</script>");
+""" % {"hash": m.group(0)}
+cfg = KHELP / "config.php"
+cfg.write_text(config); cfg.chmod(0o600)
+
+for f in FILES + ["config.php"]:
+    if f.endswith(".php"):
+        r = subprocess.run(["php", "-l", str(KHELP / f)], capture_output=True, text=True)
+        if r.returncode != 0:
+            sys.exit(f"php -l で止める: {f}\n{r.stdout}{r.stderr}")
+extra = [p for p in ["ogp.png"] if (KHELP / p).exists()]
+print("置くもの:", ", ".join(FILES + ["config.php"] + extra))
+print("触らないもの: data/（台帳）")
+if not a.go:
+    print("--go が無いので置いていない"); sys.exit(0)
+
+f = ftplib.FTP(); f.encoding = "utf-8"
+f.connect(os.environ["FTP_HOST"], 21, timeout=60); f.login(os.environ["FTP_USER"], os.environ["FTP_PASS"])
+for d in (REMOTE, REMOTE + "/inc"):
+    try: f.mkd(d)
+    except ftplib.error_perm: pass
+for name in FILES + ["config.php"] + extra:
+    with open(KHELP / name, "rb") as fp:
+        f.storbinary(f"STOR {REMOTE}/{name}.new", fp)
+    f.rename(f"{REMOTE}/{name}.new", f"{REMOTE}/{name}")
+    print("up:", name)
+f.quit()
+print("published: https://kappstore.exbridge.jp/helpdesk/")

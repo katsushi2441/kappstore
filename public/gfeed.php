@@ -12,6 +12,7 @@ echo '<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel>' . "\
 echo '<title>Kurage App Store</title><link>' . $base . '</link><description>株式会社エクスブリッジの業務システム（オンプレミス・ソースコード付き）</description>' . "\n";
 foreach (kapp_apps_published() as $app) {
     if (!empty($app['dev']) || empty($app['image'])) { continue; }
+    if (!empty($app['service_url'])) { continue; }   // サービス（保守など）は Google ショッピングに載せない（物・デジタル商品だけ）
     $p = kapp_price_parts($app['price']);
     if ($p['total'] <= 0) { continue; }
     $left = kapp_left_at_price($app);

@@ -147,6 +147,15 @@ if ($dev) {
         '現在開発中です。導入を検討している自治体・会社・事務所からのご相談を受け付けており、ご要望に合わせて開発の順番と仕様を決めます。'
         . '問い合わせ先: ' . $contact_url);
 }
+// 2026-12-17 サービスの掲載（X-Direct Kurage 保守サービス）。購入は service_url（/helpdesk/ など）で受ける。
+// ソフトウェアの定型FAQ（ライセンス・買い切り・保守契約は不要・導入支援）は当てはまらないので、台帳の faq だけにする
+$service = !$dev && !empty($app['service_url']);
+if ($service) {
+    $faq_items = array();
+    if (!empty($app['faq']) && is_array($app['faq'])) {
+        foreach ($app['faq'] as $qa) { if (is_array($qa) && count($qa) === 2) { $faq_items[] = $qa; } }
+    }
+}
 $faq_ld = array('@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => array());
 foreach ($faq_items as $qa) {
     $faq_ld['mainEntity'][] = array(
@@ -275,7 +284,7 @@ kapp_header('アプリ詳細', $logged_in, $user, $is_seller, $is_admin);
   </p>
 <?php endif; ?>
 
-  <?php $external = empty($app['file']); /* 配布ファイルを持たない=公式サイト(LP)で配布する掲載 */ ?>
+  <?php $external = empty($app['file']) && !$service; /* 配布ファイルを持たない=公式サイト(LP)で配布する掲載（サービスは除く） */ ?>
   <div class="gate">
     <?php if ($review_sum): ?>
     <div class="kapp-review">
@@ -308,14 +317,18 @@ kapp_header('アプリ詳細', $logged_in, $user, $is_seller, $is_admin);
       <p class="kapp-limit" style="border-color:var(--panel-line);color:var(--abyss)">この価格での販売は終了しました<small>この価格は<?php echo kapp_price_limit($app); ?>本限定でした。次の価格は準備中です。ご購入をご希望の方はお問い合わせください。</small></p>
         <?php endif; ?>
       <?php endif; ?>
+      <?php if (!$service): ?>
       <p style="font-size:12.5px;color:var(--abyss-soft);margin-top:8px">価格はデジタルコンテンツ（ソフトウェア一式：ソースコード・同梱データ・手順書）の商品代金です。ソフトウェアは<?php echo kapp_h(!empty($app['license']) ? $app['license'] : 'MIT'); ?>ライセンスなので、ライセンス料・使用料ではありません。</p>
       <p style="font-size:13px;margin-top:10px;padding:10px 12px;background:#fff;border:1.5px dashed var(--gold-line);border-radius:10px">🎁 <b>キャンペーン（期限未定）</b>：<a href="https://exbridge.jp/ai-it-komon.html#price">AI-IT顧問契約</a>（愛知県内・月16時間）の期間中に構築できる商品は、商品代金なしで当社が構築します。</p>
+      <?php endif; ?>
     <?php endif; ?>
+    <?php if (!$service): ?>
     <?php /* 2026-10-31 ユーザー指示: 税別10万円以上の購入には5時間以内の導入支援・カスタマイズをリモートで付ける。全商品ページに目立つように（対象商品は「この商品は対象です」） */ ?>
     <p style="font-size:14px;margin-top:12px;padding:12px 14px;background:#e9f6ee;border:2px solid #2f8f5b;border-radius:10px;line-height:1.7">🤝 <b>税別10万円以上のご購入には、5時間以内の導入支援・カスタマイズサポート（リモート）が付きます。</b><?php if (!$dev && $p['amount'] >= 100000): ?> <b style="color:#1f6b42">この商品は対象です。</b><?php endif; ?>
       御社サーバーへの設置・初期設定・自社の業務に合わせた小さな変更を、当社のエンジニアが画面を共有しながら一緒に進めます。<b>導入が不安な方は、購入前にご相談ください。</b>
       <a href="https://exbridge.jp/contact.php#ref=kappstore-support-<?php echo kapp_h($app['id']); ?>" style="font-weight:800;white-space:nowrap">事前に相談する →</a></p>
     <p style="font-size:13px;margin-top:10px;padding:10px 12px;background:#f1f7fb;border:1.5px solid #bcd4e6;border-radius:10px">🛠 <b>5時間を超える導入支援・カスタマイズは顧問契約で</b>：<a href="https://exbridge.jp/ai-it-komon.html#ref=kappstore-komon-<?php echo kapp_h($app['id']); ?>">AI-IT顧問</a>か<a href="https://exbridge.jp/ai-sns-komon.html#ref=kappstore-komon-<?php echo kapp_h($app['id']); ?>">AI-SNS顧問</a>（月16時間）の契約中は、この商品の御社サーバーへの設置・設定、自社仕様への変更、運用後の手直しを当社が顧問の時間の中で行います。</p>
+    <?php endif; ?>
 
     <p style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
       <?php if ($dev): ?>
@@ -327,7 +340,9 @@ kapp_header('アプリ詳細', $logged_in, $user, $is_seller, $is_admin);
         <a class="btn ghost" href="<?php echo kapp_h($app['demo_url']); ?>" target="_blank" rel="noopener">
           デモを触ってみる</a>
       <?php endif; ?>
-      <?php if ($owned): ?>
+      <?php if ($service): ?>
+        <a class="btn" href="<?php echo kapp_h($app['service_url']); ?>">申し込む</a>
+      <?php elseif ($owned): ?>
         <a class="btn" href="download.php?id=<?php echo kapp_h($app['id']); ?>">ダウンロード</a>
       <?php elseif ($external && !empty($app['demo_url'])): ?>
         <a class="btn" href="<?php echo kapp_h($app['demo_url']); ?>" target="_blank" rel="noopener">公式サイトで入手する</a>
@@ -341,6 +356,8 @@ kapp_header('アプリ詳細', $logged_in, $user, $is_seller, $is_admin);
     </p>
     <?php if ($dev): ?>
       <p class="hint">お問い合わせは無料です。開発中のため、仕様や時期はご相談のうえで決めます。</p>
+    <?php elseif ($service): ?>
+      <p class="hint">お申し込み・お支払い（クレジットカード・銀行振込）と、ご購入後の残り時間の確認は、専用のページで承ります。</p>
     <?php elseif ($owned): ?>
       <p class="hint">ご購入済みです。何度でもダウンロードいただけます。</p>
     <?php elseif ($external): ?>
@@ -351,7 +368,7 @@ kapp_header('アプリ詳細', $logged_in, $user, $is_seller, $is_admin);
 
     <?php /* 買ったあと自社仕様に変えるのが普通の使い方なので、買う場所の隣に置く。
              入手方法の表にも同じ導線があるが、そこは購入ボタンより1,000px以上下で読まれない。 */ ?>
-    <?php if (!$external && !$owned && !$dev): ?>
+    <?php if (!$external && !$owned && !$dev && !$service): ?>
     <div class="vibe-customize-cta">
       <p class="vcc-h">このまま使うか、自社仕様に変えるか</p>
       <p class="vcc-b">ソースコード同梱のMITライセンスなので、購入後はご自身で改変できます。
@@ -423,7 +440,7 @@ kapp_header('アプリ詳細', $logged_in, $user, $is_seller, $is_admin);
 
     <?php /* 買う人だけでなく、売りたい人・紹介したい人にも「この商品を扱える」と知ってもらう（2026-09-29）。
              App Store の商品の販売手数料は10%（reseller.html の条件どおり）。無料の商品は手数料が出ないので出さない。 */ ?>
-    <?php if (!$external && !$owned && $p['total'] > 0): ?>
+    <?php if (!$external && !$owned && !$service && $p['total'] > 0): ?>
     <div class="partner-cta">
       <p class="pc-h">この商品を、紹介・販売しませんか</p>
       <p class="pc-b">お客様を紹介するだけの「取次」でも、ご自身で提案して売る「販売代理」でもかまいません。
@@ -477,7 +494,7 @@ kapp_header('アプリ詳細', $logged_in, $user, $is_seller, $is_admin);
 <?php endif; ?>
   </div>
 
-<?php if (!$external && $p['total'] > 0): /* 入手方法の3択（手順書があれば3つ・なければ2つ） */
+<?php if (!$external && !$service && $p['total'] > 0): /* 入手方法の3択（手順書があれば3つ・なければ2つ） */
   $has_guide = !empty($app['guide_url']); $opt = 1; ?>
   <div class="card plain">
     <h2><?php echo kapp_h($short); ?>の入手方法（<?php echo $has_guide ? '4' : '3'; ?>つ）</h2>
