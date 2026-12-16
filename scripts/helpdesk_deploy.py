@@ -7,7 +7,7 @@
   /usr/bin/python3 scripts/helpdesk_deploy.py          # 設定を作って確かめるだけ
   /usr/bin/python3 scripts/helpdesk_deploy.py --go     # 置く
 
-- 管理画面のパスワードは /memo/・/cal/・/mind/admin と同じ（kmemo の本番設定の控えにあるハッシュを写す。画面には出さない）。
+- 管理画面のパスワードは /memo/ と同じ（本番の kmemo_config.php からその都度ハッシュを写す。画面には出さない）。
 - カード決済は exdirect.net の Kurage Mind と同じ Stripe（本番の exdirect/kv_config.php の $KV_STRIPE を、サーバー上で読む）。
 - 振込先は kappstore の注文画面（public/order.php）と同じ口座。
 """
@@ -15,7 +15,8 @@ import argparse, ftplib, os, re, subprocess, sys
 from pathlib import Path
 
 KHELP = Path("/home/kojima/work/khelp/helpdesk")
-HASH_SRC = Path("/home/kojima/work/kmemo/outputs/prod_backup_20261116/kmemo_config.php")
+# 管理画面のパスワードは /memo/ と同じ。本番の kmemo_config.php からその都度ハッシュを写す（控えは古くなる）
+HASH_SRC = "/web/exbridge_jp/memo/kmemo_config.php"
 REMOTE = "/web/kappstore_exbridge_jp/helpdesk"
 FILES = ["index.php", "order.php", "done.php", "my.php", "admin.php", "api.php", "inc/lib.php", "inc/ui.php", "inc/.htaccess", ".htaccess"]
 
@@ -27,7 +28,11 @@ ap = argparse.ArgumentParser(); ap.add_argument("--go", action="store_true"); a 
 tok = os.environ.get("KHELP_API_TOKEN", "")
 if not re.fullmatch(r"[0-9a-f]{48}", tok):
     sys.exit("aixec/.env の KHELP_API_TOKEN が無い（vibe から時間を足す入口の合言葉）")
-m = re.search(r"\$2y\$\d\d\$[./A-Za-z0-9]{53}", HASH_SRC.read_text())
+import io as _io
+_f = ftplib.FTP(); _f.encoding = "utf-8"
+_f.connect(os.environ["FTP_HOST"], 21, timeout=60); _f.login(os.environ["FTP_USER"], os.environ["FTP_PASS"])
+_b = _io.BytesIO(); _f.retrbinary("RETR " + HASH_SRC, _b.write); _f.quit()
+m = re.search(r"\$2y\$\d\d\$[./A-Za-z0-9]{53}", _b.getvalue().decode("utf-8", "replace"))
 if not m:
     sys.exit("管理画面のパスワードのハッシュが見つからない")
 
