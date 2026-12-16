@@ -17,10 +17,16 @@ from pathlib import Path
 KHELP = Path("/home/kojima/work/khelp/helpdesk")
 HASH_SRC = Path("/home/kojima/work/kmemo/outputs/prod_backup_20261116/kmemo_config.php")
 REMOTE = "/web/kappstore_exbridge_jp/helpdesk"
-FILES = ["index.php", "order.php", "done.php", "my.php", "admin.php", "inc/lib.php", "inc/ui.php", "inc/.htaccess", ".htaccess"]
+FILES = ["index.php", "order.php", "done.php", "my.php", "admin.php", "api.php", "inc/lib.php", "inc/ui.php", "inc/.htaccess", ".htaccess"]
 
+for line in open("/home/kojima/work/aixec/.env", encoding="utf-8"):
+    if "=" in line and not line.startswith("#"):
+        k, v = line.rstrip("\n").split("=", 1); os.environ.setdefault(k, v.strip().strip('"').strip("'"))
 ap = argparse.ArgumentParser(); ap.add_argument("--go", action="store_true"); a = ap.parse_args()
 
+tok = os.environ.get("KHELP_API_TOKEN", "")
+if not re.fullmatch(r"[0-9a-f]{48}", tok):
+    sys.exit("aixec/.env の KHELP_API_TOKEN が無い（vibe から時間を足す入口の合言葉）")
 m = re.search(r"\$2y\$\d\d\$[./A-Za-z0-9]{53}", HASH_SRC.read_text())
 if not m:
     sys.exit("管理画面のパスワードのハッシュが見つからない")
@@ -36,6 +42,7 @@ define('KHELP_TICKET_PRICE', 100000);
 define('KHELP_UNIT_MIN', 60);
 define('KHELP_ADMIN_HASH', '%(hash)s');
 define('KHELP_ADMIN_EMAILS', 'info@exbridge.jp');
+define('KHELP_API_TOKEN', '%(tok)s');   // vibe（kurage.exbridge.jp）の保守の注文から時間を足す入口
 define('KHELP_MAIL_FROM', 'info@exbridge.jp');
 define('KHELP_KV_CONFIG', dirname(__DIR__, 2) . '/exbridge_jp/exdirect/kv_config.php');
 define('KHELP_BANK', [
@@ -50,7 +57,7 @@ define('KHELP_OG_IMAGE', 'https://kappstore.exbridge.jp/helpdesk/ogp.png');
 define('KHELP_NAV', [['Kurage App Store', 'https://kappstore.exbridge.jp/#ref=helpdesk'], ['お問い合わせ', 'https://exbridge.jp/contact.php#ref=helpdesk']]);
 define('KHELP_FOOTER_HTML', '<p>X-Direct Kurage 保守サービス — 運営 <a href="https://exbridge.jp/profile.html#ref=helpdesk">株式会社エクスブリッジ</a>（名古屋市瑞穂区）</p>');
 define('KHELP_EXTRA_HEAD', "<script>(function(){var s=document.createElement('script');s.src='https://kappstore.exbridge.jp/simpletrack.php?url='+encodeURIComponent(location.href)+'&ref='+encodeURIComponent(document.referrer);document.head.appendChild(s)})();</script>");
-""" % {"hash": m.group(0)}
+""" % {"hash": m.group(0), "tok": tok}
 cfg = KHELP / "config.php"
 cfg.write_text(config); cfg.chmod(0o600)
 
