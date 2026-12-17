@@ -211,6 +211,27 @@ kapp_header('注文', $logged_in, $user, $is_seller, $is_admin);
     <p style="margin-bottom:18px">
       <a class="btn ghost" href="?invoice=<?php echo kapp_h($current['id']); ?><?php echo !empty($current['token']) ? '&amp;t=' . rawurlencode($current['token']) : ''; ?>">請求書PDFをダウンロード</a></p>
     <?php endif; ?>
+    <?php if ((int)$current['total'] > 0 && empty($current['spam']) && !empty($current['email'])
+              && time() - (int)(isset($current['paid_at']) ? $current['paid_at'] : $current['created_at']) < 14 * 86400):
+      /* Google カスタマー レビューのアンケートの申し込み（2026-12-18・Merchant Center 10419229）。
+         有料で購入済みの注文の画面だけ・支払いから14日以内。同じ注文番号で何回出しても Google 側で1件になる。
+         ダウンロード商品なので、お届け予定日は支払いの日 */ ?>
+    <script src="https://apis.google.com/js/platform.js?onload=renderOptIn" async defer></script>
+    <script>
+      window.___gcfg = {lang: 'ja'};
+      window.renderOptIn = function () {
+        window.gapi.load('surveyoptin', function () {
+          window.gapi.surveyoptin.render({
+            merchant_id: 10419229,
+            order_id: <?php echo json_encode((string)$current['invoice_no']); ?>,
+            email: <?php echo json_encode((string)$current['email']); ?>,
+            delivery_country: 'JP',
+            estimated_delivery_date: <?php echo json_encode(date('Y-m-d', (int)(isset($current['paid_at']) ? $current['paid_at'] : $current['created_at']))); ?>
+          });
+        });
+      };
+    </script>
+    <?php endif; ?>
     <div class="card">
       <h2>設置のしかた</h2>
       <p style="font-size:14px">ダウンロードした一式を、そのまま
