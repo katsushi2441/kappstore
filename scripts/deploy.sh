@@ -35,7 +35,7 @@ upload /home/kojima/work/kurage_web/auth_common.php auth_common.php
 upload public/config.php config.php
 
 # --- 画面 ---
-for f in index.php app.php order.php orders.php download.php register.php sellers.php admin.php payout.php statement.php dashboard.php sales.php sitemap.php gfeed.php llms.php catalog.php simpletrack.php simpletrack_dashboard.php; do
+for f in kapp_books.php index.php app.php order.php orders.php download.php register.php sellers.php admin.php payout.php statement.php dashboard.php sales.php sitemap.php gfeed.php llms.php catalog.php simpletrack.php simpletrack_dashboard.php; do
   upload "public/$f" "$f"
 done
 

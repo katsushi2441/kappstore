@@ -308,10 +308,22 @@ function kapp_exb_about() {
 }
 
 /** おすすめ書籍（2026-12-16 ユーザー指示「kappstoreにも同じようにおすすめ書籍を載せて」。vibeblog・exdirect.net/guide/ と同じ本）。 */
+// 商品ページでは、その商品の本があればそれを出す（2026-12-19。対応表は scripts/build_app_books.py が作る public/kapp_books.php）。
 function kapp_book_pick() {
-    return '<section class="kb-book" aria-label="おすすめ書籍"><span class="kb-k">おすすめ書籍</span><a class="kb-a" href="https://www.exdirect.net/mind/ai-kiban#ref=kappstore-book">'
-         . '<img src="https://www.exdirect.net/mind/pub/ai-kiban/cover.jpg" width="960" height="1536" alt="電子書籍『AIシステム基盤の作り方』の表紙" loading="lazy">'
-         . '<span class="kb-b"><b>AIシステム基盤の作り方</b><span class="kb-p">AIが受注・メール・会計などの業務システムを直接操作できる土台の作り方を、当社の実例で書いた電子書籍です。このお店の業務システムも、この作り方で作っています。</span><span class="kb-l">本のページを見る →</span></span></a></section>'
+    $slug = 'ai-kiban'; $title = 'AIシステム基盤の作り方'; $ref = 'kappstore-book';
+    $p = 'AIが受注・メール・会計などの業務システムを直接操作できる土台の作り方を、当社の実例で書いた電子書籍です。このお店の業務システムも、この作り方で作っています。';
+    $id = (basename($_SERVER['SCRIPT_NAME'] ?? '') === 'app.php') ? (string)($_GET['id'] ?? '') : '';
+    if ($id !== '' && is_file(__DIR__ . '/kapp_books.php')) {
+        $map = include __DIR__ . '/kapp_books.php';
+        if (is_array($map) && isset($map[$id])) {
+            list($slug, $title, $blurb) = $map[$id];
+            $ref = 'kappstore-app-book';
+            $p = $blurb !== '' ? $blurb . 'です。' : 'この商品のことを書いた電子書籍です。';
+        }
+    }
+    return '<section class="kb-book" aria-label="おすすめ書籍"><span class="kb-k">おすすめ書籍</span><a class="kb-a" href="https://www.exdirect.net/mind/' . kapp_h($slug) . '#ref=' . $ref . '">'
+         . '<img src="https://www.exdirect.net/mind/pub/' . kapp_h($slug) . '/cover.jpg" width="960" height="1536" alt="電子書籍『' . kapp_h($title) . '』の表紙" loading="lazy">'
+         . '<span class="kb-b"><b>' . kapp_h($title) . '</b><span class="kb-p">' . kapp_h($p) . '</span><span class="kb-l">本のページを見る →</span></span></a></section>'
          . '<style>.kb-book{max-width:1080px;margin:32px auto 0;padding:0 16px;box-sizing:border-box;text-align:left}.kb-k{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;color:#0a8f85;margin:0 2px 8px}'
          . '.kb-a{display:flex;gap:16px;align-items:flex-start;max-width:620px;padding:14px 16px;background:#fff;border:1px solid #d6dde3;border-radius:14px;text-decoration:none;color:#1f2d38}'
          . '.kb-a img{width:96px;height:auto;flex:none;border:1px solid #e2e8f0;border-radius:4px;box-shadow:0 3px 10px rgba(15,23,42,.15);background:#fff}'
