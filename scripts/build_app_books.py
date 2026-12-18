@@ -33,16 +33,23 @@ for f in sorted(glob.glob(os.path.join(BOOKS, "*.json"))):
         by_app.setdefault(i, []).append(slug)
     info[slug] = d
 
+# 公開されている本だけを数える（非公開の本に結びつく商品が、公開の本を出せなくならないように）
+public = {}
+for slug in sorted({s for v in by_app.values() for s in v}):
+    st, body = get(f"https://www.exdirect.net/mind/{slug}")
+    m = re.search(r'<meta property="og:title" content="([^"]*)"', body)
+    if st == 200 and m:
+        public[slug] = m
+    else:
+        print(f"非公開・取れない本 {slug}: {st}")
+
 table = {}
 for app, slugs in sorted(by_app.items()):
+    slugs = [s for s in slugs if s in public]
     if len(slugs) != 1:
         continue
     slug = slugs[0]
-    st, body = get(f"https://www.exdirect.net/mind/{slug}")
-    m = re.search(r'<meta property="og:title" content="([^"]*)"', body)
-    if st != 200 or not m:
-        print(f"skip {app} {slug}: 本のページ {st}")
-        continue
+    m = public[slug]
     cst, _ = get(f"https://www.exdirect.net/mind/pub/{slug}/cover.jpg")
     if cst != 200:
         print(f"skip {app} {slug}: 表紙 {cst}")

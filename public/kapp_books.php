@@ -2,6 +2,7 @@
 // scripts/build_app_books.py が作る。手で直さない。商品 id → [本の slug, 題名, ひとこと]
 return [
   "025aa9bee5dd411e" => ["alaveteli", "Alaveteli 入門", "Claude Code に読ませて、AI と一緒に Alaveteli を導入できる本"],
+  "02b945f9c87c9d86" => ["hazardmap-bousai-ai", "ハザードマップと防災AIチャットボットを作って分かったこと", "AI に読ませて、地域のハザードマップの点検や提言づくりを一緒に進められる、防災データの調査と提言の本"],
   "0bb3640c5a9b243d" => ["ohif-orthanc", "OHIF Viewer＋Orthanc 入門", "Claude Code に読ませて、AI と一緒に OHIF Viewer＋Orthanc を導入できる本"],
   "0ef9191df8969b56" => ["qr-system", "AI駆動 QRコード業務システムの始め方", "Claude Code に読ませて、AI と一緒に、アプリを作らずスマホのブラウザで動く QRコード業務システムを作れる本"],
   "104c05db7779a709" => ["libredesk", "LibreDesk 入門", "Claude Code に読ませて、AI と一緒に LibreDesk を導入できる本"],
@@ -17,6 +18,7 @@ return [
   "302ada8100bb954f" => ["openvpm", "OpenVPM 日本語版 入門", "Claude Code に読ませて、AI と一緒に OpenVPM 日本語版を導入できる本"],
   "38cdb7bf9e3504b9" => ["ocrmypdf", "OCRmyPDF 入門", "Claude Code に読ませて、AI と一緒に OCRmyPDF を導入できる本"],
   "38ed38e789c77ec2" => ["houkago-day", "放課後等デイサービスの選び方", "AI に読ませて、候補の比較や見学の質問を一緒に考えられる、放課後等デイサービスの選び方の本"],
+  "41a09acc163dcb7d" => ["hazardmap-bousai-ai", "ハザードマップと防災AIチャットボットを作って分かったこと", "AI に読ませて、地域のハザードマップの点検や提言づくりを一緒に進められる、防災データの調査と提言の本"],
   "495b5aca4ee119db" => ["billionmail", "BillionMail 入門", "Claude Code に読ませて、AI と一緒にメール配信の基盤を立てられる本"],
   "4bb2a5775eaad593" => ["shoken", "AI駆動 出店・商圏分析の始め方", "Claude Code に読ませて、AI と一緒に、国の公開データで出店の候補地を調べる商圏分析システムを作れる本"],
   "4f7c71e530006ec5" => ["onlyoffice", "ONLYOFFICE 入門", "Claude Code に読ませて、AI と一緒に ONLYOFFICE を導入できる本"],
@@ -48,6 +50,7 @@ return [
   "bf709cfc7b0bf51a" => ["grouphome", "障害者グループホームの選び方", "AI に読ませて、候補の比較や見学の質問を一緒に考えられる、障害者グループホームの選び方の本"],
   "c1864cba4ab726b0" => ["groupware", "AI駆動グループウェアの始め方", "Claude Code に読ませて、AI と一緒に、月額のSaaSをやめて自社サーバーにグループウェアを構築できる本"],
   "cf0922731d0f12f3" => ["ai-keiei", "AI駆動経営の始め方", "Claude Code に読ませて、AI と一緒に、会社の仕事を AI に任せる順番を決められる本"],
+  "cf817fdce13ee120" => ["hazardmap-bousai-ai", "ハザードマップと防災AIチャットボットを作って分かったこと", "AI に読ませて、地域のハザードマップの点検や提言づくりを一緒に進められる、防災データの調査と提言の本"],
   "d5227ad09ccf969e" => ["budibase", "Budibase 入門", "Claude Code に読ませて、AI と一緒に Budibase を導入できる本"],
   "db3bf74ddbe29835" => ["baserow", "Baserow 入門", "Claude Code に読ませて、AI と一緒に Baserow を導入できる本"],
   "df2772d5a2620760" => ["vaultwarden", "Vaultwarden 入門", "Claude Code に読ませて、AI と一緒に Vaultwarden を導入できる本"],
