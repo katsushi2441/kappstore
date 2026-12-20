@@ -23,6 +23,9 @@ RewriteRule ^seido-(roumu|joho|shien|torihiki|tetsuzuki)$ seido.php?c=$1 [L,QSA]
 # 「2日(8時間)でエンジニアと一緒につくる AI業務システム」シリーズ（2026-12-03）。/ai-2days・/ai-2days-<回>
 RewriteRule ^ai-2days$ kapp_2days.php [L,QSA]
 RewriteRule ^ai-2days-([a-z0-9-]+)$ kapp_2days.php?e=$1 [L,QSA]
+# 化学物質ページ（2026-12-21）。/busshitsu/（一覧）・/busshitsu/<政令番号など>。ページ側で <base> を店のトップに向けて相対リンクのずれを防ぐ
+RewriteRule ^busshitsu/?$ busshitsu.php [L,QSA]
+RewriteRule ^busshitsu/([A-Za-z0-9-]+)$ busshitsu.php?id=$1 [L,QSA]
 
 # 実行時設定と台帳は直接読ませない（PHPが止まったときにソースが出るため）
 <FilesMatch "^(kapp_config\.php|simpletrack_config\.php)$">

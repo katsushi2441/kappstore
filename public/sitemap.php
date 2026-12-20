@@ -61,4 +61,11 @@ foreach (array_keys($d2_eps) as $k) { $m = $d2_mod($k); if (!empty($d2_eps[$k]['
 foreach (array('ai-2days' => $d2_all) + $d2_rows as $su => $m) {
     echo "  <url><loc>{$base}{$su}</loc><lastmod>{$m}</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>\n";
 }
+// 化学物質ページ（2026-12-21）。一覧と1物質1ページ（化管法の物質は政令番号・安衛法だけの物は区分と番号）。lastmod は元の一覧を取り込んだ日
+require_once __DIR__ . '/kapp_busshitsu.php';
+list($kb_E, $kb_alias) = kb_entities();
+echo "  <url><loc>{$base}busshitsu/</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>\n";
+foreach (array_keys($kb_E) as $kb_id) {
+    echo "  <url><loc>{$base}busshitsu/" . htmlspecialchars($kb_id, ENT_QUOTES, 'UTF-8') . "</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>\n";
+}
 echo '</urlset>';
