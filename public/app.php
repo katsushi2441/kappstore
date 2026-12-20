@@ -505,7 +505,7 @@ kapp_header('アプリ詳細', $logged_in, $user, $is_seller, $is_admin);
         <td>すぐ使いたい方向け。このページで購入し、即ダウンロード（ソースコード付き・<?php echo number_format($p['total']); ?>円税込）。AIで自社向けに改変できます。</td></tr>
       <?php if ($has_guide): ?>
       <tr><th>②手順書で自作</th>
-        <td>作る力を手に入れたい方向け。開発手順書（同価格・55,000円）を購入し、Claude CodeなどのAIエージェントで自分の手で開発します。<br>
+        <td>作る力を手に入れたい方向け。開発手順書を購入し、Claude CodeなどのAIエージェントで自分の手で開発します。<br>
           <a href="<?php echo kapp_h($app['guide_url']); ?>" target="_blank" rel="noopener">開発手順書を見る（Brain）</a></td></tr>
       <?php endif; ?>
       <?php if ($p['total'] > 0): ?>
