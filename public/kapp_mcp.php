@@ -26,9 +26,63 @@ require_once __DIR__ . '/kapp_lib.php';
 require_once __DIR__ . '/kapp_usecases.php';
 require_once __DIR__ . '/kapp_categories.php';
 
-define('KAPP_MCP_VERSION', '1.0.0');
+define('KAPP_MCP_VERSION', '1.1.0');
 define('KAPP_MCP_BASE', 'https://kappstore.exbridge.jp/');
 if (!defined('KAPP_MCP_URL')) { define('KAPP_MCP_URL', KAPP_MCP_BASE . 'mcp'); }
+
+/* ---------------- 受託制作（kurage 側・読むだけ） ----------------
+ *
+ * 取次店は、App Store の商品のほかに、受託制作（バイブプロトタイプ制作・バイブOSS・
+ * バイブカスタマイズ・保守）も紹介できる。プランと価格・注文・支払いの記録は kurage 側が
+ * 正なので、ここでは読むだけにする（kurage 側も、この店の注文台帳を同じように読んでいる）。
+ * プランの定義は kurage 側の vibe_plans.php をそのまま読む。価格や率をここに写すと、
+ * 向こうを変えたときに食い違う。
+ */
+if (!defined('KAPP_VIBE_DIR'))     { define('KAPP_VIBE_DIR', __DIR__ . '/../kurage_exbridge_jp'); }
+if (!defined('KAPP_VIBE_PLANS'))   { define('KAPP_VIBE_PLANS', KAPP_VIBE_DIR . '/vibe_plans.php'); }
+if (!defined('KAPP_VIBE_ORDERS'))  { define('KAPP_VIBE_ORDERS', KAPP_VIBE_DIR . '/vibe_data/orders.json'); }
+if (!defined('KAPP_VIBE_PAYOUTS')) { define('KAPP_VIBE_PAYOUTS', KAPP_VIBE_DIR . '/vibe_data/agent_payouts.json'); }
+define('KAPP_VIBE_BASE', 'https://kurage.exbridge.jp/');
+
+/** 受託制作のブランドとプラン。読めないときは null。 */
+function kapp_mcp_vibe_brands() {
+    if (!function_exists('vibe_brands')) {
+        if (!is_readable(KAPP_VIBE_PLANS)) { return null; }
+        require_once KAPP_VIBE_PLANS;
+    }
+    return function_exists('vibe_brands') ? vibe_brands() : null;
+}
+
+function kapp_mcp_json_list($file, $key) {
+    if (!is_readable($file)) { return array(); }
+    $d = json_decode((string)@file_get_contents($file), true);
+    return (is_array($d) && isset($d[$key]) && is_array($d[$key])) ? $d[$key] : array();
+}
+
+/** 手数料を支払い済みの成約の id（この店の注文は kas-<id>）。 */
+function kapp_mcp_paid_out_ids() {
+    $ids = array();
+    foreach (kapp_mcp_json_list(KAPP_VIBE_PAYOUTS, 'payouts') as $p) {
+        if (!is_array($p) || empty($p['order_ids']) || !is_array($p['order_ids'])) { continue; }
+        foreach ($p['order_ids'] as $id) { $ids[(string)$id] = true; }
+    }
+    return $ids;
+}
+
+/**
+ * その取次店が、そのプランを成約させたときの率。
+ * 注文ページ（kurage 側 vibe-prototype.php）が注文に控える率と同じ決め方:
+ * 取次店の率が基本で、プランが率を指定していればそちら（保守は種別ごとに固定）。
+ */
+function kapp_mcp_service_rate($agent_row, $plan) {
+    $rate = isset($agent_row['rate']) ? (float)$agent_row['rate'] : 0.0;
+    $type = isset($agent_row['type']) ? (string)$agent_row['type'] : '';
+    if (function_exists('vibe_plan_agent_rate')) {
+        $pr = vibe_plan_agent_rate($plan, $type);
+        if ($pr !== null) { $rate = (float)$pr; }
+    }
+    return $rate;
+}
 
 /* ---------------- 鍵 ---------------- */
 
@@ -175,12 +229,15 @@ function kapp_mcp_tools() {
               'inputSchema' => array('type' => 'object', 'properties' => array(
                   'id' => array('type' => 'string', 'description' => '商品ID（kapp_products の id。説明ページの URL でもよい）')),
                   'required' => array('id'))),
+        array('name' => 'kapp_services',
+              'description' => '受託制作（バイブプロトタイプ制作・バイブOSS・バイブカスタマイズ・保守チケット）のプランと価格を読む。App Store の商品（kapp_products）とは別の商材で、販売手数料の率が取次店ごと・プランごとに違う。鍵でつないでいるときは、その取次店の率・手数料の額・紹介元の入った注文ページのリンクも返る。ご相談フォームと「2日でつくる AI業務システム」の紹介リンクもここで返る。',
+              'inputSchema' => array('type' => 'object', 'properties' => $obj)),
         array('name' => 'kapp_referral_link',
-              'description' => '当社のページの URL に紹介元を付けた、紹介リンクを作る。商品のほか、店のトップや分野のページにも付けられる。このリンクを踏んだブラウザに紹介元を30日覚え、その間のご注文が取次店のご紹介として記録される（先に踏まれたリンクが有効）。鍵でつないでいるときだけ使える。',
+              'description' => '当社のページの URL に紹介元を付けた、紹介リンクを作る。App Store の商品・店のトップ・分野のページのほか、当社のほかのページ（exbridge.jp と、その下のサブドメイン）にも付けられる。このリンクを踏んだブラウザに紹介元を30日覚え、その間のご注文が取次店のご紹介として記録される（先に踏まれたリンクが有効）。鍵でつないでいるときだけ使える。',
               'inputSchema' => array('type' => 'object', 'properties' => array(
-                  'url' => array('type' => 'string', 'description' => '紹介したいページの URL（kappstore.exbridge.jp の中のページ）。省くと店のトップ')))),
+                  'url' => array('type' => 'string', 'description' => '紹介したいページの URL（exbridge.jp と、その下のサブドメインのページ）。省くと App Store のトップ')))),
         array('name' => 'kapp_my_sales',
-              'description' => '自分（この鍵の取次店）のご紹介で入ったご注文と販売手数料を読む。お客様の名前・連絡先は返らない。成約が確定するのは、ご入金を確認したとき（status が paid）。鍵でつないでいるときだけ使える。',
+              'description' => '自分（この鍵の取次店）のご紹介で入ったご注文と販売手数料を読む。App Store の商品と受託制作の両方が入る（source で区別）。お客様の名前・連絡先は返らない。成約が確定するのは、ご入金を確認したとき（status が paid）。鍵でつないでいるときだけ使える。',
               'inputSchema' => array('type' => 'object', 'properties' => array(
                   'since' => array('type' => 'string', 'description' => 'この日以降のご注文だけ（YYYY-MM-DD・省くと全部）'),
                   'limit' => array('type' => 'integer', 'description' => '返す件数（既定 50・最大 500・新しい順）')))),
@@ -213,6 +270,8 @@ function kapp_mcp_call($name, $a, $agent) {
                 'payout' => 'ご入金の確認から10営業日以内に、ご登録の口座へお振込みします。確定したときは、ご登録のメールアドレスへお知らせします。',
                 'statement_url' => 'https://kurage.exbridge.jp/vibe-agent.php',
             ),
+            // 受託制作は率が取次店ごと・プランごとに違うので、ここには数字を書かない
+            'commission_services' => 'バイブプロトタイプ制作・バイブOSS・バイブカスタマイズ・保守チケットの率は、取次店さまの条件とプランで決まります。kapp_services を鍵つきで読むと、ご自身の率と手数料の額が返ります。条件の全文は募集要項（https://kurage.exbridge.jp/reseller.html）にあります。',
             'referral' => array(
                 'how'    => '当社のページの URL に agent=<取次店の𝕏のID> を付けたリンクを、取次店のサイトのボタンに貼ります（kapp_products の referral_page_url・referral_order_url、または kapp_referral_link）。',
                 'window' => 'リンクを踏んだブラウザに紹介元を' . (int)KAPP_REF_DAYS . '日覚えます。先に踏まれたリンクが有効です。取次店が先にお客様の 𝕏 をご登録済みのときは、そちらが優先です。',
@@ -222,6 +281,7 @@ function kapp_mcp_call($name, $a, $agent) {
             'rules_for_reseller_sites' => array(
                 '価格・残り本数は、載せる前と定期的に kapp_products で読み直す（売れるたびに価格が上がります）。',
                 '価格は当社の価格のまま載せる（取次では、売値を変えられません）。',
+                '紹介する記事・投稿には、広告であること（「PR」「広告」など）を分かるように書く。当社が公表していない効能・価格・実績は書かない。',
                 '決済は当社の注文ページで行う。取次店のサイトに決済の画面やコードを置かない。',
                 'お客様との契約・請求・決済の相手は株式会社エクスブリッジであることと、特定商取引法に基づく表記へのリンクを、購入ボタンの近くに書く。',
                 '商品の説明は、返ってきた文にあることだけを書く（無い機能・無い保証を足さない）。',
@@ -278,6 +338,67 @@ function kapp_mcp_call($name, $a, $agent) {
         $out['as_of'] = date('c');
         return array(true, $out);
 
+    case 'kapp_services':
+        $brands = kapp_mcp_vibe_brands();
+        if ($brands === null) { return array(false, '受託制作のプランを、いま読めません。時間をおいてもう一度お試しください。'); }
+        $me = $agent !== '' ? kapp_find_agent($agent) : null;
+        // 専用のブランド（特約店の専用LP）は、その取次店にだけ見せる
+        $show = array('kurage', 'oss', 'customize');
+        if ($me && !empty($me['brand']) && isset($brands[$me['brand']]) && !in_array($me['brand'], $show, true)) { $show[] = (string)$me['brand']; }
+        $list = array();
+        foreach ($show as $bk) {
+            if (!isset($brands[$bk]) || empty($brands[$bk]['plans'])) { continue; }
+            $b = $brands[$bk];
+            foreach ($b['plans'] as $pk => $pl) {
+                $p = kapp_price_parts(isset($pl['amount']) ? $pl['amount'] : 0);
+                $row = array(
+                    'brand'      => $bk,
+                    'plan'       => (string)$pk,
+                    'service'    => isset($b['name']) ? $b['name'] : $bk,
+                    'name'       => isset($pl['label']) ? $pl['label'] : (string)$pk,
+                    'note'       => isset($pl['note']) ? $pl['note'] : '',
+                    'price_excl_tax_jpy' => $p['amount'],
+                    'price_incl_tax_jpy' => $p['total'],
+                    // 数量を選べるプラン（保守チケットの枚数など）。価格は1つあたり
+                    'quantity_unit' => !empty($pl['qty']) ? (isset($pl['unit']) ? $pl['unit'] : '個') : null,
+                    'page_url'   => !empty($b['home']) ? $b['home'] : null,
+                    'how_to_buy' => 'order',
+                );
+                if ($me) {
+                    $rate = kapp_mcp_service_rate($me, $pl);
+                    $row['commission_rate'] = $rate;
+                    $row['commission_jpy_excl_tax'] = (int)floor($p['amount'] * $rate);
+                    $row['referral_order_url'] = KAPP_VIBE_BASE . 'vibe-prototype.php?brand=' . rawurlencode($bk)
+                        . '&plan=' . rawurlencode((string)$pk) . '&agent=' . rawurlencode($agent);
+                    $row['referral_page_url'] = !empty($b['home'])
+                        ? KAPP_VIBE_BASE . 'vibe-ref.php?agent=' . rawurlencode($agent) . '&to=' . rawurlencode($b['home']) : null;
+                }
+                $list[] = $row;
+            }
+        }
+        $other = array(
+            array('name' => '2日でつくる AI業務システム',
+                  'page_url' => KAPP_MCP_BASE . 'ai-2days',
+                  'how_to_buy' => 'contact',
+                  'note' => 'エンジニアがお客様と一緒につくる商材です。取次型でのご紹介のみ（再販の対象外）。お申し込みはご相談フォームから。価格と販売手数料は、紹介ページと募集要項のとおりです。',
+                  'referral_page_url' => $agent !== '' ? kapp_mcp_ref_url(KAPP_MCP_BASE . 'ai-2days', $agent) : null),
+            array('name' => 'ご相談フォーム（何を頼めばよいか決まっていないお客様）',
+                  'page_url' => 'https://exbridge.jp/contact.php',
+                  'how_to_buy' => 'contact',
+                  'note' => '商談・デモ・見積もりは当社が対応します。',
+                  'referral_page_url' => $agent !== '' ? kapp_mcp_ref_url('https://exbridge.jp/contact.php', $agent) : null),
+        );
+        return array(true, array(
+            'as_of' => date('c'),
+            'connected_as' => $agent !== '' ? $agent : null,
+            'note'  => $me ? '率（commission_rate）は、いまの取次店さまの条件です。成約の率は、ご注文の時点のものを控えます。'
+                           : '鍵なしでは、率・手数料の額・紹介リンクは返りません。条件は募集要項（https://kurage.exbridge.jp/reseller.html）をご覧ください。',
+            'seller_of_record' => '株式会社エクスブリッジ（お客様との契約・請求・決済は当社が行います）',
+            'legal' => kapp_mcp_legal(),
+            'services' => $list,
+            'other' => $other,
+        ));
+
     case 'kapp_referral_link':
         if ($agent === '') { return kapp_mcp_need_key(); }
         $url = isset($a['url']) ? trim((string)$a['url']) : '';
@@ -285,15 +406,25 @@ function kapp_mcp_call($name, $a, $agent) {
         $u = parse_url($url);
         $host = (is_array($u) && isset($u['host'])) ? strtolower($u['host']) : '';
         $scheme = (is_array($u) && isset($u['scheme'])) ? strtolower($u['scheme']) : '';
-        if ($scheme !== 'https' || $host !== 'kappstore.exbridge.jp' || !empty($u['user']) || preg_match('/[\x00-\x20\\\\]/', $url)) {
-            return array(false, '紹介リンクにできるのは https://kappstore.exbridge.jp/ の中のページだけです');
+        $ours = ($host === 'exbridge.jp' || substr($host, -12) === '.exbridge.jp');
+        if ($scheme !== 'https' || !$ours || !empty($u['user']) || !empty($u['pass']) || strlen($url) > 600
+                || preg_match('/[\x00-\x20\\\\]/', $url)) {
+            return array(false, '紹介リンクにできるのは、当社のページ（https://exbridge.jp/ と、その下のサブドメイン）だけです');
         }
         // すでに付いている agent= は外してから付け直す（他人の紹介元を残さない）
         $url = preg_replace('/([?&])agent=[^&#]*(&|(?=#)|$)/', '$1', $url);
         $url = preg_replace('/[?&](?=#|$)/', '', $url);
+        $path = isset($u['path']) ? (string)$u['path'] : '/';
+        // その場で紹介元を覚えるページは agent= を付けるだけ。ほかのページは、覚えさせてから送る入口を通す
+        // （代理店のページ vibe-agent.php に出している4つのリンクと同じ決まり）
+        $direct = ($host === 'kappstore.exbridge.jp')
+               || ($host === 'exbridge.jp' && $path === '/contact.php')
+               || ($host === 'kurage.exbridge.jp' && $path === '/vibe-prototype.php');
+        $ref = $direct ? kapp_mcp_ref_url($url, $agent)
+                       : KAPP_VIBE_BASE . 'vibe-ref.php?agent=' . rawurlencode($agent) . '&to=' . rawurlencode($url);
         return array(true, array(
             'agent' => $agent,
-            'referral_url' => kapp_mcp_ref_url($url, $agent),
+            'referral_url' => $ref,
             'window_days'  => (int)KAPP_REF_DAYS,
         ));
 
@@ -307,39 +438,67 @@ function kapp_mcp_call($name, $a, $agent) {
         $limit = isset($a['limit']) ? (int)$a['limit'] : 50;
         if ($limit < 1) { $limit = 50; }
         if ($limit > 500) { $limit = 500; }
-        $rows = array();
-        $sum = array('orders' => 0, 'confirmed' => 0, 'confirmed_fee_excl_tax_jpy' => 0, 'confirmed_fee_incl_tax_jpy' => 0,
-                     'waiting_payment' => 0, 'waiting_fee_excl_tax_jpy' => 0);
-        foreach (array_reverse(kapp_orders_all()) as $o) {
+        // App Store と受託制作の成約を1つの一覧にする（代理店のページ vibe-agent.php と同じ範囲）
+        $all = array();
+        foreach (kapp_orders_all() as $o) {
             if (!is_array($o) || empty($o['agent']) || kapp_norm_user($o['agent']) !== $agent) { continue; }
             if (!empty($o['spam'])) { continue; }   // いたずらと判定した注文は成約にならない
+            $all[] = array('source' => 'app_store', 'pid' => 'kas-' . (isset($o['id']) ? $o['id'] : ''), 'o' => $o,
+                'product_id' => isset($o['app_id']) ? (string)$o['app_id'] : '',
+                'product' => 'Kurage App Store　' . (isset($o['app_name']) ? (string)$o['app_name'] : ''),
+                'rate' => isset($o['agent_rate']) ? (float)$o['agent_rate'] : 0.0);
+        }
+        $me = kapp_find_agent($agent);
+        foreach (kapp_mcp_json_list(KAPP_VIBE_ORDERS, 'orders') as $o) {
+            if (!is_array($o) || empty($o['agent']) || kapp_norm_user($o['agent']) !== $agent) { continue; }
+            if (!empty($o['spam'])) { continue; }
+            // 率は注文に控えたもの。無い古い注文は、いまの取次店の率（kurage 側 vibe_commission_parts と同じ）
+            $rate = isset($o['agent_rate']) ? (float)$o['agent_rate'] : (($me && isset($me['rate'])) ? (float)$me['rate'] : 0.0);
+            $all[] = array('source' => 'service', 'pid' => isset($o['id']) ? (string)$o['id'] : '', 'o' => $o,
+                'product_id' => (isset($o['brand']) ? $o['brand'] : '') . '/' . (isset($o['plan']) ? $o['plan'] : ''),
+                'product' => trim((isset($o['brand_name']) ? $o['brand_name'] : '') . '　' . (isset($o['plan_label']) ? $o['plan_label'] : ''), '　'),
+                'rate' => $rate);
+        }
+        usort($all, 'kapp_mcp_cmp_order_desc');
+        $paid_out = kapp_mcp_paid_out_ids();
+        $rows = array();
+        $sum = array('orders' => 0, 'confirmed' => 0, 'confirmed_fee_excl_tax_jpy' => 0, 'confirmed_fee_incl_tax_jpy' => 0,
+                     'waiting_payment' => 0, 'waiting_fee_excl_tax_jpy' => 0,
+                     'paid_out' => 0, 'paid_out_fee_incl_tax_jpy' => 0, 'not_yet_paid_out_fee_incl_tax_jpy' => 0);
+        foreach ($all as $x) {
+            $o = $x['o'];
             $at = (int)(isset($o['created_at']) ? $o['created_at'] : 0);
             if ($since && $at < $since) { continue; }
             $status = isset($o['status']) ? (string)$o['status'] : 'unpaid';
             $amount = (int)(isset($o['amount']) ? $o['amount'] : 0);
-            $rate   = isset($o['agent_rate']) ? (float)$o['agent_rate'] : 0.0;
+            $rate   = $x['rate'];
             $fee    = (int)floor($amount * $rate);
             if ($fee > $amount) { $fee = $amount; }
             $fee_total = $fee + (int)floor($fee * KAPP_TAX_RATE);
             if ($status === 'cancelled') { $fee = 0; $fee_total = 0; }
+            $out_done = ($status === 'paid' && isset($paid_out[$x['pid']]));
             $sum['orders']++;
             if ($status === 'paid') {
                 $sum['confirmed']++; $sum['confirmed_fee_excl_tax_jpy'] += $fee; $sum['confirmed_fee_incl_tax_jpy'] += $fee_total;
+                if ($out_done) { $sum['paid_out']++; $sum['paid_out_fee_incl_tax_jpy'] += $fee_total; }
+                else           { $sum['not_yet_paid_out_fee_incl_tax_jpy'] += $fee_total; }
             } elseif ($status !== 'cancelled') {
                 $sum['waiting_payment']++; $sum['waiting_fee_excl_tax_jpy'] += $fee;
             }
             if (count($rows) >= $limit) { continue; }
             $rows[] = array(
+                'source'     => $x['source'],   // app_store=App Store の商品 / service=受託制作
                 'order_no'   => isset($o['invoice_no']) ? (string)$o['invoice_no'] : '',
                 'ordered_at' => date('c', $at),
-                'product_id' => isset($o['app_id']) ? (string)$o['app_id'] : '',
-                'product'    => isset($o['app_name']) ? (string)$o['app_name'] : '',
+                'product_id' => $x['product_id'],
+                'product'    => $x['product'],
                 'status'     => $status,   // unpaid=ご入金待ち / paid=成約確定 / cancelled=取消
                 'paid_at'    => !empty($o['paid_at']) ? date('c', (int)$o['paid_at']) : null,
                 'amount_excl_tax_jpy' => $amount,
                 'commission_rate'     => $rate,
                 'commission_excl_tax_jpy' => $fee,
                 'commission_incl_tax_jpy' => $fee_total,
+                'commission_paid_out' => $out_done,   // 手数料をお振込み済みか
             );
         }
         return array(true, array(
@@ -351,6 +510,13 @@ function kapp_mcp_call($name, $a, $agent) {
         ));
     }
     return array(false, '不明な道具です: ' . $name);
+}
+
+function kapp_mcp_cmp_order_desc($a, $b) {
+    $x = (int)(isset($a['o']['created_at']) ? $a['o']['created_at'] : 0);
+    $y = (int)(isset($b['o']['created_at']) ? $b['o']['created_at'] : 0);
+    if ($x === $y) { return 0; }
+    return $x < $y ? 1 : -1;
 }
 
 /* ---------------- JSON-RPC ---------------- */
@@ -372,7 +538,7 @@ function kapp_mcp_handle($req, $agent) {
                 'protocolVersion' => isset($params['protocolVersion']) ? (string)$params['protocolVersion'] : '2025-03-26',
                 'capabilities' => array('tools' => new stdClass()),
                 'serverInfo'   => array('name' => 'kappstore', 'version' => KAPP_MCP_VERSION),
-                'instructions' => 'Kurage App Store（株式会社エクスブリッジの業務システムの店）の取次店の窓口です。読むだけで、注文や価格は変えられません。'
+                'instructions' => '株式会社エクスブリッジの取次店（販売代理店）の窓口です。Kurage App Store の商品（kapp_products）と、受託制作（kapp_services）を紹介できます。読むだけで、注文や価格は変えられません。'
                     . '最初に kapp_program で取次の条件と決まりを読んでください。商品の価格は売れるたびに上がるので、サイトに載せる前に必ず kapp_products で読み直し、覚えている価格を使わないでください。'
                     . '購入ボタンには、返ってきた紹介リンク（referral_page_url・referral_order_url）を貼ります。決済は当社の注文ページで行い、取次店のサイトに決済を置きません。'
                     . ($agent !== '' ? '取次店 @' . $agent . ' としてつながっています。' : '鍵なしでつながっています（商品と条件は読めます。紹介リンクと成約の確認には取次店の鍵が要ります）。'),

@@ -53,11 +53,14 @@ heteml の素のPHPだけで動きます。**常駐プロセスもDBもポート
 |---|---|
 | `public/mcp.php` | 入口。POST は MCP（Streamable HTTP・JSON で1回返す）、ブラウザの GET は案内と鍵の表示 |
 | `public/kapp_mcp.php` | 中身（鍵・道具5つ・JSON-RPC） |
-| `scripts/check_mcp.php` | 一時の台帳を作り、内蔵サーバーで本当に HTTP で叩く確認（50項目） |
+| `scripts/check_mcp.php` | 一時の台帳を作り、内蔵サーバーで本当に HTTP で叩く確認（65項目） |
 
 - **読むだけ**。注文・価格・台帳は変えられない。成約の一覧にお客様の名前・連絡先は出さない。
-- 道具: `kapp_program`（条件）・`kapp_products`（一覧）・`kapp_product`（1件）・`kapp_referral_link`（紹介リンク）・`kapp_my_sales`（自分の成約）。
-  後ろの2つは取次店の鍵が要る。
+- 道具: `kapp_program`（条件）・`kapp_products`（一覧）・`kapp_product`（1件）・`kapp_services`（受託制作のプラン）・`kapp_referral_link`（紹介リンク）・`kapp_my_sales`（自分の成約）。
+  後ろの2つは取次店の鍵が要る。`kapp_services` は、鍵があるとその取次店の率と紹介リンクも返す。
+- **受託制作（30%の商材）は kurage 側が正**。プランと価格は `../kurage_exbridge_jp/vibe_plans.php` をそのまま読み、注文と支払いの記録は
+  `vibe_data/orders.json`・`agent_payouts.json` を読むだけ（kurage 側も、この店の注文台帳を同じように読んでいる）。
+  率は取次店の種別とプランで違う（特約店は制作50%・保守0% など）ので、鍵の持ち主の条件で引く。価格や率をここに写さない。
 - 鍵は「<𝕏のID>.<HMAC>」で、台帳に持たない（代理店の台帳は kurage 側が正）。取扱中の取次店が 𝕏 でログインして `/mcp` を開くと出る。
   取扱中でなくなると通らなくなる。秘密は `kapp_config.php` の `KAPP_MCP_SECRET`（替えると全員の鍵が替わる）。
 - 鍵の渡し方は `X-Kapp-Key` ヘッダーか `?key=`。**heteml のこの契約の PHP 8.3（FastCGI）には `Authorization` ヘッダーが届かない**
@@ -92,7 +95,7 @@ heteml の素のPHPだけで動きます。**常駐プロセスもDBもポート
 
 ```bash
 php scripts/check_kappstore.php   # 台帳・認可・請求書PDFの確認（44項目）
-php scripts/check_mcp.php         # 取次店の MCP の確認（50項目）
+php scripts/check_mcp.php         # 取次店の MCP の確認（65項目）
 python3 scripts/make_ogp.py       # OGP画像を作り直す
 bash scripts/deploy.sh            # heteml へ公開
 ```

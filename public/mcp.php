@@ -9,7 +9,7 @@
  *   X-Kapp-Key: <鍵> ／ /mcp?key=<鍵>
  *   （Authorization: Bearer も見るが、heteml のこの契約では PHP に届かない。2026-12-21 実測。案内には書かない）
  * 鍵なしでも商品と条件は読める（catalog.json と同じ公開の情報）。
- * 紹介リンクと成約の確認は、鍵が要る。中身は kapp_mcp.php。
+ * 紹介リンクと成約の確認は、鍵が要る。受託制作（kurage 側）のプラン・紹介リンク・成約も返す。中身は kapp_mcp.php。
  */
 date_default_timezone_set('Asia/Tokyo');
 
@@ -111,7 +111,8 @@ kapp_header('取次店の AI をつなぐ', $logged_in, $user, $is_seller, $is_a
       '取次店の AI が、商品の最新の価格と残り本数・紹介リンク・ご紹介の成約を直接読めます。', $canonical, 'mcp'); ?>
   <p class="lead">Kurage App Store の商品は、売れるたびに価格が上がります。
     取次店さまのサイトに手で写した価格は、すぐに古くなります。
-    お使いの AI（Claude Code など）をここにつなぐと、AI が最新の価格・残り本数・紹介リンクを自分で読み、サイトを直せます。</p>
+    お使いの AI（Claude Code など）をここにつなぐと、AI が最新の価格・残り本数・紹介リンクを自分で読み、サイトを直せます。
+    受託制作（バイブプロトタイプ制作・バイブOSS・バイブカスタマイズ）のプランと紹介リンク、ご紹介の成約も同じ窓口で読めます。</p>
 
   <div class="card">
     <h2 style="margin-top:0">つなぐ先</h2>
@@ -161,8 +162,8 @@ kapp_header('取次店の AI をつなぐ', $logged_in, $user, $is_seller, $is_a
       <li>価格は当社の価格のまま載せます。載せる前に、AI に読み直させてください。</li>
       <li>お客様との契約・請求・決済の相手は株式会社エクスブリッジです。購入ボタンの近くに、
         <a href="https://kurage.exbridge.jp/tokusho.php">特定商取引法に基づく表記</a>へのリンクを置いてください。</li>
-      <li>販売手数料は、ご成約の本体価格（税別）の<?php echo (int)round(KAPP_AGENT_RATE * 100); ?>%です。
-        条件は<a href="https://kurage.exbridge.jp/reseller.html#ref=kappstore-mcp">募集要項</a>のとおりです。</li>
+      <li>Kurage App Store の商品の販売手数料は、ご成約の本体価格（税別）の<?php echo (int)round(KAPP_AGENT_RATE * 100); ?>%です。
+        受託制作の率は取次店さまの条件で決まり、鍵でつなぐと AI が読めます。条件は<a href="https://kurage.exbridge.jp/reseller.html#ref=kappstore-mcp">募集要項</a>のとおりです。</li>
     </ul>
   </div>
 </section>

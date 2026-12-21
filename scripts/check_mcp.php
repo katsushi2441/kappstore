@@ -13,6 +13,10 @@ $secret = str_repeat('s', 40);
 define('KAPP_DATA_DIR', $tmp . '/data');
 define('KAPP_AGENTS_JSON', $tmp . '/agents.json');
 define('KAPP_MCP_SECRET', $secret);
+// 受託制作: プランの定義は kurage 側の実物を読む（写しを持たない）。注文と支払いは一時の台帳
+define('KAPP_VIBE_PLANS', realpath(__DIR__ . '/../../kurage_web/vibe_plans.php'));
+define('KAPP_VIBE_ORDERS', $tmp . '/vibe_orders.json');
+define('KAPP_VIBE_PAYOUTS', $tmp . '/vibe_payouts.json');
 require_once __DIR__ . '/../public/kapp_mcp.php';
 
 $failures = 0;
@@ -26,8 +30,8 @@ function check($label, $actual, $expected) {
 
 /* ---- 台帳を用意する ---- */
 file_put_contents(KAPP_AGENTS_JSON, json_encode(array('agents' => array(
-    array('x' => 'Toritsugi_A', 'status' => 'active',  'email' => 'a@example.test'),
-    array('x' => 'toritsugi_b', 'status' => 'active',  'email' => 'b@example.test'),
+    array('x' => 'Toritsugi_A', 'status' => 'active',  'email' => 'a@example.test', 'type' => 'dairiten', 'rate' => 0.30),
+    array('x' => 'toritsugi_b', 'status' => 'active',  'email' => 'b@example.test', 'type' => 'tokuyaku', 'rate' => 0.50, 'brand' => 'uchinai'),
     array('x' => 'machi_c',     'status' => 'applied', 'email' => 'c@example.test'),
 ))));
 $now = time();
@@ -62,6 +66,22 @@ file_put_contents(KAPP_ORDERS, json_encode(array('seq' => 5, 'orders' => array(
     $order('o6', 'aaaaaaaaaaaaaaa1', 90000, '', 'paid'),                                               // 紹介なし
 ))));
 
+$vorder = function ($id, $brand, $plan, $amount, $agent, $status, $extra = array()) use ($now) {
+    return array_merge(array('id' => $id, 'invoice_no' => 'VP-TEST-' . $id, 'user' => 'okyaku', 'billing_name' => '秘密のお客様株式会社',
+        'contact' => '秘密 太郎', 'email' => 'himitsu@example.test', 'brand' => $brand, 'brand_name' => 'BRAND ' . $brand,
+        'plan' => $plan, 'plan_label' => 'PLAN ' . $plan, 'qty' => 1, 'amount' => $amount, 'tax' => (int)floor($amount * 0.1),
+        'total' => $amount + (int)floor($amount * 0.1), 'agent' => $agent, 'agent_rate' => 0.30, 'status' => $status,
+        'created_at' => $now - 20), $extra);
+};
+file_put_contents(KAPP_VIBE_ORDERS, json_encode(array('seq' => 3, 'orders' => array(
+    $vorder('v1', 'kurage', 'standard_with_support', 300000, 'toritsugi_a', 'paid', array('paid_at' => $now - 8)),   // A の受託制作・支払い済み
+    $vorder('v2', 'oss', 'oss_standard', 100000, 'toritsugi_a', 'unpaid'),                                          // A の入金待ち
+    $vorder('v3', 'kurage', 'standard_with_support', 300000, 'toritsugi_b', 'paid'),                                // B の成約
+))));
+file_put_contents(KAPP_VIBE_PAYOUTS, json_encode(array('payouts' => array(
+    array('agent' => 'toritsugi_a', 'order_ids' => array('v1'), 'at' => $now - 3),
+))));
+
 /* ---- 鍵 ---- */
 $keyA = kapp_mcp_key_for('@Toritsugi_A');
 check('鍵は 𝕏 のID.40桁', (bool)preg_match('/^toritsugi_a\.[0-9a-f]{40}$/', $keyA), true);
@@ -75,7 +95,9 @@ check('形の違う鍵は通らない', kapp_mcp_agent_from_key('toritsugi_a'), 
 $pub = realpath(__DIR__ . '/../public');
 foreach (array('mcp.php', 'kapp_mcp.php', 'kapp_lib.php', 'kapp_usecases.php', 'kapp_categories.php') as $f) { copy($pub . '/' . $f, $tmp . '/web/' . $f); }
 file_put_contents($tmp . '/web/kapp_config.php', "<?php\ndefine('KAPP_DATA_DIR', " . var_export(KAPP_DATA_DIR, true) . ");\n"
-    . "define('KAPP_AGENTS_JSON', " . var_export(KAPP_AGENTS_JSON, true) . ");\ndefine('KAPP_MCP_SECRET', " . var_export($secret, true) . ");\n");
+    . "define('KAPP_AGENTS_JSON', " . var_export(KAPP_AGENTS_JSON, true) . ");\ndefine('KAPP_MCP_SECRET', " . var_export($secret, true) . ");\n"
+    . "define('KAPP_VIBE_PLANS', " . var_export(KAPP_VIBE_PLANS, true) . ");\ndefine('KAPP_VIBE_ORDERS', " . var_export(KAPP_VIBE_ORDERS, true) . ");\n"
+    . "define('KAPP_VIBE_PAYOUTS', " . var_export(KAPP_VIBE_PAYOUTS, true) . ");\n");
 // mcp.php は kapp_lib.php を先に読むので、台帳の場所は auto_prepend で先に決める
 file_put_contents($tmp . '/web/pre.php', "<?php require __DIR__ . '/kapp_config.php';\n");
 $port = 0;
@@ -111,7 +133,7 @@ $r = http($port, 'POST', '/mcp.php', array('jsonrpc' => '2.0', 'method' => 'noti
 check('通知は 202・本文なし', array($r[0], $r[1]), array(202, ''));
 $r = http($port, 'POST', '/mcp.php', array('jsonrpc' => '2.0', 'id' => 2, 'method' => 'tools/list'));
 $names = array(); foreach ($r[2]['result']['tools'] as $t) { $names[] = $t['name']; }
-check('道具は5つ', $names, array('kapp_program', 'kapp_products', 'kapp_product', 'kapp_referral_link', 'kapp_my_sales'));
+check('道具は6つ', $names, array('kapp_program', 'kapp_products', 'kapp_product', 'kapp_services', 'kapp_referral_link', 'kapp_my_sales'));
 $r = http($port, 'GET', '/mcp.php', null, array('Accept: text/event-stream'));
 check('SSE の GET は 405', $r[0], 405);
 $r = http($port, 'POST', '/mcp.php', '{こわれた');
@@ -173,6 +195,35 @@ $r = call($port, 'kapp_referral_link', array('url' => 'https://kappstore.exbridg
 check('紹介リンク: 他人の紹介元は付け替える', $r[2]['referral_url'], 'https://kappstore.exbridge.jp/c-bousai?agent=toritsugi_a#top');
 $r = call($port, 'kapp_referral_link', array('url' => 'https://example.com/'), $A);
 check('紹介リンク: よそのサイトはエラー', $r[1], true);
+$r = call($port, 'kapp_referral_link', array('url' => 'https://evilexbridge.jp/'), $A);
+check('紹介リンク: 名前の似たよそのサイトはエラー', $r[1], true);
+$r = call($port, 'kapp_referral_link', array('url' => 'https://exbridge.jp/contact.php'), $A);
+check('紹介リンク: ご相談フォームは agent= を付ける', $r[2]['referral_url'], 'https://exbridge.jp/contact.php?agent=toritsugi_a');
+$r = call($port, 'kapp_referral_link', array('url' => 'https://kurage.exbridge.jp/vibe-oss.html'), $A);
+check('紹介リンク: ほかの当社ページは入口を通す', $r[2]['referral_url'],
+    'https://kurage.exbridge.jp/vibe-ref.php?agent=toritsugi_a&to=' . rawurlencode('https://kurage.exbridge.jp/vibe-oss.html'));
+
+/* 受託制作 */
+$brands = kapp_mcp_vibe_brands();
+$r = call($port, 'kapp_services', array());
+$sv = array(); foreach ($r[2]['services'] as $x) { $sv[$x['brand'] . '/' . $x['plan']] = $x; }
+check('受託: 鍵なしでもプランと価格は読める（kurage 側の定義と同じ額）', $sv['kurage/standard_with_support']['price_excl_tax_jpy'],
+    (int)$brands['kurage']['plans']['standard_with_support']['amount']);
+check('受託: 税込', $sv['kurage/standard_with_support']['price_incl_tax_jpy'], (int)floor($brands['kurage']['plans']['standard_with_support']['amount'] * 1.1));
+check('受託: 鍵なしは率もリンクも返さない', array(isset($sv['kurage/standard_with_support']['commission_rate']), isset($sv['kurage/standard_with_support']['referral_order_url'])), array(false, false));
+check('受託: 専用ブランドはほかの人に見せない', isset($sv['uchinai/standalone']), false);
+$r = call($port, 'kapp_services', array(), $A);
+$sv = array(); foreach ($r[2]['services'] as $x) { $sv[$x['brand'] . '/' . $x['plan']] = $x; }
+check('受託: 取次店の率（30%）と手数料', array($sv['kurage/standard_with_support']['commission_rate'], $sv['kurage/standard_with_support']['commission_jpy_excl_tax']),
+    array(0.30, (int)floor($brands['kurage']['plans']['standard_with_support']['amount'] * 0.30)));
+check('受託: 注文ページの紹介リンク', $sv['oss/oss_standard']['referral_order_url'], 'https://kurage.exbridge.jp/vibe-prototype.php?brand=oss&plan=oss_standard&agent=toritsugi_a');
+check('受託: 2日シリーズとご相談フォームの紹介リンク', array($r[2]['other'][0]['referral_page_url'], $r[2]['other'][1]['referral_page_url']),
+    array('https://kappstore.exbridge.jp/ai-2days?agent=toritsugi_a', 'https://exbridge.jp/contact.php?agent=toritsugi_a'));
+$keyB = kapp_mcp_key_for('toritsugi_b');
+$r = call($port, 'kapp_services', array(), array('X-Kapp-Key: ' . $keyB));
+$sv = array(); foreach ($r[2]['services'] as $x) { $sv[$x['brand'] . '/' . $x['plan']] = $x; }
+check('受託: 特約店は制作50%・保守0%（プランの上書き）', array((float)$sv['kurage/standard_with_support']['commission_rate'], (float)$sv['kurage/maintenance']['commission_rate']), array(0.50, 0.0));
+check('受託: 特約店には自分の専用ブランドが出る', isset($sv['uchinai/standalone']), true);
 
 /* 成約 */
 $r = call($port, 'kapp_my_sales', array());
@@ -180,9 +231,13 @@ check('成約: 鍵なしはエラー', $r[1], true);
 $r = call($port, 'kapp_my_sales', array(), $A);
 $nos = array(); foreach ($r[2]['orders'] as $o) { $nos[] = $o['order_no'] . ':' . $o['status']; }
 sort($nos);
-check('成約: 自分の紹介だけ（他人・紹介なし・いたずらは出ない）', $nos, array('KAS-TEST-o1:paid', 'KAS-TEST-o2:unpaid', 'KAS-TEST-o3:cancelled'));
-check('成約: 確定は入金済みだけ', array($r[2]['summary']['confirmed'], $r[2]['summary']['confirmed_fee_excl_tax_jpy'], $r[2]['summary']['confirmed_fee_incl_tax_jpy']), array(1, 5000, 5500));
-check('成約: 入金待ち', array($r[2]['summary']['waiting_payment'], $r[2]['summary']['waiting_fee_excl_tax_jpy']), array(1, 9000));
+check('成約: 自分の紹介だけ・App Store と受託制作の両方（他人・紹介なし・いたずらは出ない）', $nos,
+    array('KAS-TEST-o1:paid', 'KAS-TEST-o2:unpaid', 'KAS-TEST-o3:cancelled', 'VP-TEST-v1:paid', 'VP-TEST-v2:unpaid'));
+check('成約: 新しい順', $r[2]['orders'][0]['order_no'], 'VP-TEST-v1');
+check('成約: 確定は入金済みだけ（5,000＋90,000）', array($r[2]['summary']['confirmed'], $r[2]['summary']['confirmed_fee_excl_tax_jpy'], $r[2]['summary']['confirmed_fee_incl_tax_jpy']), array(2, 95000, 104500));
+check('成約: 入金待ち（9,000＋30,000）', array($r[2]['summary']['waiting_payment'], $r[2]['summary']['waiting_fee_excl_tax_jpy']), array(2, 39000));
+check('成約: お振込み済みと、これから', array($r[2]['summary']['paid_out'], $r[2]['summary']['paid_out_fee_incl_tax_jpy'], $r[2]['summary']['not_yet_paid_out_fee_incl_tax_jpy']), array(1, 99000, 5500));
+check('成約: 受託制作は source=service', $r[2]['orders'][0]['source'], 'service');
 $leak = false;
 foreach (array('秘密', 'himitsu', 'okyaku', 'toko1', 'tok') as $w) { if (strpos($r[3], $w) !== false) { $leak = true; } }
 check('成約: お客様の名前・連絡先・注文の鍵が出ない', $leak, false);
