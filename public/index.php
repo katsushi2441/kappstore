@@ -256,6 +256,39 @@ kapp_header('業務システムと導入キットのお店', $logged_in, $user, 
     </a>
   <?php endforeach; ?>
   </div>
+  <?php /* X-Direct Kurage Mind の区画（2026-12-21 ユーザー「kappstore のトップにも Mind の区画を入れて」）。
+           冊数と本6冊（『AIシステム基盤の作り方』『Mindのビジョン』は必ず先頭・残りは新しい順。同日ユーザー指示「2つは必ず入れて」）は、同じサーバーの Mind のデータ（exdirect/mind/data/mind.sqlite）を読むだけで出す。読めなければ区画ごと出さない。
+           関数を足すと名前がぶつかるおそれがあるので、ここに直接書く。 */
+  $top_mind = array(); $top_mind_n = 0;
+  try {
+    $top_md = new PDO('sqlite:/home/users/1/exbridge/web/exbridge_jp/exdirect/mind/data/mind.sqlite', null, null, array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::SQLITE_ATTR_OPEN_FLAGS => PDO::SQLITE_OPEN_READONLY));
+    $top_mind_n = (int)$top_md->query("SELECT COUNT(*) FROM books WHERE status='public' AND price_yen>0")->fetchColumn();
+    foreach ($top_md->query("SELECT slug,title,subtitle FROM books WHERE status='public' AND price_yen>0 ORDER BY CASE slug WHEN 'ai-kiban' THEN 0 WHEN 'mind-vision' THEN 1 ELSE 2 END, created_at DESC, slug LIMIT 6") as $r) {
+      $t = (string)$r['title']; $u = trim((string)$r['subtitle']);
+      if ($u === '' && preg_match('/^(.+?)\s*[―｜]\s*(.+)$/u', $t, $m)) { $t = $m[1]; $u = $m[2]; }
+      if (preg_match('/^[a-z0-9-]+$/', (string)$r['slug'])) { $top_mind[] = array((string)$r['slug'], $t, $u); }
+    }
+    $top_md = null;
+  } catch (Throwable $e) { $top_mind = array(); }
+  if ($top_mind): ?>
+  <style>.top-mind{background:linear-gradient(180deg,#e7f3f2,#fff);border:1px solid var(--panel-line);border-radius:16px;padding:16px 18px;margin:0 0 26px;overflow-wrap:anywhere}
+  .top-mind h2{font-size:18px;line-height:1.5;margin:2px 0 6px}.top-mind p{font-size:14px;line-height:1.8;margin:0 0 12px}
+  .top-mind .bk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:0 0 12px}
+  .top-mind .bk a{display:block;text-decoration:none;color:inherit;font-size:12.5px;line-height:1.5;font-weight:700}
+  .top-mind .bk img{display:block;width:100%;height:auto;border:1px solid #e2e8f0;border-radius:4px;box-shadow:0 3px 10px rgba(15,23,42,.15);background:#fff;margin:0 0 6px}
+  @media(max-width:720px){.top-mind .bk{grid-template-columns:repeat(3,minmax(0,1fr))}}</style>
+  <section class="top-mind" aria-labelledby="top-mind-h">
+    <span style="font-size:12.5px;font-weight:700;color:var(--teal-deep)">AIが読める電子書籍のストア</span>
+    <h2 id="top-mind-h">X-Direct Kurage Mind</h2>
+    <p>このストアの業務システムや導入キットの作り方・入れ方を、電子書籍にして販売しています。時事の調べものの本もあわせて、いま<?php echo (int)$top_mind_n; ?>冊あります。どの本も、Claude Code などの AI に読ませて、AI と一緒に読み進められます。</p>
+    <div class="bk">
+    <?php foreach ($top_mind as $b): ?>
+      <a href="https://www.exdirect.net/mind/<?php echo kapp_h($b[0]); ?>#ref=kapp-top-mind" target="_blank" rel="noopener"><img src="https://www.exdirect.net/mind/pub/<?php echo kapp_h($b[0]); ?>/cover.jpg" alt="電子書籍『<?php echo kapp_h($b[1]); ?>』の表紙" width="960" height="1536" loading="lazy"><?php echo kapp_h($b[1]); ?></a>
+    <?php endforeach; ?>
+    </div>
+    <a class="btn" href="https://www.exdirect.net/mind/#ref=kapp-top-mind" target="_blank" rel="noopener">本の一覧を見る（X-Direct Kurage Mind）</a>
+  </section>
+  <?php endif; ?>
   <?php endif; ?>
   <?php /* 商品カードは h3。h1 の次が h3 だと見出しの階層が飛ぶので、
            一覧そのものの見出しをここに置く（自社のkseo診断の指摘）。 */ ?>
