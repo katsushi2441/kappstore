@@ -83,6 +83,12 @@ def main():
         if du.startswith("https://katsushi2441.github.io/vwork/articles/"):
             a["demo_url"] = du.replace("https://katsushi2441.github.io/vwork/articles/", "https://exbridge.jp/vibeblog/")
             print("   demo_url →", a["demo_url"])
+        dp = os.path.join(outdir, i + ".demo.txt")   # デモの URL を替えるときだけ置く（1行・https のみ）
+        if os.path.exists(dp):
+            nd = open(dp, encoding="utf-8").read().strip()
+            if nd.startswith("https://") and nd != a.get("demo_url", ""):
+                print("   demo_url", a.get("demo_url", ""), "→", nd)
+                a["demo_url"] = nd
     if not go:
         print("（--go で送ります）")
         return
