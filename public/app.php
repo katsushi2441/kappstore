@@ -11,6 +11,7 @@ kapp_handle_auth_links('app.php?id=' . rawurlencode($id));
 // これが無いと、代理店が紹介した成約に手数料を付けられない。
 $agent_q = isset($_GET['agent']) ? (string)$_GET['agent'] : '';
 $agent_q = preg_match('/^@?[0-9A-Za-z_]{1,20}$/', $agent_q) ? kapp_norm_user($agent_q) : '';
+if ($kapp_ref !== '') { $agent_q = $kapp_ref; }   // 30日のうちに先に踏んだリンクが勝つ
 if ($agent_q !== '' && session_status() === PHP_SESSION_ACTIVE) { $_SESSION['kapp_agent'] = $agent_q; }
 $order_qs = function ($id) use ($agent_q) {
     return 'order.php?app=' . rawurlencode($id) . ($agent_q !== '' ? '&amp;agent=' . rawurlencode($agent_q) : '');

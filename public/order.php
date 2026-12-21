@@ -20,6 +20,7 @@ $token = isset($_GET['t']) ? (string)$_GET['t'] : '';
 // 紹介した販売代理店。商品ページから ?agent= で引き継ぐ。
 // 注文が成立するまで持ち回る必要があるので、セッションにも控える。
 $agent_in = isset($_GET['agent']) ? (string)$_GET['agent'] : (isset($_POST['agent']) ? (string)$_POST['agent'] : '');
+if ($kapp_ref !== '') { $agent_in = $kapp_ref; }   // 30日のうちに先に踏んだリンクが勝つ
 if ($agent_in !== '' && preg_match('/^@?[0-9A-Za-z_]{1,20}$/', $agent_in)) {
     if (session_status() === PHP_SESSION_ACTIVE) { $_SESSION['kapp_agent'] = kapp_norm_user($agent_in); }
 } elseif (session_status() === PHP_SESSION_ACTIVE && isset($_SESSION['kapp_agent'])) {

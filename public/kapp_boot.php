@@ -25,6 +25,9 @@ if (empty($_SESSION['kapp_csrf'])) {
 }
 $csrf = (string)$_SESSION['kapp_csrf'];
 
+// 紹介リンク（?agent=）はどのページで踏んでも覚える。先に覚えている紹介元があればそちら（先勝ち）。
+$kapp_ref = kapp_ref_remember(isset($_GET['agent']) ? (string)$_GET['agent'] : '');
+
 /** POSTのCSRFトークンを検証する。 */
 function kapp_csrf_ok($csrf) {
     $sent = isset($_POST['csrf']) ? (string)$_POST['csrf'] : '';

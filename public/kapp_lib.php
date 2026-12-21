@@ -600,6 +600,34 @@ function kapp_admin_cancel_order($order_id) {
     });
 }
 
+/* 紹介リンクを覚える（30日・先勝ち）。kurage 側の vibe_ref_remember() と同じ決まり・同じ Cookie。
+ * 記事にリンクを置いて紹介する取次店は、読者の 𝕏 を先に登録できないので、
+ * リンクを踏んだブラウザに紹介元を覚えさせる。覚えている間は書き換えない。 */
+if (!defined('KAPP_REF_COOKIE')) { define('KAPP_REF_COOKIE', 'kurage_agent_ref'); }
+if (!defined('KAPP_REF_DAYS'))   { define('KAPP_REF_DAYS', 30); }
+
+function kapp_ref_current() {
+    $v = isset($_COOKIE[KAPP_REF_COOKIE]) ? kapp_norm_user($_COOKIE[KAPP_REF_COOKIE]) : '';
+    if (!preg_match('/^[0-9a-z_]{1,20}$/', $v)) { return ''; }
+    return kapp_find_agent($v) ? $v : '';
+}
+
+function kapp_ref_remember($handle) {
+    $cur = kapp_ref_current();
+    if ($cur !== '') { return $cur; }
+    $h = kapp_norm_user($handle);
+    if (!preg_match('/^[0-9a-z_]{1,20}$/', $h) || !kapp_find_agent($h)) { return ''; }
+    if (!headers_sent()) {
+        $age = KAPP_REF_DAYS * 86400;
+        header('Set-Cookie: ' . KAPP_REF_COOKIE . '=' . $h
+            . '; Max-Age=' . $age
+            . '; Expires=' . gmdate('D, d M Y H:i:s', time() + $age) . ' GMT'
+            . '; Path=/; Domain=.exbridge.jp; Secure; HttpOnly; SameSite=Lax', false);
+    }
+    $_COOKIE[KAPP_REF_COOKIE] = $h;
+    return $h;
+}
+
 function kapp_create_order($user, $app, $billing, $contact, $method, $email = '', $agent = '', $spam = '') {
     $price = kapp_price_parts(isset($app['price']) ? $app['price'] : 0);
     // 紹介した代理店と、そのときの率を注文に控える。あとから率を変えても
