@@ -38,18 +38,20 @@ if ($id === '') {
     $canon = KB_BASE . 'busshitsu/';
     $ld = array(
         array('@context' => 'https://schema.org', '@type' => 'CollectionPage', 'name' => '化学物質の法規制一覧', 'url' => $canon, 'description' => $desc, 'inLanguage' => 'ja',
+              'dateModified' => kb_data_date() ?: null, 'mainEntity' => array('@id' => KB_BASE . 'busshitsu/#dataset'),
               'isPartOf' => array('@type' => 'WebSite', 'name' => 'Kurage App Store', 'url' => KB_BASE)),
+        array('@context' => 'https://schema.org') + kb_dataset_ld($total, $desc),
         array('@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => array(
             array('@type' => 'ListItem', 'position' => 1, 'name' => 'Kurage App Store', 'item' => KB_BASE),
             array('@type' => 'ListItem', 'position' => 2, 'name' => '化学物質の法規制一覧', 'item' => $canon))),
     );
-    kb_head($title, $desc, $canon, false, json_encode($ld, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+    kb_head($title, $desc, $canon, false, json_encode(kb_ld_clean($ld), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
     kapp_header('化学物質の法規制一覧', $logged_in, $user, $is_seller, $is_admin);
     echo kb_style() . '<main class="wrap"><section>'
        . '<p style="font-size:12.5px"><a href="index.php">Kurage App Store</a> › 化学物質の法規制一覧</p>'
        . '<h1>化学物質の法規制一覧（化管法・安衛法）</h1>'
        . '<p class="lead" style="overflow-wrap:anywhere">化管法（PRTR）の指定化学物質と、労働安全衛生法でラベル表示・SDS 交付の義務の対象になる物を、法令の一覧から1物質1ページにしました。'
-       . number_format($total) . '物質のうち、化管法の第一種指定化学物質 ' . $n1 . '（うち特定第一種 ' . $nt . '）・第二種指定化学物質 ' . $n2 . '、安衛法の一覧にだけ名称がある物 ' . number_format($na) . '。化管法の物質のうち ' . $both . ' は、安衛法の一覧にも同じ名称（別名を含む）で載っています。</p>'
+       . number_format($total) . '物質のうち、化管法の第一種指定化学物質 ' . $n1 . '（うち特定第一種 ' . $nt . '）・第二種指定化学物質 ' . $n2 . '、安衛法の一覧にだけ名称がある物 ' . number_format($na) . '。化管法の物質のうち ' . $both . ' は、安衛法の一覧にも同じ名称（別名を含む）で載っています。' . kb_lead_source() . '</p>' . kb_meta_line($total)
        . '<p><input id="kb-q" type="search" placeholder="物質名で絞り込む（例：トルエン）" style="width:100%;max-width:520px;font-size:16px;padding:9px 12px;border:1px solid var(--panel-line);border-radius:10px"></p>'
        . '</section>';
     $sec = array('t' => '化管法 特定第一種指定化学物質', '1' => '化管法 第一種指定化学物質', '2' => '化管法 第二種指定化学物質', 'a' => '安衛法 ラベル表示・SDS 交付の義務の対象物（化管法の一覧に同じ名称が無い物）');
@@ -101,6 +103,7 @@ $lead .= implode('で、', $parts) . ($a && $a['from'] !== '' ? '。' : 'です�
 if ($p && !$a) { $lead .= '安衛法のラベル表示・SDS 交付の義務の対象物の一覧には、同じ名称（別名を含む）は見つかりませんでした（群の名称で載っていることがあります）。'; }
 if ($a && !$p) { $lead .= '化管法の指定化学物質の一覧には、同じ名称（別名を含む）は見つかりませんでした（「〇〇化合物」などの群の名称で載っていることがあります）。'; }
 $desc = mb_substr($lead, 0, 150, 'UTF-8');
+$lead .= kb_lead_source();
 
 // 関連する物質: 同じ一覧の前後の番号・同じ元素等への換算の群
 $keys = array_keys($E);
@@ -136,7 +139,8 @@ $faq[] = array($shortName . 'の CAS 番号は載っていますか？', '載せ
 $ld = array(
     array('@context' => 'https://schema.org', '@type' => 'WebPage', 'name' => $title, 'url' => $canon, 'description' => $desc, 'inLanguage' => 'ja',
           'about' => array('@type' => 'ChemicalSubstance', 'name' => $name),
-          'isPartOf' => array('@type' => 'WebSite', 'name' => 'Kurage App Store', 'url' => KB_BASE)),
+          'dateModified' => kb_data_date() ?: null, 'isBasedOn' => kb_ld_sources(),
+          'isPartOf' => array(array('@type' => 'WebSite', 'name' => 'Kurage App Store', 'url' => KB_BASE), array('@type' => 'Dataset', '@id' => KB_BASE . 'busshitsu/#dataset', 'name' => '化学物質の法規制一覧', 'url' => KB_BASE . 'busshitsu/'))),
     array('@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => array(
         array('@type' => 'ListItem', 'position' => 1, 'name' => 'Kurage App Store', 'item' => KB_BASE),
         array('@type' => 'ListItem', 'position' => 2, 'name' => '化学物質の法規制一覧', 'item' => KB_BASE . 'busshitsu/'),
@@ -145,7 +149,7 @@ $ld = array(
         return array('@type' => 'Question', 'name' => $qa[0], 'acceptedAnswer' => array('@type' => 'Answer', 'text' => $qa[1]));
     }, $faq)),
 );
-kb_head($title, $desc, $canon, false, json_encode($ld, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+kb_head($title, $desc, $canon, false, json_encode(kb_ld_clean($ld), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
 kapp_header('化学物質の法規制一覧', $logged_in, $user, $is_seller, $is_admin);
 echo kb_style() . '<main class="wrap narrow"><section>'
    . '<p style="font-size:12.5px;overflow-wrap:anywhere"><a href="index.php">Kurage App Store</a> › <a href="busshitsu/">化学物質の法規制一覧</a> › ' . kapp_h($shortName) . '</p>'
@@ -154,7 +158,7 @@ if ($p) { echo '<span class="kb-tag on">化管法 ' . ($p['kind'] === 1 ? '第�
 else { echo '<span class="kb-tag off">化管法の一覧に同じ名称なし</span>'; }
 if ($a) { echo '<span class="kb-tag on">安衛法 ラベル・SDS の対象' . ($a['from'] !== '' ? '（' . substr($a['from'], 0, 4) . '年' . (int)substr($a['from'], 5, 2) . '月から）' : '') . '</span>'; }
 else { echo '<span class="kb-tag off">安衛法の一覧に同じ名称なし</span>'; }
-echo '</p><p class="lead" style="overflow-wrap:anywhere">' . kapp_h($lead) . '</p></section>';
+echo '</p><p class="lead" style="overflow-wrap:anywhere">' . kapp_h($lead) . '</p>' . kb_meta_line(count($E)) . '</section>';
 
 if ($p) {
     echo '<h2 class="kb-h2">化管法（PRTR）の一覧</h2><table class="kb-t">'

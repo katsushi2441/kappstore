@@ -96,6 +96,58 @@ function kb_disp(string $s): string
 }
 function kb_url(string $id): string { return KB_BASE . 'busshitsu/' . $id; }
 
+/** 元の一覧を写した日（busshitsu_src/VERSION.txt の各製品の最後の更新日のうち新しいほう・Y-m-d）。無ければ空。 */
+function kb_data_date(): string
+{
+    static $d = null;
+    if ($d !== null) { return $d; }
+    $d = '';
+    $t = @file_get_contents(__DIR__ . '/busshitsu_src/VERSION.txt');
+    if ($t !== false && preg_match_all('/\b(\d{4}-\d{2}-\d{2})\b/', $t, $m)) { $d = max($m[1]); }
+    return $d;
+}
+/** 2026-12-20 → 2026年12月20日 */
+function kb_ymd(string $d): string
+{
+    return preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $d, $m) ? $m[1] . '年' . (int)$m[2] . '月' . (int)$m[3] . '日' : $d;
+}
+/** 冒頭の要約に添える出どころの一文（全ページ共通）。 */
+function kb_lead_source(): string
+{
+    $d = kb_data_date();
+    return '出どころは e-Gov 法令検索の化管法施行令・労働安全衛生法施行令・労働安全衛生規則の一覧（環境省・厚生労働省の一覧と突き合わせ済み）' . ($d !== '' ? 'で、' . kb_ymd($d) . 'に更新しました。' : 'です。');
+}
+/** 見出しの下に出す「出典・最終更新日・件数」の1行（全ページ共通）。 */
+function kb_meta_line(int $total): string
+{
+    $d = kb_data_date();
+    return '<p class="kb-note" style="margin:4px 0 0;overflow-wrap:anywhere">出典：<a href="' . KB_EGOV_PRTR . '" rel="noopener">化管法施行令</a>・<a href="' . KB_EGOV_REI . '" rel="noopener">安衛令</a>・<a href="' . KB_EGOV_SOKU . '" rel="noopener">安衛則</a>（e-Gov 法令検索）'
+        . ($d !== '' ? '／最終更新日：<time datetime="' . kapp_h($d) . '">' . kapp_h(kb_ymd($d)) . '</time>' : '')
+        . '／収録：' . number_format($total) . '物質</p>';
+}
+/** 出典の法令（構造化データの isBasedOn / citation に入れる）。 */
+function kb_ld_sources(): array
+{
+    return array(
+        array('@type' => 'Legislation', 'name' => '特定化学物質の環境への排出量の把握等及び管理の改善の促進に関する法律施行令', 'legislationIdentifier' => '平成12年政令第138号', 'url' => KB_EGOV_PRTR),
+        array('@type' => 'Legislation', 'name' => '労働安全衛生法施行令', 'legislationIdentifier' => '昭和47年政令第318号', 'url' => KB_EGOV_REI),
+        array('@type' => 'Legislation', 'name' => '労働安全衛生規則', 'legislationIdentifier' => '昭和47年労働省令第32号', 'url' => KB_EGOV_SOKU),
+    );
+}
+/** 一覧全体の Dataset（一覧と1物質のページの両方から参照する）。 */
+function kb_dataset_ld(int $total, string $desc): array
+{
+    $d = kb_data_date();
+    $o = array('@type' => 'Dataset', '@id' => KB_BASE . 'busshitsu/#dataset', 'name' => '化学物質の法規制一覧（化管法の指定化学物質と安衛法のラベル表示・SDS 交付の義務の対象物）',
+        'description' => $desc, 'url' => KB_BASE . 'busshitsu/', 'inLanguage' => 'ja', 'isAccessibleForFree' => true,
+        'size' => number_format($total) . '物質',
+        'creator' => array('@type' => 'Organization', 'name' => '株式会社エクスブリッジ', 'url' => 'https://exbridge.jp/'),
+        'isBasedOn' => kb_ld_sources(),
+        'citation' => array('環境省「第一種／第二種指定化学物質リスト」', '厚生労働省「労働安全衛生法に基づくラベル表示・ＳＤＳ交付等の義務対象物質」'));
+    if ($d !== '') { $o['dateModified'] = $d; }
+    return $o;
+}
+
 /** 相対リンクを店のトップに向ける（/busshitsu/… はフォルダの形なので、共通ヘッダーの相対リンクがずれる）。 */
 function kb_head(string $title, string $desc, string $canonical, bool $noindex, string $jsonld): void
 {
@@ -152,3 +204,14 @@ function kb_sources(): string
         . '<li>法令の本文は著作権の目的となりません（著作権法第13条）。</li></ul>';
 }
 
+
+/** 構造化データから null の項目を外す（値が無いときに "dateModified": null を出さない）。 */
+function kb_ld_clean(array $a): array
+{
+    $o = array();
+    foreach ($a as $k => $v) {
+        if ($v === null) { continue; }
+        $o[$k] = is_array($v) ? kb_ld_clean($v) : $v;
+    }
+    return $o;
+}
