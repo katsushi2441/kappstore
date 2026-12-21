@@ -62,7 +62,12 @@ define('KHELP_OG_IMAGE', 'https://kappstore.exbridge.jp/helpdesk/ogp.png');
 define('KHELP_NAV', [['Kurage App Store', 'https://kappstore.exbridge.jp/#ref=helpdesk'], ['お問い合わせ', 'https://exbridge.jp/contact.php#ref=helpdesk']]);
 define('KHELP_FOOTER_HTML', '<p>X-Direct Kurage 保守サービス — 運営 <a href="https://exbridge.jp/profile.html#ref=helpdesk">株式会社エクスブリッジ</a>（名古屋市瑞穂区）</p>');
 define('KHELP_EXTRA_HEAD', "<script>(function(){var s=document.createElement('script');s.src='https://kappstore.exbridge.jp/simpletrack.php?url='+encodeURIComponent(location.href)+'&ref='+encodeURIComponent(document.referrer);document.head.appendChild(s)})();</script>");
+define('KHELP_EXTERNAL_ORDER_NOTE', 'ご紹介の販売店さまを通じたお客様のチケットは、こちらの注文ページで承ります。𝕏 のアカウントでログインし、このページと同じメールアドレスでご注文ください。ご入金の確認後、残り時間に足されます。');
 """ % {"hash": m.group(0), "tok": tok}
+# 紹介元（販売代理店）のあるお客様のチケットは kurage 側の注文ページへ送る（2026-12-21）。決まりは helpdesk_order_hook.php
+hook = (Path(__file__).resolve().parent / "helpdesk_order_hook.php").read_text(encoding="utf-8")
+assert hook.startswith("<?php\n")
+config += "\n" + hook[len("<?php\n"):]
 cfg = KHELP / "config.php"
 cfg.write_text(config); cfg.chmod(0o600)
 

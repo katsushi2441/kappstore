@@ -67,7 +67,17 @@ heteml の素のPHPだけで動きます。**常駐プロセスもDBもポート
   （`SetEnvIf`・`RewriteRule` の `E=` のどちらでも届かなかった。2026-12-21 実測）。
 - 手数料の率・紹介リンクの決まりは `kapp_lib.php` の値をそのまま使う（ここで別の計算を持たない）。
 
-## 販売者
+## 保守サービス（/helpdesk/）と販売代理店（2026-12-21）
+
+`/helpdesk/` は製品 Kurage Help（`../khelp/helpdesk/`）で、代理店の仕組みを持たない（2026-12-17 の分担: 手数料の精算は kurage 側だけ）。
+ここで直接チケットを買うと代理店の手数料が出ないので、**紹介元のあるお客様は kurage 側の注文ページ（保守 10時間チケット）へ送る**。
+
+- 決まりは `scripts/helpdesk_order_hook.php`（`helpdesk_deploy.py` が config.php の末尾に写す）。確認は `php scripts/check_helpdesk_hook.php`。
+- 紹介元の見つけ方: kurage 側のお客様台帳のメールアドレス → この店の注文のメールアドレス → ブラウザが覚えている紹介元（30日）。取扱中の代理店だけ。
+- kurage 側で入金済みになると、`vibe_helpdesk.php` が `/helpdesk/` へ時間を足す（お客様のメールアドレスで突き合わせる）。
+- kurage 側の注文ページは 𝕏 のログインが要る。
+
+
 
 当面は `KAPP_ADMIN`（`xb_bittensor`）のみが販売します。将来のマーケットプレイス化に
 備えて登録の受け口は開けてあり、**承認フラグ**で出品を止めています。管理者は
