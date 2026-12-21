@@ -651,6 +651,20 @@ function kapp_customer_agent($user) {
     return '';
 }
 
+/** お客様が代理店に付いた経路（kurage 側の vibe_customer_via と同じ）。印の無い記録は customer。 */
+function kapp_customer_via($user) {
+    $u = kapp_norm_user($user);
+    if ($u === '' || !is_readable(KAPP_CUSTOMERS_JSON)) { return ''; }
+    $d = json_decode((string)@file_get_contents(KAPP_CUSTOMERS_JSON), true);
+    if (!is_array($d) || !isset($d['customers']) || !is_array($d['customers'])) { return ''; }
+    foreach ($d['customers'] as $c) {
+        if (!is_array($c) || !isset($c['x']) || kapp_norm_user($c['x']) !== $u) { continue; }
+        if (empty($c['agent'])) { return ''; }
+        return !empty($c['agent_via']) ? (string)$c['agent_via'] : 'customer';
+    }
+    return '';
+}
+
 /**
  * 成約したお客様を代理店に紐づける。すでに代理店が付いているお客様は変えない。
  * 書き方（ロック・項目）は kurage 側の vibe_customers_update / vibe_link_customer と同じ。
@@ -685,7 +699,7 @@ function kapp_link_customer($agent, $user, $billing) {
         $rec = $data['customers'][$hit];
         if ($name !== '' && empty($rec['billing_name'])) { $rec['billing_name'] = $name; }
     }
-    $rec['agent'] = $a_u; $rec['agent_at'] = date('c');
+    $rec['agent'] = $a_u; $rec['agent_at'] = date('c'); $rec['agent_via'] = 'link';
     if ($hit === null) { $data['customers'][] = $rec; } else { $data['customers'][$hit] = $rec; }
     $json = json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     $ok = false;
@@ -701,6 +715,8 @@ function kapp_create_order($user, $app, $billing, $contact, $method, $email = ''
     // 代理店が先に登録したお客様は、どのリンクから来てもその代理店（kurage の注文ページと同じ順）
     $registered = kapp_customer_agent($user);
     if ($registered !== '') { $agent = $registered; }
+    // 経路を注文に控える（紹介リンクの成約は、代理店にお客様の名前を見せない）
+    $agent_via = ($registered !== '') ? kapp_customer_via($user) : 'link';
     // 紹介した代理店と、そのときの率を注文に控える。あとから率を変えても
     // 過去の成約の手数料が動かないようにする（vibe 側と同じ考え方）。
     $a = kapp_find_agent($agent);
@@ -714,7 +730,7 @@ function kapp_create_order($user, $app, $billing, $contact, $method, $email = ''
     $token = kapp_random_hex(16);
     $result = kapp_ledger_update(KAPP_ORDERS, 'orders',
         function (&$data) use ($user, $app, $billing, $contact, $method, $email, $price,
-                               $agent_key, $agent_rate, $agent_type, $agent_ref, $token, $spam) {
+                               $agent_key, $agent_rate, $agent_type, $agent_ref, $agent_via, $token, $spam) {
             // 本数の上限は、台帳の鍵を持ったまま数える（同時に2人が注文しても1本を超えない）
             $left = kapp_left_at_price($app, $data['orders']);
             if ($left !== null && $left <= 0) {
@@ -743,6 +759,7 @@ function kapp_create_order($user, $app, $billing, $contact, $method, $email = ''
                 'agent'        => $agent_key,
                 'agent_rate'   => $agent_rate,
                 'agent_type'   => $agent_type,
+                'agent_via'    => $agent_key !== '' ? $agent_via : '',
                 // 照合できたかに関わらず、渡された紹介元を控える
                 'agent_ref'    => $agent_ref,
                 // 無料アプリは注文と同時に購入済みにする（決済を挟まない）
@@ -848,7 +865,7 @@ function kapp_find_order_any($id) {
  * （PayPalは kapp_mark_paid が決済完了時に呼ばれる）。
  */
 function kapp_admin_mark_paid($order_id, $note = '') {
-    return kapp_ledger_update(KAPP_ORDERS, 'orders', function (&$data) use ($order_id, $note) {
+    $r = kapp_ledger_update(KAPP_ORDERS, 'orders', function (&$data) use ($order_id, $note) {
         foreach ($data['orders'] as $i => $order) {
             if ($order['id'] === $order_id) {
                 if ($order['status'] === 'paid') { return array(false, 'すでに入金済みです'); }
@@ -862,6 +879,8 @@ function kapp_admin_mark_paid($order_id, $note = '') {
         }
         return array(false, '注文が見つかりません');
     });
+    if (!empty($r[0])) { kapp_notify_agent_paid(kapp_find_order_any($order_id)); }
+    return $r;
 }
 
 /** 入金の記録を取り消す（間違えて押したとき） */
@@ -889,13 +908,15 @@ function kapp_admin_unmark_paid($order_id) {
 function kapp_mark_paid($user, $order_id, $paypal_id, $token = '') {
     $user = kapp_norm_user($user);
     $token = (string)$token;
-    return kapp_ledger_update(KAPP_ORDERS, 'orders', function (&$data) use ($user, $order_id, $paypal_id, $token) {
+    $newly = false;   // 今回はじめて入金済みになったか（同じ決済の知らせを2回出さない）
+    $r = kapp_ledger_update(KAPP_ORDERS, 'orders', function (&$data) use ($user, $order_id, $paypal_id, $token, &$newly) {
         foreach ($data['orders'] as $i => $order) {
             $by_user  = ($user !== '' && kapp_norm_user($order['user']) === $user);
             $by_token = ($token !== '' && isset($order['token']) && is_string($order['token'])
                          && $order['token'] !== '' && hash_equals($order['token'], $token));
             if ($order['id'] === $order_id && ($by_user || $by_token)) {
                 if ($order['status'] === 'cancelled') { return array(false, 'このご注文は取り消されています。お手数ですが、お問い合わせください'); }
+                $newly = ($order['status'] !== 'paid');
                 $data['orders'][$i]['status'] = 'paid';
                 $data['orders'][$i]['paid_at'] = time();
                 $data['orders'][$i]['paypal_order_id'] = $paypal_id;
@@ -904,6 +925,37 @@ function kapp_mark_paid($user, $order_id, $paypal_id, $token = '') {
         }
         return array(false, '注文が見つかりません');
     });
+    if (!empty($r[0]) && $newly) { kapp_notify_agent_paid(kapp_find_order_any($order_id)); }
+    return $r;
+}
+
+/**
+ * 代理店へ、ご成約が確定したこと（＝ご入金を確認したこと）を知らせる。
+ * kurage 側の vibe_notify_agent_paid と同じ決まり・同じ文面:
+ * 知らせるのは入金のあと・お客様の名前は書かない・手数料0円は知らせない。
+ */
+function kapp_notify_agent_paid($order) {
+    if (!is_array($order) || empty($order['agent']) || $order['status'] !== 'paid') { return false; }
+    $a = kapp_find_agent($order['agent']);
+    if (!$a || empty($a['email'])) { return false; }
+    $amount = (int)(isset($order['amount']) ? $order['amount'] : 0);
+    $rate   = isset($order['agent_rate']) ? (float)$order['agent_rate'] : 0.0;
+    $fee    = (int)floor($amount * $rate);
+    if ($fee > $amount) { $fee = $amount; }
+    $fee_total = $fee + (int)floor($fee * 0.10);
+    if ($fee_total <= 0) { return false; }
+    $who = !empty($a['contact']) ? $a['contact'] : (!empty($a['company']) ? $a['company'] : '@' . $a['x']);
+    $body = $who . " 様\n\n"
+          . "ご紹介いただいたご注文のご入金を確認し、ご成約が確定しました。\n\n"
+          . "  商品        Kurage App Store　" . (isset($order['app_name']) ? $order['app_name'] : '') . "\n"
+          . "  受注金額    " . number_format($amount) . "円（税別）\n"
+          . "  販売手数料  " . (int)round($rate * 100) . "%\n"
+          . "  お支払額    " . number_format($fee_total) . "円（税込）\n\n"
+          . "お支払いは、ご入金の確認から10営業日以内に、ご登録の口座へお振込みします。\n"
+          . "明細は代理店のページでご確認いただけます。\n"
+          . "https://kurage.exbridge.jp/vibe-agent.php\n\n"
+          . "株式会社エクスブリッジ\nhttps://exbridge.jp/\n";
+    return kapp_mail($a['email'], '[Kurage] ご紹介のご成約が確定しました', $body);
 }
 
 /* ---------------- 通知メール ---------------- */
