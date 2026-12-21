@@ -628,8 +628,79 @@ function kapp_ref_remember($handle) {
     return $h;
 }
 
+/* お客様の台帳（kurage 側 vibe_data/customers.json）。代理店が先に登録したお客様の 𝕏 を見る。
+ * kurage の注文ページ（vibe-prototype.php）と同じ順にそろえる（2026-12-21）:
+ *   ① 代理店が先に登録したお客様（𝕏 でログインしている注文だけ分かる）
+ *   ② 紹介リンク（30日・先勝ち）
+ * ②で成約したら、その時点でお客様に紐づける（次からはどの入口でも同じ代理店）。 */
+if (!defined('KAPP_CUSTOMERS_JSON')) {
+    define('KAPP_CUSTOMERS_JSON', __DIR__ . '/../kurage_exbridge_jp/vibe_data/customers.json');
+}
+
+/** お客様に紐づいた代理店の 𝕏（取扱中だけ）。無ければ空。 */
+function kapp_customer_agent($user) {
+    $u = kapp_norm_user($user);
+    if ($u === '' || !is_readable(KAPP_CUSTOMERS_JSON)) { return ''; }
+    $d = json_decode((string)@file_get_contents(KAPP_CUSTOMERS_JSON), true);
+    if (!is_array($d) || !isset($d['customers']) || !is_array($d['customers'])) { return ''; }
+    foreach ($d['customers'] as $c) {
+        if (!is_array($c) || !isset($c['x']) || kapp_norm_user($c['x']) !== $u) { continue; }
+        $a = isset($c['agent']) ? kapp_norm_user($c['agent']) : '';
+        return ($a !== '' && kapp_find_agent($a)) ? $a : '';
+    }
+    return '';
+}
+
+/**
+ * 成約したお客様を代理店に紐づける。すでに代理店が付いているお客様は変えない。
+ * 書き方（ロック・項目）は kurage 側の vibe_customers_update / vibe_link_customer と同じ。
+ * 失敗しても注文は成立させるので、結果は見ない。
+ */
+function kapp_link_customer($agent, $user, $billing) {
+    $a_u = kapp_norm_user($agent); $c_u = kapp_norm_user($user);
+    if ($a_u === '' || $c_u === '' || $a_u === $c_u) { return false; }
+    if (!preg_match('/^[a-z0-9_]{1,15}$/', $c_u) || !file_exists(KAPP_CUSTOMERS_JSON)) { return false; }
+    $fp = @fopen(KAPP_CUSTOMERS_JSON, 'c+');
+    if (!$fp) { return false; }
+    if (!flock($fp, LOCK_EX)) { fclose($fp); return false; }
+    rewind($fp);
+    $raw = (string)stream_get_contents($fp);
+    $data = json_decode($raw, true);
+    // 読めない台帳を空で上書きしない
+    if (!is_array($data) || !isset($data['customers']) || !is_array($data['customers'])) {
+        flock($fp, LOCK_UN); fclose($fp); return false;
+    }
+    $hit = null;
+    foreach ($data['customers'] as $i => $c) {
+        if (is_array($c) && isset($c['x']) && kapp_norm_user($c['x']) === $c_u) { $hit = $i; break; }
+    }
+    if ($hit !== null && !empty($data['customers'][$hit]['agent'])) {
+        flock($fp, LOCK_UN); fclose($fp); return false;
+    }
+    $name = mb_substr(trim((string)$billing), 0, 100, 'UTF-8');
+    if ($hit === null) {
+        $rec = array('x' => $c_u, 'created_at' => date('c'), 'billing_name' => $name,
+                     'contact' => '', 'email' => '', 'tel' => '', 'zip' => '', 'addr' => '');
+    } else {
+        $rec = $data['customers'][$hit];
+        if ($name !== '' && empty($rec['billing_name'])) { $rec['billing_name'] = $name; }
+    }
+    $rec['agent'] = $a_u; $rec['agent_at'] = date('c');
+    if ($hit === null) { $data['customers'][] = $rec; } else { $data['customers'][$hit] = $rec; }
+    $json = json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    $ok = false;
+    if ($json !== false && $json !== '') {
+        rewind($fp); ftruncate($fp, 0); fwrite($fp, $json); fflush($fp); $ok = true;
+    }
+    flock($fp, LOCK_UN); fclose($fp);
+    return $ok;
+}
+
 function kapp_create_order($user, $app, $billing, $contact, $method, $email = '', $agent = '', $spam = '') {
     $price = kapp_price_parts(isset($app['price']) ? $app['price'] : 0);
+    // 代理店が先に登録したお客様は、どのリンクから来てもその代理店（kurage の注文ページと同じ順）
+    $registered = kapp_customer_agent($user);
+    if ($registered !== '') { $agent = $registered; }
     // 紹介した代理店と、そのときの率を注文に控える。あとから率を変えても
     // 過去の成約の手数料が動かないようにする（vibe 側と同じ考え方）。
     $a = kapp_find_agent($agent);
@@ -641,7 +712,7 @@ function kapp_create_order($user, $app, $billing, $contact, $method, $email = ''
     $agent_ref  = kapp_norm_user($agent);
     // ログインしない購入者を識別する鍵。注文完了メールのダウンロードURLに使う。
     $token = kapp_random_hex(16);
-    return kapp_ledger_update(KAPP_ORDERS, 'orders',
+    $result = kapp_ledger_update(KAPP_ORDERS, 'orders',
         function (&$data) use ($user, $app, $billing, $contact, $method, $email, $price,
                                $agent_key, $agent_rate, $agent_type, $agent_ref, $token, $spam) {
             // 本数の上限は、台帳の鍵を持ったまま数える（同時に2人が注文しても1本を超えない）
@@ -687,6 +758,12 @@ function kapp_create_order($user, $app, $billing, $contact, $method, $email = ''
             // 自分の注文（＝ダウンロード）へ戻れなくなる。
             return array(true, $order['id'], $order['token']);
         });
+    // リンクから来た有料のご注文は、この時点でお客様に紐づける（いたずらと判定した注文は除く）
+    if (!empty($result[0]) && $registered === '' && $agent_key !== '' && $spam === ''
+            && (int)$price['total'] > 0 && kapp_norm_user($user) !== '') {
+        kapp_link_customer($agent_key, $user, $billing);
+    }
+    return $result;
 }
 
 // ---------------- 注文フォームのいたずら対策（kvcart・exbridge.jp/contact.php と同じ型・2026-12-04） ----------------
