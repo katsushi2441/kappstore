@@ -8,3 +8,6 @@ define('KAPP_PAYPAL_CLIENT_ID', '');  // PayPal Smart Buttons の Client ID。�
 define('KAPP_MAIL_FROM', 'info@example.co.jp');
 // システム管理者。すべての通知メールの控えが Bcc で届きます。
 define('KAPP_ADMIN_EMAIL', 'admin@example.co.jp');
+// 取次店の AI がつなぐ MCP（/mcp）の鍵を作る秘密。32文字以上の推測されない文字列。
+// 替えると、取次店の全員の鍵が替わる（つなぎ直しが要る）。空なら鍵は出ない。
+define('KAPP_MCP_SECRET', '');

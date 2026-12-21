@@ -31,6 +31,8 @@ foreach (kapp_apps_published() as $app) {
     echo "  <url><loc>" . htmlspecialchars($loc, ENT_QUOTES, 'UTF-8') . "</loc>"
        . "<lastmod>{$mod}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>\n";
 }
+// 取次店の AI がつなぐ MCP の案内（2026-12-21）。lastmod はページを直した日
+echo "  <url><loc>{$base}mcp</loc><lastmod>" . date('Y-m-d', (int)@filemtime(__DIR__ . '/mcp.php')) . "</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>\n";
 // AI・IT・DXニュース（2026-11-07）。lastmod はデータを作り直した日・日ごとのページはその日
 $nw = @json_decode((string)@file_get_contents(__DIR__ . '/kapp_data/news.json'), true);
 if ($nw && !empty($nw['items'])) {

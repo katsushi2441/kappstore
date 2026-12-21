@@ -7,6 +7,10 @@ RewriteRule ^sitemap\.xml$ sitemap.php [L]
 # AIエージェント向けの発見ファイル(実体はPHPで台帳から動的生成)
 RewriteRule ^llms\.txt$ llms.php [L]
 RewriteRule ^catalog\.json$ catalog.php [L]
+# 取次店の AI がつなぐ MCP（2026-12-21）。/mcp。
+# 鍵は X-Kapp-Key ヘッダーか ?key= で受ける。この契約の PHP 8.3（FastCGI）には Authorization ヘッダーが届かない
+# （SetEnvIf・RewriteRule の E= のどちらでも届かないことを 2026-12-21 に実測）
+RewriteRule ^mcp$ mcp.php [L,QSA]
 # 分野ページ /c-<slug>（フォルダを掘ると共通ヘッダーの相対リンクが壊れるので平らな形）
 RewriteRule ^c-([a-z-]+)$ c.php?c=$1 [L,QSA]
 # 末尾の / 付き（/news/・/seido/・/news-bousai/ など）は、/ なしへ 302 で移す（2026-11-08）。
