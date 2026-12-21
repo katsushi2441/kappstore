@@ -47,7 +47,9 @@ $short = kapp_short_name($app);
 $dev = !empty($app['dev']);
 // contact.php は ?subject= で相談内容の欄を埋める（どの商品からの相談かが残る。ref は simpletrack で数える）
 // 計測の ref は #ref= に置く決まり（?ref= は Google・Bing が別URLとして拾う。2026-11-19）。#form へ飛ばすので ref は付けない
-$contact_url = 'https://exbridge.jp/contact.php?subject=' . rawurlencode('「' . $app['name'] . '」の導入について相談したい') . '#form';
+// 2026-12-22: 導入の相談（topic=consult）。製品名と来たページを問い合わせへ渡し、どの商品ページから相談が来たかを残す
+$contact_url = 'https://exbridge.jp/contact.php?topic=consult&p=' . rawurlencode($short)
+    . '#ref=kappstore-consult-' . rawurlencode($app['id']) . '&from=' . rawurlencode('https://kappstore.exbridge.jp/app.php?id=' . $app['id']);
 $seller = kapp_find_seller($app['seller']);
 $owned = $logged_in && ($p['total'] === 0 ? false : kapp_has_paid($user, $app['id']));
 $canonical = 'https://kappstore.exbridge.jp/app.php?id=' . rawurlencode($app['id']);
@@ -327,7 +329,7 @@ kapp_header('アプリ詳細', $logged_in, $user, $is_seller, $is_admin);
     <?php /* 2026-10-31 ユーザー指示: 税別10万円以上の購入には5時間以内の導入支援・カスタマイズをリモートで付ける。全商品ページに目立つように（対象商品は「この商品は対象です」） */ ?>
     <p style="font-size:14px;margin-top:12px;padding:12px 14px;background:#e9f6ee;border:2px solid #2f8f5b;border-radius:10px;line-height:1.7">🤝 <b>税別10万円以上のご購入には、5時間以内の導入支援・カスタマイズサポート（リモート）が付きます。</b><?php if (!$dev && $p['amount'] >= 100000): ?> <b style="color:#1f6b42">この商品は対象です。</b><?php endif; ?>
       御社サーバーへの設置・初期設定・自社の業務に合わせた小さな変更を、当社のエンジニアが画面を共有しながら一緒に進めます。<b>導入が不安な方は、購入前にご相談ください。</b>
-      <a href="https://exbridge.jp/contact.php#ref=kappstore-support-<?php echo kapp_h($app['id']); ?>" style="font-weight:800;white-space:nowrap">事前に相談する →</a></p>
+      <a href="<?php echo kapp_h($contact_url); ?>" style="font-weight:800;white-space:nowrap">事前に相談する →</a></p>
     <p style="font-size:13px;margin-top:10px;padding:10px 12px;background:#f1f7fb;border:1.5px solid #bcd4e6;border-radius:10px">🛠 <b>5時間を超える導入支援・カスタマイズは顧問契約で</b>：<a href="https://exbridge.jp/ai-it-komon.html#ref=kappstore-komon-<?php echo kapp_h($app['id']); ?>">AI-IT顧問</a>か<a href="https://exbridge.jp/ai-sns-komon.html#ref=kappstore-komon-<?php echo kapp_h($app['id']); ?>">AI-SNS顧問</a>（月16時間）の契約中は、この商品の御社サーバーへの設置・設定、自社仕様への変更、運用後の手直しを当社が顧問の時間の中で行います。</p>
     <?php endif; ?>
 
