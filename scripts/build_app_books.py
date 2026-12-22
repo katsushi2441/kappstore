@@ -2,12 +2,13 @@
 """商品ページの「おすすめ書籍」を商品ごとに出すための対応表 public/kapp_books.php を作る（2026-12-19）。
 
 本の紹介ページの中身 kmind/mind/inc/books/<slug>.json の related に書いてある kappstore の商品を見て、
-1冊にしか結びついていない商品にだけ、その本を割り当てる（2冊以上に結びつく商品は既定の本のまま）。
+その本を割り当てる。2冊以上に結びつく商品には、先に出した本を出す（2026-12-22 利用者「おすすめ書籍は先に出した本を出す決まりに変えて」）。
+先に出したかどうかは、kmind で books/<slug>.json を最初にコミットした時刻で決める。
 公開されている本（Mind のページが 200 で、表紙が取れる）だけを使う。
 
   /usr/bin/python3 scripts/build_app_books.py        # 作る（配置は scripts/deploy.sh）
 """
-import glob, html, json, os, re, urllib.request
+import glob, html, json, os, re, subprocess, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BOOKS = os.path.join(os.path.dirname(ROOT), "kmind", "mind", "inc", "books")
@@ -43,10 +44,18 @@ for slug in sorted({s for v in by_app.values() for s in v}):
     else:
         print(f"非公開・取れない本 {slug}: {st}")
 
+def first_added(slug):
+    """kmind で books/<slug>.json を最初にコミットした時刻（UNIX 秒）。まだコミットされていなければ今より後として扱う。"""
+    out = subprocess.run(
+        ["git", "-C", os.path.dirname(BOOKS), "log", "--diff-filter=A", "--format=%at", "--", f"books/{slug}.json"],
+        capture_output=True, text=True).stdout.split()
+    return int(out[-1]) if out else 1 << 62
+
+
 table = {}
 for app, slugs in sorted(by_app.items()):
-    slugs = [s for s in slugs if s in public]
-    if len(slugs) != 1:
+    slugs = sorted((s for s in slugs if s in public), key=lambda s: (first_added(s), s))
+    if not slugs:
         continue
     slug = slugs[0]
     m = public[slug]
