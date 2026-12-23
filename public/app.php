@@ -45,6 +45,10 @@ $short = kapp_short_name($app);
 // 開発中の掲載（台帳の dev に「開発中」などを入れる）。システムはまだ無く、導入の相談だけを受け付ける。
 // 価格・購入・ダウンロードを出さず、問い合わせへ案内する（2026-10-01 ユーザー決定: 需要が見えてから開発する）
 $dev = !empty($app['dev']);
+// 利用の条件が「購入者の社内利用に限る（再配布不可）」の商品（日本語導入キットなど。本文に書いてある）。
+// 中身は手順書・訳・設定で、土台の OSS の本体は含まない。共通の定型文の「ソースコード同梱の MIT・再配布が可能」
+// 「完成品」は当てはまらないので、この商品では言い方を変える（2026-12-23 PMDA の照会で、本文との食い違いを指摘された）
+$kit_terms = strpos((string)($app['body'] ?? ''), '再配布不可') !== false;
 // contact.php は ?subject= で相談内容の欄を埋める（どの商品からの相談かが残る。ref は simpletrack で数える）
 // 計測の ref は #ref= に置く決まり（?ref= は Google・Bing が別URLとして拾う。2026-11-19）。#form へ飛ばすので ref は付けない
 // 2026-12-22: 導入の相談（topic=consult）。製品名と来たページを問い合わせへ渡し、どの商品ページから相談が来たかを残す
@@ -113,8 +117,9 @@ if ($use_case !== '') {
         $use_case . '——そんなときのための商品です。'
         . 'デモを操作してから購入をご判断ください。');
 }
-$faq_items[] = array('ライセンスは？',
-    (!empty($app['license']) ? $app['license'] : 'MIT') . 'ライセンスです。ソースコードを同梱し、商用利用・改変・再配布が自由に行えます。');
+$faq_items[] = array('ライセンスは？', $kit_terms
+    ? 'この商品（手順書・訳文・設定一式）は、購入した会社の社内利用に限ります（再配布不可）。土台のオープンソースの本体は同梱しておらず、導入するときに各開発元が公開しているものを取得します。そのライセンスは各開発元のものに従います。'
+    : (!empty($app['license']) ? $app['license'] : 'MIT') . 'ライセンスです。ソースコードを同梱し、商用利用・改変・再配布が自由に行えます。');
 if (!empty($app['requires'])) {
     $faq_items[] = array('動作環境・設置方法は？',
         '設置先は「' . $app['requires'] . '」です。FTPでファイルを置くだけで動きます。');
@@ -129,7 +134,7 @@ $faq_items[] = array('AIエージェントで改造・拡張できますか？',
 // 本文・FAQ では併記してよい（2026-10-04 ユーザー）。2026-11-03 ユーザー「業務システムが安価に、保守契約の必要がなく、
 // 買い切りで購入できることを伝えたい」→ 買い切り・保守契約なしを FAQ に書き、ChatGPT などが答えにそのまま使えるようにする
 $faq_items[] = array('月額はありますか？買い切りですか？',
-    ((int)$p_head['total'] === 0 ? '無料です。月額料金はありません。自社のサーバーに置いて運用できます。' : '買い切りです。月額料金はありません。価格はデジタルコンテンツ（ソフトウェア一式）の商品代金で、ライセンス料・使用料ではありません。自社のサーバーに置くオンプレミス型で、社内で内製化できます。'));
+    ((int)$p_head['total'] === 0 ? '無料です。月額料金はありません。自社のサーバーに置いて運用できます。' : '買い切りです。月額料金はありません。価格はデジタルコンテンツ（' . ($kit_terms ? '手順書・訳文・設定一式' : 'ソフトウェア一式') . '）の商品代金で、ライセンス料・使用料ではありません。自社のサーバーに置くオンプレミス型で、社内で内製化できます。'));
 $faq_items[] = array('保守契約は必要ですか？',
     '必要ありません。保守契約を結ばなくても使い続けられます。ソースコードを同梱しているので、直したいところはClaude CodeなどのAIを使って自社で直せます。'
     . '手を借りたいときは、税別10万円以上の商品なら5時間以内の導入支援がつき、それを超える支援は顧問契約で承ります。');
@@ -321,7 +326,11 @@ kapp_header('アプリ詳細', $logged_in, $user, $is_seller, $is_admin);
         <?php endif; ?>
       <?php endif; ?>
       <?php if (!$service): ?>
+      <?php if ($kit_terms): ?>
+      <p style="font-size:12.5px;color:var(--abyss-soft);margin-top:8px">価格はデジタルコンテンツ（手順書・訳文・設定一式）の商品代金です。土台のオープンソースの本体は含まず、導入するときに各開発元が公開しているものを取得します。ライセンス料・使用料ではありません。</p>
+      <?php else: ?>
       <p style="font-size:12.5px;color:var(--abyss-soft);margin-top:8px">価格はデジタルコンテンツ（ソフトウェア一式：ソースコード・同梱データ・手順書）の商品代金です。ソフトウェアは<?php echo kapp_h(!empty($app['license']) ? $app['license'] : 'MIT'); ?>ライセンスなので、ライセンス料・使用料ではありません。</p>
+      <?php endif; ?>
       <p style="font-size:13px;margin-top:10px;padding:10px 12px;background:#fff;border:1.5px dashed var(--gold-line);border-radius:10px">🎁 <b>キャンペーン（期限未定）</b>：<a href="https://exbridge.jp/ai-it-komon.html#price">AI-IT顧問契約</a>（愛知県内・月16時間）の期間中に構築できる商品は、商品代金なしで当社が構築します。</p>
       <?php endif; ?>
     <?php endif; ?>
@@ -374,7 +383,7 @@ kapp_header('アプリ詳細', $logged_in, $user, $is_seller, $is_admin);
     <?php if (!$external && !$owned && !$dev && !$service): ?>
     <div class="vibe-customize-cta">
       <p class="vcc-h">このまま使うか、自社仕様に変えるか</p>
-      <p class="vcc-b">ソースコード同梱のMITライセンスなので、購入後はご自身で改変できます。
+      <p class="vcc-b"><?php echo $kit_terms ? '手順書と設定は、購入した会社の中で自由に直せます。' : 'ソースコード同梱のMITライセンスなので、購入後はご自身で改変できます。'; ?>
         項目を足す、帳票を社内様式に合わせる、AIで判定や下書きを自動化する——
         その時間が取れないときは、当社が代わりに変更します。</p>
       <p class="vcc-b">動くデモを確認してからのお支払いで、1回110,000円（税込）です。</p>
@@ -504,8 +513,13 @@ kapp_header('アプリ詳細', $logged_in, $user, $is_seller, $is_admin);
     <p style="font-size:13.5px;color:var(--ink-soft);margin:0 0 10px">同じゴールに、あなたに合う入口からどうぞ。</p>
     <div class="scroll">
     <table class="kv" style="min-width:0">
+      <?php if ($kit_terms): ?>
+      <tr><th>①キットを購入</th>
+        <td>すぐ始めたい方向け。このページで購入し、即ダウンロード（手順書・訳文・設定一式・<?php echo number_format($p['total']); ?>円税込）。設定は AI で自社向けに直せます。</td></tr>
+      <?php else: ?>
       <tr><th>①完成品を購入</th>
         <td>すぐ使いたい方向け。このページで購入し、即ダウンロード（ソースコード付き・<?php echo number_format($p['total']); ?>円税込）。AIで自社向けに改変できます。</td></tr>
+      <?php endif; ?>
       <?php if ($has_guide): ?>
       <tr><th>②手順書で自作</th>
         <td>作る力を手に入れたい方向け。開発手順書を購入し、Claude CodeなどのAIエージェントで自分の手で開発します。<br>
@@ -580,7 +594,11 @@ kapp_header('アプリ詳細', $logged_in, $user, $is_seller, $is_admin);
     <h2>そのほかの条件</h2>
     <ul>
       <li>設置には、PHPが動作するレンタルサーバー等のご用意が必要です。詳細は各アプリの説明をご確認ください。</li>
+      <?php if ($kit_terms): ?>
+      <li>この商品（手順書・訳文・設定一式）は、購入した会社の社内利用に限ります（再配布不可）。土台のオープンソースの本体は同梱しておらず、そのライセンスは各開発元のものに従います。</li>
+      <?php else: ?>
       <li>ソースコードは改変・再配布が可能です。ライセンスは同梱の LICENSE をご確認ください。</li>
+      <?php endif; ?>
     </ul>
     <p class="hint">
       <a href="https://kurage.exbridge.jp/terms.html">利用規約</a> ／
