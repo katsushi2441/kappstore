@@ -225,6 +225,8 @@ function kapp_header($subtitle, $logged_in, $user, $is_seller = false, $is_admin
     // ダッシュボードの下（kapp_subnav）へ寄せる。上段に全部並べると、
     // 買いに来た人にまで管理用のメニューが見えて店に見えなくなる。
     echo '<nav class="hnav">';
+    // 導入の相談（2026-12-23 ユーザー指示「kappstore からも相談への導線を強くして」）。いちばん左に塗りで
+    echo '<a class="chip" href="' . kapp_h(kapp_consult_url('head')) . '" style="background:#2f8f5b;border-color:#2f8f5b;color:#fff;font-weight:800">導入の相談</a>';
     echo '<a class="chip" href="index.php">アプリ一覧</a>';
     echo '<a class="chip" href="sellers.php">開発元一覧</a>';
     echo '<a class="chip" href="news">AI・IT・DX・防災ニュース</a>';
@@ -331,8 +333,32 @@ function kapp_book_pick() {
          . '@media(max-width:600px){.kb-a{gap:12px;padding:12px}.kb-a img{width:72px}}</style>';
 }
 
+/**
+ * 導入・開発の相談（exbridge.jp の topic=consult）の URL（2026-12-23）。$where は置いた場所（head / foot）で ref は kappstore-consult-<where>-<ページ>。
+ * ?ref= は Google・Bing が別URLとして拾うので # で付ける
+ */
+function kapp_consult_url($where) {
+    $page = preg_replace('/[^a-z0-9_-]/i', '', basename(strtok((string)($_SERVER['REQUEST_URI'] ?? '/'), '?'))) ?: 'top';
+    $from = 'https://kappstore.exbridge.jp' . strtok((string)($_SERVER['REQUEST_URI'] ?? '/'), '#');
+    return 'https://exbridge.jp/contact.php?topic=consult&p=' . rawurlencode('Kurage App Store')
+         . '#ref=kappstore-consult-' . $where . '-' . $page . '&from=' . rawurlencode($from);
+}
+
+/** フッターの上の相談の欄。買う・管理する画面（購入・ダッシュボード・管理）には出さない（2026-12-23） */
+function kapp_consult_box() {
+    $self = basename((string)($_SERVER['SCRIPT_NAME'] ?? ''));
+    if (in_array($self, array('admin.php', 'dashboard.php', 'download.php', 'order.php', 'orders.php', 'payout.php', 'register.php', 'sales.php', 'statement.php'), true)) { return ''; }
+    return '<aside aria-label="導入・開発の相談" style="box-sizing:border-box;max-width:1080px;width:calc(100% - 32px);margin:28px auto 0;padding:14px 16px;'
+         . 'border:1px solid #bfe0cb;border-radius:12px;background:#f2faf5;font-size:14px;line-height:1.75;color:#12202f;overflow-wrap:anywhere">'
+         . '<p style="margin:0 0 6px;font-weight:900;font-size:15px;color:#1f6b42">Kurage App Store は、名古屋のシステム開発会社・株式会社エクスブリッジが運営しています</p>'
+         . '<p style="margin:0">ここにあるシステムをそのまま入れる相談も、御社の業務に合わせて直す・新しく作る相談も受けています。'
+         . 'いま使っているシステムや Excel での業務を伺って、どのシステムが使えるか、どこを作るかをお伝えします。</p>'
+         . '<p style="margin:10px 0 0"><a class="btn" style="background:#2f8f5b;border-color:#2f8f5b;color:#fff;white-space:normal;max-width:100%" href="'
+         . kapp_h(kapp_consult_url('foot')) . '">導入・開発の相談をする</a></p></aside>';
+}
+
 function kapp_footer() {
-    echo kapp_book_pick() . kapp_exb_about() . '<footer class="site"><div class="wrap">'
+    echo kapp_consult_box() . kapp_book_pick() . kapp_exb_about() . '<footer class="site"><div class="wrap">'
        . 'Kurage App Store — <a href="https://exbridge.jp/">株式会社エクスブリッジ</a>（<a href="https://exbridge.jp/leaflet.html#ref=kappstore-leaflet">会社案内</a>）<br>'
        . '<a href="https://kurage.exbridge.jp/terms.html">利用規約</a> · '
        . '<a href="https://kurage.exbridge.jp/tokusho.php">特定商取引法に基づく表記</a> · '
