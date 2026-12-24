@@ -286,7 +286,7 @@ kapp_header('業務システムと導入キットのお店', $logged_in, $user, 
       <a href="https://www.exdirect.net/mind/<?php echo kapp_h($b[0]); ?>#ref=kapp-top-mind" target="_blank" rel="noopener"><img src="https://www.exdirect.net/mind/pub/<?php echo kapp_h($b[0]); ?>/cover.jpg" alt="電子書籍『<?php echo kapp_h($b[1]); ?>』の表紙" width="960" height="1536" loading="lazy"><?php echo kapp_h($b[1]); ?></a>
     <?php endforeach; ?>
     </div>
-    <a class="btn" href="https://www.exdirect.net/mind/#ref=kapp-top-mind" target="_blank" rel="noopener">本の一覧を見る（X-Direct Kurage Mind）</a>
+    <a class="btn" href="https://www.exdirect.net/mind/#ref=kapp-top-mind" target="_blank" rel="noopener">X-Direct Kurage Mind（クラゲ マインド）の本の一覧を見る</a>
   </section>
   <?php endif; ?>
   <?php endif; ?>
