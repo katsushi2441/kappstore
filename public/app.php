@@ -48,7 +48,13 @@ $dev = !empty($app['dev']);
 // 利用の条件が「購入者の社内利用に限る（再配布不可）」の商品（日本語導入キットなど。本文に書いてある）。
 // 中身は手順書・訳・設定で、土台の OSS の本体は含まない。共通の定型文の「ソースコード同梱の MIT・再配布が可能」
 // 「完成品」は当てはまらないので、この商品では言い方を変える（2026-12-23 PMDA の照会で、本文との食い違いを指摘された）
-$kit_terms = strpos((string)($app['body'] ?? ''), '再配布不可') !== false;
+// 2026-12-24 PMDA の2回目の照会: 定型文がまだ残っていた（ソースコード同梱・設計マニュアル付属・PHP のサーバー・
+// 項目を足す／AI で判定を自動化・バイブカスタマイズ・5時間の導入支援）。導入キットはソフトを同梱せず、PHP も要らず、
+// 税別10万円未満なので、どれも当てはまらない。この商品では出さないか、キットの言い方に変える。
+// 判定は「導入キットで、本文に再配布不可とある」。本文の言葉だけだと、データの利用条件に「再配布不可」と書いた
+// 業務システム（災害危険区域マップ）まで巻き込んでいた。
+require_once __DIR__ . '/kapp_kaikiri.php';
+$kit_terms = kapp_is_kit($app) && strpos((string)($app['body'] ?? ''), '再配布不可') !== false;
 // contact.php は ?subject= で相談内容の欄を埋める（どの商品からの相談かが残る。ref は simpletrack で数える）
 // 計測の ref は #ref= に置く決まり（?ref= は Google・Bing が別URLとして拾う。2026-11-19）。#form へ飛ばすので ref は付けない
 // 2026-12-22: 導入の相談（topic=consult）。製品名と来たページを問い合わせへ渡し、どの商品ページから相談が来たかを残す
@@ -128,13 +134,23 @@ if (!empty($app['demo_url'])) {
     $faq_items[] = array('購入前に試せますか？',
         'はい。デモで実際に触って、気に入ってから購入できます（' . $app['demo_url'] . '）。');
 }
+if (!$kit_terms) {
 $faq_items[] = array('AIエージェントで改造・拡張できますか？',
     'できます。Claude Code等のAIエージェント向けの設計マニュアルが付属し、触れてよい範囲を宣言したうえで安全に変更を頼めます。');
+}
 // 題名の軸はオンプレミス（月14,800）。「買い切り」は検索の入口としては弱い（業務システム 買い切り は月0件）が、
 // 本文・FAQ では併記してよい（2026-10-04 ユーザー）。2026-11-03 ユーザー「業務システムが安価に、保守契約の必要がなく、
 // 買い切りで購入できることを伝えたい」→ 買い切り・保守契約なしを FAQ に書き、ChatGPT などが答えにそのまま使えるようにする
 $faq_items[] = array('月額はありますか？買い切りですか？',
-    ((int)$p_head['total'] === 0 ? '無料です。月額料金はありません。自社のサーバーに置いて運用できます。' : '買い切りです。月額料金はありません。価格はデジタルコンテンツ（' . ($kit_terms ? '手順書・訳文・設定一式' : 'ソフトウェア一式') . '）の商品代金で、ライセンス料・使用料ではありません。自社のサーバーに置くオンプレミス型で、社内で内製化できます。'));
+    ((int)$p_head['total'] === 0 ? '無料です。月額料金はありません。自社のサーバーに置いて運用できます。' : '買い切りです。月額料金はありません。価格はデジタルコンテンツ（' . ($kit_terms ? '手順書・訳文・設定一式' : 'ソフトウェア一式') . '）の商品代金で、ライセンス料・使用料ではありません。' . ($kit_terms ? '自社のサーバーに置いて使います。' : '自社のサーバーに置くオンプレミス型で、社内で内製化できます。')));
+if ($kit_terms) {
+$faq_items[] = array('保守契約は必要ですか？',
+    '必要ありません。保守契約を結ばなくても使い続けられます。この商品は手順書・訳文・設定一式で、ソフトウェアの本体は同梱していません。同梱の手順書と設定ファイルは、購入した会社の中で直せます。');
+$faq_items[] = array('導入支援はありますか？',
+    'この商品の代金に、導入支援は含まれていません。同梱の手順書に沿って、ご自身で導入していただく商品です。当社に頼みたいときは、AI-IT顧問契約の中で、手順書どおりの設置と設定を承ります。');
+$faq_items[] = array('AI-IT顧問契約を結ぶと無料になりますか？',
+    'なります（キャンペーン・期限未定）。愛知県内のAI-IT顧問契約（月16時間・税別160,000円）の期間中は、この商品の代金をいただかず、当社が手順書どおりに設置・設定します。詳細は https://exbridge.jp/ai-it-komon.html をご覧ください。');
+} else {
 $faq_items[] = array('保守契約は必要ですか？',
     '必要ありません。保守契約を結ばなくても使い続けられます。ソースコードを同梱しているので、直したいところはClaude CodeなどのAIを使って自社で直せます。'
     . '手を借りたいときは、税別10万円以上の商品なら5時間以内の導入支援がつき、それを超える支援は顧問契約で承ります。');
@@ -144,6 +160,7 @@ $faq_items[] = array('導入支援はありますか？',
     . '5時間以内の導入支援・カスタマイズサポートをリモートで行います。御社サーバーへの設置・初期設定・自社の業務に合わせた小さな変更を、当社のエンジニアが画面を共有しながら一緒に進めます。導入が不安な方は、購入前に https://exbridge.jp/contact.php からご相談ください。5時間を超える支援は顧問契約で承ります。');
 $faq_items[] = array('AI-IT顧問契約を結ぶと無料になりますか？',
     'なります（キャンペーン・期限未定）。愛知県内のAI-IT顧問契約（月16時間・税別160,000円）の期間中に構築できる商品は、デジタルコンテンツの商品代金をいただかず、当社が構築・設定します。ソースコードごと御社の資産として残ります。詳細は https://exbridge.jp/ai-it-komon.html をご覧ください。');
+}
 }
 if ($dev) {
     // 開発中の商品は、ライセンス・設置・月額の定型FAQが当てはまらない。台帳の faq（[質問, 答え] の配列）と、開発状況の1問だけにする
@@ -331,10 +348,12 @@ kapp_header('アプリ詳細', $logged_in, $user, $is_seller, $is_admin);
       <?php else: ?>
       <p style="font-size:12.5px;color:var(--abyss-soft);margin-top:8px">価格はデジタルコンテンツ（ソフトウェア一式：ソースコード・同梱データ・手順書）の商品代金です。ソフトウェアは<?php echo kapp_h(!empty($app['license']) ? $app['license'] : 'MIT'); ?>ライセンスなので、ライセンス料・使用料ではありません。</p>
       <?php endif; ?>
-      <p style="font-size:13px;margin-top:10px;padding:10px 12px;background:#fff;border:1.5px dashed var(--gold-line);border-radius:10px">🎁 <b>キャンペーン（期限未定）</b>：<a href="https://exbridge.jp/ai-it-komon.html#price">AI-IT顧問契約</a>（愛知県内・月16時間）の期間中に構築できる商品は、商品代金なしで当社が構築します。</p>
+      <p style="font-size:13px;margin-top:10px;padding:10px 12px;background:#fff;border:1.5px dashed var(--gold-line);border-radius:10px">🎁 <b>キャンペーン（期限未定）</b>：<a href="https://exbridge.jp/ai-it-komon.html#price">AI-IT顧問契約</a>（愛知県内・月16時間）<?php echo $kit_terms ? 'の期間中は、この商品の代金なしで、当社が手順書どおりに設置・設定します。' : 'の期間中に構築できる商品は、商品代金なしで当社が構築します。'; ?></p>
       <?php endif; ?>
     <?php endif; ?>
-    <?php if (!$service): ?>
+    <?php if (!$service && $kit_terms): ?>
+    <p style="font-size:13px;margin-top:10px;padding:10px 12px;background:#f1f7fb;border:1.5px solid #bcd4e6;border-radius:10px">🛠 <b>設置と設定を当社に頼むときは顧問契約で</b>：<a href="https://exbridge.jp/ai-it-komon.html#ref=kappstore-komon-<?php echo kapp_h($app['id']); ?>">AI-IT顧問</a>（月16時間）の契約中は、この商品の御社サーバーへの設置と設定を、同梱の手順書どおりに、当社が顧問の時間の中で行います。この商品の代金に、導入支援は含まれていません。</p>
+    <?php elseif (!$service): ?>
     <?php /* 2026-10-31 ユーザー指示: 税別10万円以上の購入には5時間以内の導入支援・カスタマイズをリモートで付ける。全商品ページに目立つように（対象商品は「この商品は対象です」） */ ?>
     <p style="font-size:14px;margin-top:12px;padding:12px 14px;background:#e9f6ee;border:2px solid #2f8f5b;border-radius:10px;line-height:1.7">🤝 <b>税別10万円以上のご購入には、5時間以内の導入支援・カスタマイズサポート（リモート）が付きます。</b><?php if (!$dev && $p['amount'] >= 100000): ?> <b style="color:#1f6b42">この商品は対象です。</b><?php endif; ?>
       御社サーバーへの設置・初期設定・自社の業務に合わせた小さな変更を、当社のエンジニアが画面を共有しながら一緒に進めます。<b>導入が不安な方は、購入前にご相談ください。</b>
@@ -380,10 +399,10 @@ kapp_header('アプリ詳細', $logged_in, $user, $is_seller, $is_admin);
 
     <?php /* 買ったあと自社仕様に変えるのが普通の使い方なので、買う場所の隣に置く。
              入手方法の表にも同じ導線があるが、そこは購入ボタンより1,000px以上下で読まれない。 */ ?>
-    <?php if (!$external && !$owned && !$dev && !$service): ?>
+    <?php if (!$external && !$owned && !$dev && !$service && !$kit_terms): ?>
     <div class="vibe-customize-cta">
       <p class="vcc-h">このまま使うか、自社仕様に変えるか</p>
-      <p class="vcc-b"><?php echo $kit_terms ? '手順書と設定は、購入した会社の中で自由に直せます。' : 'ソースコード同梱のMITライセンスなので、購入後はご自身で改変できます。'; ?>
+      <p class="vcc-b">ソースコード同梱のMITライセンスなので、購入後はご自身で改変できます。
         項目を足す、帳票を社内様式に合わせる、AIで判定や下書きを自動化する——
         その時間が取れないときは、当社が代わりに変更します。</p>
       <p class="vcc-b">動くデモを確認してからのお支払いで、1回110,000円（税込）です。</p>
@@ -439,6 +458,7 @@ kapp_header('アプリ詳細', $logged_in, $user, $is_seller, $is_admin);
     <?php /* AIシステム基盤の提案（2026-12-03 ユーザー指示「kappstoreで販売してるすべてのアプリのページに、AIシステム基盤の提案エリアが必要だね。
              この商品を、紹介・販売しませんか の上に入れて」）。トップ（index.php）と同じ形。価格は書かない。 */
           $kb_ref = 'kappstore-app-kiban-' . preg_replace('/[^0-9a-f]/', '', $id); ?>
+    <?php if (!$kit_terms): /* 導入キットは「業務システム」ではないので出さない（2026-12-24 PMDA の照会） */ ?>
     <style>.kiban-offer p a{font-size:14px;line-height:1.4}@media(max-width:480px){.kiban-offer p a{display:block!important;margin-right:0!important;text-align:center;font-size:13px;padding-left:6px!important;padding-right:6px!important}}</style>
     <div class="kiban-offer" style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;margin:18px 0;padding:16px;border:2px solid #0a8f85;border-radius:12px;background:#f2fbf9;color:#17242b">
       <a href="https://exbridge.jp/pdf/ai-system-kiban.pdf#ref=<?php echo kapp_h($kb_ref); ?>" download="ai-system-kiban.pdf" style="flex:0 0 120px;display:block;border:1px solid #d5dee8;border-radius:8px;overflow:hidden;background:#fff;line-height:0"><img src="https://exbridge.jp/pdf/ai-system-kiban.png" alt="AIシステム基盤の説明資料（A4・1枚）" width="992" height="1404" loading="lazy" style="width:100%;height:auto;display:block"></a>
@@ -449,6 +469,7 @@ kapp_header('アプリ詳細', $logged_in, $user, $is_seller, $is_admin);
         <p style="margin:0"><a href="https://exbridge.jp/pdf/ai-system-kiban.pdf#ref=<?php echo kapp_h($kb_ref); ?>" download="ai-system-kiban.pdf" style="display:inline-block;margin:0 8px 8px 0;padding:10px 14px;border-radius:10px;background:#0a8f85;color:#fff;font-weight:700;text-decoration:none">資料をダウンロード（PDF・A4・1枚）</a><a href="https://exbridge.jp/ai-it-komon.html#ref=<?php echo kapp_h($kb_ref); ?>" style="display:inline-block;margin:0 8px 8px 0;padding:8px 12px;border-radius:10px;border:2px solid #0a8f85;color:#0a8f85;background:#fff;font-weight:700;text-decoration:none">AI-IT顧問契約を見る</a><a href="/ai-2days#ref=<?php echo kapp_h($kb_ref); ?>-2days" style="display:inline-block;margin:0 0 8px;padding:8px 12px;border-radius:10px;border:2px solid #0a8f85;color:#0a8f85;background:#fff;font-weight:700;text-decoration:none">AI業務システムを2日で作る</a></p>
       </div>
     </div>
+    <?php endif; ?>
 
     <?php /* 買う人だけでなく、売りたい人・紹介したい人にも「この商品を扱える」と知ってもらう（2026-09-29）。
              App Store の商品の販売手数料は10%（reseller.html の条件どおり）。無料の商品は手数料が出ないので出さない。 */ ?>
@@ -458,8 +479,8 @@ kapp_header('アプリ詳細', $logged_in, $user, $is_seller, $is_admin);
       <p class="pc-b">お客様を紹介するだけの「取次」でも、ご自身で提案して売る「販売代理」でもかまいません。
         登録無料・ノルマなし・仕入れなし。</p>
       <p class="pc-b">販売手数料は、この商品の販売価格（税別）の<b>10%</b>。
-        導入のときに自社仕様への改修（バイブカスタマイズ・税別10万円）も決まれば、その<b>30%（3万円）</b>が上乗せになります。
-        この商品は業種や業務に合わせて手を入れて使うことが多いので、あわせてご提案いただけます。
+        <?php if (!$kit_terms): ?>導入のときに自社仕様への改修（バイブカスタマイズ・税別10万円）も決まれば、その<b>30%（3万円）</b>が上乗せになります。
+        この商品は業種や業務に合わせて手を入れて使うことが多いので、あわせてご提案いただけます。<?php endif; ?>
         士業・コンサルタント・システム販売の方に。</p>
       <a class="btn ghost pc-btn" href="https://kurage.exbridge.jp/reseller.html#ref=kapp-partner-<?php echo kapp_h($app['id']); ?>"
          target="_blank" rel="noopener">販売代理店・紹介パートナーの条件を見る</a>
@@ -509,13 +530,13 @@ kapp_header('アプリ詳細', $logged_in, $user, $is_seller, $is_admin);
 <?php if (!$external && !$service && $p['total'] > 0): /* 入手方法の3択（手順書があれば3つ・なければ2つ） */
   $has_guide = !empty($app['guide_url']); $opt = 1; ?>
   <div class="card plain">
-    <h2><?php echo kapp_h($short); ?>の入手方法（<?php echo $has_guide ? '4' : '3'; ?>つ）</h2>
-    <p style="font-size:13.5px;color:var(--ink-soft);margin:0 0 10px">同じゴールに、あなたに合う入口からどうぞ。</p>
+    <h2><?php echo kapp_h($short); ?>の入手方法（<?php echo $kit_terms ? '2' : ($has_guide ? '4' : '3'); ?>つ）</h2>
+    <p style="font-size:13.5px;color:var(--ink-soft);margin:0 0 10px"><?php echo $kit_terms ? 'ご自身で導入するか、顧問契約の中で当社が設置するかの2つです。' : '同じゴールに、あなたに合う入口からどうぞ。'; ?></p>
     <div class="scroll">
     <table class="kv" style="min-width:0">
       <?php if ($kit_terms): ?>
       <tr><th>①キットを購入</th>
-        <td>すぐ始めたい方向け。このページで購入し、即ダウンロード（手順書・訳文・設定一式・<?php echo number_format($p['total']); ?>円税込）。設定は AI で自社向けに直せます。</td></tr>
+        <td>すぐ始めたい方向け。このページで購入し、即ダウンロード（手順書・訳文・設定一式・<?php echo number_format($p['total']); ?>円税込）。同梱の手順書に沿って、ご自身で導入します。</td></tr>
       <?php else: ?>
       <tr><th>①完成品を購入</th>
         <td>すぐ使いたい方向け。このページで購入し、即ダウンロード（ソースコード付き・<?php echo number_format($p['total']); ?>円税込）。AIで自社向けに改変できます。</td></tr>
@@ -527,8 +548,9 @@ kapp_header('アプリ詳細', $logged_in, $user, $is_seller, $is_admin);
       <?php endif; ?>
       <?php if ($p['total'] > 0): ?>
       <tr><th>🎁 AI-IT顧問契約で無料</th>
-        <td>キャンペーン（期限未定）。愛知県内の<a href="https://exbridge.jp/ai-it-komon.html#price">AI-IT顧問契約</a>（月16時間・税別160,000円）の期間中に構築できる商品は、商品代金なしで当社が構築・設定します。</td></tr>
+        <td>キャンペーン（期限未定）。愛知県内の<a href="https://exbridge.jp/ai-it-komon.html#price">AI-IT顧問契約</a>（月16時間・税別160,000円）<?php echo $kit_terms ? 'の期間中は、この商品の代金なしで、当社が同梱の手順書どおりに設置・設定します。' : 'の期間中に構築できる商品は、商品代金なしで当社が構築・設定します。'; ?></td></tr>
       <?php endif; ?>
+      <?php if (!$kit_terms): ?>
       <tr><th>🛠 顧問契約で導入支援・カスタマイズ</th>
         <td><a href="https://exbridge.jp/ai-it-komon.html#ref=kappstore-table-komon-<?php echo kapp_h($app['id']); ?>">AI-IT顧問</a>（社内の業務システム・サーバー向け）または<a href="https://exbridge.jp/ai-sns-komon.html#ref=kappstore-table-komon-<?php echo kapp_h($app['id']); ?>">AI-SNS顧問</a>（ホームページとXの運用向け）。どちらも月16時間で、契約中はこの商品の設置・設定、自社の業務に合わせた変更、運用後の手直しを当社が行います。契約中は Pro の機能も使えます。</td></tr>
       <tr><th><?php echo $has_guide ? '③' : '②'; ?>この商品を自社仕様に</th>
@@ -537,6 +559,7 @@ kapp_header('アプリ詳細', $logged_in, $user, $is_seller, $is_admin);
         <tr><th><?php echo $has_guide ? '④' : '③'; ?>ゼロから作る</th>
           <td>近い商品が無い、または業務そのものが特殊な方向け。設計書から作る<b>バイブプロトタイプ制作</b>（330,000円税込）です。<br>
             <a href="https://kurage.exbridge.jp/vibe-prototype.html#ref=kappstore" target="_blank" rel="noopener">バイブプロトタイプ制作を見る</a></td></tr>
+      <?php endif; ?>
     </table>
     </div>
   </div>
@@ -577,11 +600,19 @@ kapp_header('アプリ詳細', $logged_in, $user, $is_seller, $is_admin);
   <div class="gate">
     <h2 style="margin-top:0"><?php echo kapp_h($short); ?>をご購入前に必ずお読みください</h2>
     <ul>
+      <?php if ($kit_terms): ?>
+      <li><b>動作を保証していません。</b>お客様の環境
+        （サーバーの構成・OS やソフトウェアのバージョン・通信の制限など）によっては、手順書のとおりに進まない可能性があります。</li>
+      <li><b>AIエージェント（Claude Code / Codex など）を使えることが前提です。</b>
+        設置も、つまずいたときの解決も、<b>AIに相談しながらご自身で進めていただく</b>前提の商品です。
+        手順書を同梱しています。</li>
+      <?php else: ?>
       <li><b>これはプロトタイプです。動作を保証していません。</b>お客様の環境
         （サーバー・PHPのバージョン・通信の制限など）によっては、そのままでは動かない可能性があります。</li>
       <li><b>AIエージェント（Claude Code / Codex など）を使えることが前提です。</b>
         設置も、つまずいたときの解決も、<b>AIに相談しながらご自身で進めていただく</b>前提の商品です。
         手順書・設計書・AI向け指示書を同梱しています。</li>
+      <?php endif; ?>
       <li><b>お問い合わせに必ずお応えできるとは限りません。</b>
         購入代金に個別サポートは含まれていません（有償のサポートは別途承ります）。</li>
       <li><b>ノークレーム・ノーリターンでお願いいたします。</b>
@@ -593,8 +624,11 @@ kapp_header('アプリ詳細', $logged_in, $user, $is_seller, $is_admin);
   <div class="card plain">
     <h2>そのほかの条件</h2>
     <ul>
+      <?php if (!$kit_terms): ?>
       <li>設置には、PHPが動作するレンタルサーバー等のご用意が必要です。詳細は各アプリの説明をご確認ください。</li>
+      <?php endif; ?>
       <?php if ($kit_terms): ?>
+      <li>必要なサーバーとソフトウェアは、商品の説明の「動作環境」をご確認ください。</li>
       <li>この商品（手順書・訳文・設定一式）は、購入した会社の社内利用に限ります（再配布不可）。土台のオープンソースの本体は同梱しておらず、そのライセンスは各開発元のものに従います。</li>
       <?php else: ?>
       <li>ソースコードは改変・再配布が可能です。ライセンスは同梱の LICENSE をご確認ください。</li>
