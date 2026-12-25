@@ -307,7 +307,15 @@ $app = isset($by[$x['app']]) ? $by[$x['app']] : null;
 $canonical = $BASE . KAPP_2D_SLUG . '-' . $e;
 $kind = KAPP_2D_SLUG . '-' . $e;
 $title = isset($x['seo_title']) ? $x['seo_title'] : $x['title'] . '｜Kurage App Store';   // 検索結果の題名は32字まで（2026-12-03）
-$faq = array_merge($x['faq'], array(
+// 設置と設定だけを行う回（setup_only。OHIF の導入・2026-12-25）は、開発・改修の案内を出さない
+$SO = !empty($x['setup_only']);
+$faq = $SO ? array_merge($x['faq'], array(
+    array('どこに置けますか？', isset($x['faq_place']) ? $x['faq_place'] : ''),
+    array('料金に含まれないものは何ですか？', 'サーバーの費用と、8時間を超える作業です。8時間を超える分は、事前にお見積りします。'),
+    $TIMING_FAQ[0],
+    $TIMING_FAQ[1],
+    array('どの地域で受けていますか？', '愛知県内の会社さま向けです。名古屋市外は Zoom を中心に対応します。'),
+)) : array_merge($x['faq'], array(
     array('バイブコーディングで開発するとは、どういうことですか？', 'AI に指示を出してプログラムを書かせ、動く画面を見ながらその場で直していく開発のしかたです。このシリーズでは、エンジニアが御社と一緒に画面を見ながら AI に指示を出すので、仕様書を先に固めなくても、御社の業務に合った形にその場で近づけられます。どう指示してどう作ったかも、全部見ていただけます。'),
     array('2日で、本当にできるのですか？', '土台になる ' . $x['product'] . ' はすでに動く製品なので、2日間は御社のデータと業務に合わせることに使えます。2日で手に入るものは、このページの「2日で手に入るもの」のとおりです。'),
     array('どこに置けますか？', isset($x['faq_place']) ? $x['faq_place'] : '御社のホームページのレンタルサーバー（PHP 8.3 が使えるもの）、いまお使いのサーバー、新しく用意する Linux のマシンのどれかです。サーバーを持っていない場合は、ご相談のときに置き場所から決めます。'),
@@ -347,7 +355,11 @@ $demo = $app && !empty($app['demo_url']) && empty($x['no_demo']) ? $app['demo_ur
     <h1><a href="<?php echo kapp_h($kind); ?>" style="color:inherit"><?php echo kapp_h($x['h1']); ?></a></h1>
     <?php echo kapp_2d_share('Kurage App Store｜' . $x['short'] . 'を2日で', $x['desc'], $canonical, $kind); ?>
     <p class="lead"><?php echo kapp_h($x['lead']); ?></p>
+    <?php if ($SO): ?>
+    <p class="d2-vibe">2日間は、エンジニアが同梱の手順書どおりに<b>設置と設定</b>を進めます。<?php echo kapp_h($x['product']); ?> の機能は変えません。画面を御社と一緒に見ながら、使い方をお伝えします。</p>
+    <?php else: ?>
     <p class="d2-vibe">2日間は、エンジニアが<b>バイブコーディング</b>で開発します。<?php echo kapp_h($x['product']); ?> を土台に、AI に指示を出しながら、動く画面を御社と一緒に見て、その場で直していきます。</p>
+    <?php endif; ?>
     <div class="d2-price">
       <div><small>時間</small><b>1日4時間×2日</b><small>計8時間</small></div>
       <div><small>料金</small><b>100,000円</b><small>税別・<?php echo kapp_h(isset($x['src_line']) ? $x['src_line'] : $x['product'] . ' のソースコード付き'); ?></small></div>
@@ -399,14 +411,20 @@ $demo = $app && !empty($app['demo_url']) && empty($x['no_demo']) ? $app['demo_ur
   </section>
   <?php endif; ?>
 
+  <?php if (!$SO): ?>
   <section class="d2-sec">
     <h2>100万〜300万円かかっていた開発が、2日・10万円に</h2>
     <?php echo kapp_2d_cost(); ?>
   </section>
+  <?php endif; ?>
 
   <section class="d2-sec">
     <h2>2日間の進め方</h2>
+    <?php if ($SO): ?>
+    <p style="font-size:14.5px;line-height:1.9;margin:0 0 12px">同梱の手順書に沿って、設置・起動・設定を順に進めます。開発や機能の変更は行いません。</p>
+    <?php else: ?>
     <p style="font-size:14.5px;line-height:1.9;margin:0 0 12px">仕様書を先に固めるのではなく、バイブコーディングで開発します。AI に作らせた画面を御社のデータで動かし、「ここはこうしたい」をその場で AI に直させる、をくり返します。</p>
+    <?php endif; ?>
     <div class="d2-days">
     <?php foreach ($x['days'] as $d): ?>
       <div class="d2-day"><span class="t"><?php echo kapp_h($d[0]); ?></span><h3><?php echo kapp_h($d[1]); ?></h3><p><?php echo kapp_h($d[2]); ?></p></div>
@@ -420,9 +438,13 @@ $demo = $app && !empty($app['demo_url']) && empty($x['no_demo']) ? $app['demo_ur
     <div class="d2-need">
       <div class="d2-card"><h3>データ</h3><p><?php echo kapp_h($x['need_data']); ?></p></div>
       <div class="d2-card"><h3>置き場所</h3><p><?php echo kapp_h(isset($x['need_place']) ? $x['need_place'] : 'ホームページのレンタルサーバー（PHP 8.3）、いまお使いのサーバー、新しく用意する Linux のマシンのどれか。'); ?></p></div>
-      <div class="d2-card"><h3>AI のアカウント</h3><p>Claude など、MCP に対応した AI の有料プラン。御社のアカウントでつなぐので、使い方が社内に残ります。</p></div>
+      <?php if (!$SO): ?><div class="d2-card"><h3>AI のアカウント</h3><p>Claude など、MCP に対応した AI の有料プラン。御社のアカウントでつなぐので、使い方が社内に残ります。</p></div><?php endif; ?>
     </div>
+    <?php if ($SO): ?>
+    <p class="d2-note" style="margin-top:8px">データと置き場所（サーバー）は、1日目までにご用意ください。</p>
+    <?php else: ?>
     <p class="d2-note" style="margin-top:8px">データは1日目にお持ちください。置き場所（サーバー）と AI のアカウントのご契約は、2日目の前日までで間に合います。1日目は当社の AI と環境で開発するためです。</p>
+    <?php endif; ?>
   </section>
 
   <section class="d2-sec">
@@ -431,7 +453,7 @@ $demo = $app && !empty($app['demo_url']) && empty($x['no_demo']) ? $app['demo_ur
       <tr><th>料金</th><td>100,000円（税別）</td></tr>
       <tr><th>時間</th><td>1日4時間×2日（計8時間）</td></tr>
       <tr><th>含むもの</th><td><?php echo kapp_h(isset($x['includes']) ? $x['includes'] : $x['product'] . ' のソースコード一式（MIT ライセンス）、御社のデータと業務に合わせた設定と改修、使い方と直し方のお伝え'); ?></td></tr>
-      <tr><th>含まないもの</th><td>サーバーの費用、AI の利用料、8時間を超える作業（事前にお見積りします）</td></tr>
+      <tr><th>含まないもの</th><td><?php echo $SO ? 'サーバーの費用、8時間を超える作業（事前にお見積りします）' : 'サーバーの費用、AI の利用料、8時間を超える作業（事前にお見積りします）'; ?></td></tr>
       <tr><th>対象</th><td>愛知県内の会社さま（名古屋市外は Zoom を中心に）</td></tr>
       <tr><th>ご請求</th><td>1日目に請求書をお渡しします</td></tr>
       <tr><th>お支払い</th><td>2日目の前日までにお願いします</td></tr>
