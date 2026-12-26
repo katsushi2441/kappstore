@@ -23,6 +23,7 @@
  * PHP 5.x でも動く構文だけを使う（kapp_lib.php と同じ）。
  */
 require_once __DIR__ . '/kapp_lib.php';
+require_once __DIR__ . '/kapp_kaikiri.php';   // 導入キットの利用条件（kapp_kit_terms）
 require_once __DIR__ . '/kapp_usecases.php';
 require_once __DIR__ . '/kapp_categories.php';
 
@@ -175,7 +176,7 @@ function kapp_mcp_product($app, $orders, $agent, $full) {
         $out['use_case']  = kapp_use_case_of($app['id']);
         $out['seo_title'] = isset($app['seo_title']) ? $app['seo_title'] : null;
         $out['body']      = isset($app['body']) ? (string)$app['body'] : '';
-        $out['license']   = $dev ? null : 'MIT';
+        $out['license']   = $dev ? null : (kapp_kit_terms($app) ?: 'MIT');
         $out['includes']  = $dev ? array() : array('source_code', 'claude_code_manual', 'install_guide');
         $out['requires']  = $dev ? null : 'PHP rental server (no DB, no Composer, no npm)';
         $out['guide_url'] = !empty($app['guide_url']) ? $app['guide_url'] : null;
