@@ -105,6 +105,7 @@ return [
   "ab68ca1cf490658b" => ["b2b-order", "AI駆動BtoB受注の始め方", "Claude Code に読ませて、AI と一緒に FAX の注文を WEB 受注に移せる本"],
   "ad788d4ece251e08" => ["seibi-sharyo-shinjigyou", "自動車整備工場が始める社用車管理とアルコールチェック記録の支援サービス", "Claude Code に読ませて、AI と一緒に、自動車整備工場の新規事業「社用車管理とアルコールチェック記録の支援サービス」の事業計画を立て、土台の台帳を導入できる本"],
   "b34e36cfaad27a14" => ["fixmystreet", "FixMyStreet 入門", "Claude Code に読ませて、AI と一緒に FixMyStreet を導入できる本"],
+  "b3522264a218f857" => ["yuugu-tenken-shinjigyou", "遊具メーカーが始める公園と園庭の遊具点検サービス", "Claude Code に読ませて、AI と一緒に、遊具メーカーの新規事業「公園と園庭の遊具点検サービス」の事業計画を立て、土台のシステムを導入できる本"],
   "b3654ce58ec539b3" => ["leantime", "Leantime 入門", "Claude Code に読ませて、AI と一緒に Leantime を導入できる本"],
   "b461aca0432a2160" => ["keibi-akiya-mimawari-shinjigyou", "警備会社が始める空き家の見回り報告サービス", "Claude Code に読ませて、AI と一緒に、警備会社の新規事業「空き家の見回り報告サービス」の事業計画を立て、土台のシステムを導入できる本"],
   "b7e010bb0869cbde" => ["hoiku-kintai-haichi-shinjigyou", "保育用品の販売会社が始める保育園の勤怠と配置基準の管理支援", "Claude Code に読ませて、AI と一緒に、保育用品の販売会社の新規事業「保育園の勤怠と配置基準の管理支援」の事業計画を立て、保育園の勤怠システムを導入できる本"],
