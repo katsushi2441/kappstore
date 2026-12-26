@@ -8,6 +8,7 @@
  */
 require_once __DIR__ . '/kapp_lib.php';
 require_once __DIR__ . '/kapp_usecases.php';
+require_once __DIR__ . '/kapp_kaikiri.php';   // 導入キットの利用条件（kapp_kit_terms）
 
 header('Content-Type: application/json; charset=utf-8');
 header('Access-Control-Allow-Origin: *');
@@ -38,7 +39,7 @@ foreach (kapp_apps_published() as $app) {
         'remaining_at_this_price' => $left,
         'demo_url'    => !empty($app['demo_url']) ? $app['demo_url'] : null,
         'guide_url'   => !empty($app['guide_url']) ? $app['guide_url'] : null,  // 自作派向けの開発手順書(Brain)
-        'license'     => !empty($app['dev']) ? null : 'MIT',
+        'license'     => !empty($app['dev']) ? null : (kapp_kit_terms($app) ?: 'MIT'),
         'includes'    => !empty($app['dev']) ? array() : array('source_code', 'claude_code_manual', 'install_guide'),
         'requires'    => !empty($app['dev']) ? null : 'PHP rental server (no DB, no Composer, no npm)',
         'contact_url' => !empty($app['dev']) ? 'https://exbridge.jp/contact.php#ref=kappstore-dev-' . rawurlencode($app['id']) : null,
@@ -60,7 +61,7 @@ echo json_encode(array(
         'discover' => '全商品はこの catalog.json と sitemap.xml に載っています。各商品ページには Product 型のJSON-LDがあります。',
         'purchase' => '決済は人間が行います(PayPal または銀行振込)。各商品ページの購入ボタンから注文してください。エージェント向けの自律決済レールは未提供です。',
         'install'  => '購入するとソースコード一式と、Claude Code等が読める設計マニュアル(仕組み・データの持ち方・拡張の手引き)が届きます。AIエージェントに渡せば設置まで進みます。',
-        'grow'     => 'すべてMIT License。項目追加・画面変更・機能拡張は、同梱マニュアルを読ませたAIエージェントとの対話で行えます。1,000〜2,000行に収めた「全部読めるサイズ」です。',
+        'grow'     => '業務システムはMIT License（日本語導入キットは再配布できません。条件は各商品の license を見てください）。項目追加・画面変更・機能拡張は、同梱マニュアルを読ませたAIエージェントとの対話で行えます。1,000〜2,000行に収めた「全部読めるサイズ」です。',
         // 取次店（販売代理店）の AI の入口。商品・価格・紹介リンク・自分の成約を読める（読むだけ）
         'resell'   => '商品を紹介して販売手数料を受け取る取次店（販売代理店）の AI は、MCP（Streamable HTTP） https://kappstore.exbridge.jp/mcp につなぐと、最新の価格・残り本数・紹介リンク・ご紹介の成約を読めます。取次店の登録は https://kurage.exbridge.jp/reseller.html から。',
     ),
