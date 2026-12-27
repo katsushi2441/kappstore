@@ -337,12 +337,22 @@ kapp_header('注文', $logged_in, $user, $is_seller, $is_admin);
     <p class="hint">ダウンロードURLはお客様専用です。何度でもご利用いただけます。</p>
   </div>
 
+  <?php
+  // ライセンスと導入支援は、商品ページ（app.php）と同じ判定・同じ条件で出す。
+  // ここに定型文を直書きしていて「再配布・再販不可」「サポートなし」と、商品ページ・募集要項と食い違っていた（2026-12-28）
+  require_once __DIR__ . '/kapp_kaikiri.php';
+  $kit_terms   = kapp_kit_terms($app);
+  $has_support = ($kit_terms === '' && (int)$p['amount'] >= 100000);
+  ?>
   <div class="card">
     <h2>ご購入前にご確認ください</h2>
     <table class="kv">
       <tr><th>形式</th><td>ダウンロード販売（zip）。自社のサーバーに置くオンプレミス型で、月額はありません</td></tr>
-      <tr><th>ライセンス</th><td>お客様の社内でご利用いただけます。再配布・再販はできません</td></tr>
-      <tr><th>サポート</th><td>個別サポートは含まれません。設置は同梱の手順書とAIエージェントで進めていただきます</td></tr>
+      <tr><th>ライセンス</th><td><?php echo $kit_terms !== '' ? kapp_h($kit_terms)
+        : kapp_h(!empty($app['license']) ? $app['license'] : 'MIT') . 'ライセンスです。商用利用・改変・再配布・再販が自由に行えます'; ?></td></tr>
+      <tr><th>サポート</th><td><?php echo $has_support
+        ? '5時間以内の導入支援・カスタマイズサポート（リモート）が付きます。それを超える個別サポートは含まれません'
+        : '個別サポートは含まれません。設置は同梱の手順書とAIエージェントで進めていただきます'; ?></td></tr>
       <tr><th>返品・返金</th><td><b>ダウンロード商品のため、購入後の返品・返金はできません。</b>ご不明点は購入前にお問い合わせください</td></tr>
       <tr><th>販売者</th><td>株式会社エクスブリッジ（名古屋市）<br>
         <a href="https://kurage.exbridge.jp/tokusho.php" target="_blank" rel="noopener">特定商取引法に基づく表記</a> ·
@@ -400,7 +410,7 @@ kapp_header('注文', $logged_in, $user, $is_seller, $is_admin);
         次の4点を確認しました。<br>
         ① これは<b>プロトタイプ</b>であり、<b>動作は保証されていません</b>。環境によっては動かない可能性があります。<br>
         ② 設置と問題解決は、<b>Claude Code / Codex などのAIエージェントに相談しながら自分で進めます</b>。<br>
-        ③ <b>問い合わせへの対応は約束されておらず</b>、購入代金に個別サポートは含まれません。<br>
+        ③ <b>問い合わせへの対応は約束されておらず</b>、購入代金に<?php echo $has_support ? '5時間以内の導入支援を超える' : ''; ?>個別サポートは含まれません。<br>
         ④ <b>ノークレーム・ノーリターン。</b>ダウンロード商品のため購入後の返品・返金はできません。
         デモで動作を確認のうえ購入します。</span>
     </label>
