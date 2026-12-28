@@ -148,13 +148,20 @@ $faq_items[] = array('保守契約は必要ですか？',
     '必要ありません。保守契約を結ばなくても使い続けられます。この商品は手順書・訳文・設定一式で、ソフトウェアの本体は同梱していません。同梱の手順書と設定ファイルは、購入した会社の中で直せます。');
 // 設置と設定だけの2日間の導入のサービス（kapp_2days_episodes.php の setup_only の回）がある商品は、それも案内する（2026-12-25 PMDA の照会）
 $kit_2d = '';
+$kit_purpose = '';   // 使用目的を限る商品の、購入前の同意の文（回の定義の kit_purpose。2026-12-28 PMDA の5回目の照会）
+$kit_confirm = '';   // 当社が設置するときに確認書をいただく商品の文（回の定義の kit_confirm）
 foreach ((require __DIR__ . '/kapp_2days_episodes.php') as $ek => $ev) {
-    if (isset($ev['app']) && $ev['app'] === $app['id'] && !empty($ev['setup_only'])) { $kit_2d = $ek; break; }
+    if (isset($ev['app']) && $ev['app'] === $app['id'] && !empty($ev['setup_only'])) {
+        $kit_2d = $ek;
+        $kit_purpose = isset($ev['kit_purpose']) ? $ev['kit_purpose'] : '';
+        $kit_confirm = isset($ev['kit_confirm']) ? $ev['kit_confirm'] : '';
+        break;
+    }
 }
 $faq_items[] = array('導入支援はありますか？',
     'この商品の代金に、導入支援は含まれていません。同梱の手順書に沿って、ご自身で導入していただく商品です。当社に頼みたいときは、'
     . ($kit_2d !== '' ? '2日間の導入のサービス（1日4時間×2日・税別10万円。https://kappstore.exbridge.jp/ai-2days-' . $kit_2d . '）か、' : '')
-    . 'AI-IT顧問契約の中で、手順書どおりの設置と設定を承ります。');
+    . 'AI-IT顧問契約の中で、手順書どおりの設置と設定を承ります。' . $kit_confirm);
 $faq_items[] = array('AI-IT顧問契約を結ぶと無料になりますか？',
     'なります（キャンペーン・期限未定）。愛知県内のAI-IT顧問契約（月16時間・税別160,000円）の期間中は、この商品の代金をいただかず、当社が手順書どおりに設置・設定します。詳細は https://exbridge.jp/ai-it-komon.html をご覧ください。');
 } else {
@@ -359,7 +366,7 @@ kapp_header('アプリ詳細', $logged_in, $user, $is_seller, $is_admin);
       <?php endif; ?>
     <?php endif; ?>
     <?php if (!$service && $kit_terms): ?>
-    <p style="font-size:13px;margin-top:10px;padding:10px 12px;background:#f1f7fb;border:1.5px solid #bcd4e6;border-radius:10px">🛠 <b>設置と設定を当社に頼むときは顧問契約で</b>：<a href="https://exbridge.jp/ai-it-komon.html#ref=kappstore-komon-<?php echo kapp_h($app['id']); ?>">AI-IT顧問</a>（月16時間）の契約中は、この商品の御社サーバーへの設置と設定を、同梱の手順書どおりに、当社が顧問の時間の中で行います。この商品の代金に、導入支援は含まれていません。</p>
+    <p style="font-size:13px;margin-top:10px;padding:10px 12px;background:#f1f7fb;border:1.5px solid #bcd4e6;border-radius:10px">🛠 <b>設置と設定を当社に頼むときは顧問契約で</b>：<a href="https://exbridge.jp/ai-it-komon.html#ref=kappstore-komon-<?php echo kapp_h($app['id']); ?>">AI-IT顧問</a>（月16時間）の契約中は、この商品の御社サーバーへの設置と設定を、同梱の手順書どおりに、当社が顧問の時間の中で行います。この商品の代金に、導入支援は含まれていません。<?php echo kapp_h($kit_confirm); ?></p>
     <?php elseif (!$service): ?>
     <?php /* 2026-10-31 ユーザー指示: 税別10万円以上の購入には5時間以内の導入支援・カスタマイズをリモートで付ける。全商品ページに目立つように（対象商品は「この商品は対象です」） */ ?>
     <p style="font-size:14px;margin-top:12px;padding:12px 14px;background:#e9f6ee;border:2px solid #2f8f5b;border-radius:10px;line-height:1.7">🤝 <b>税別10万円以上のご購入には、5時間以内の導入支援・カスタマイズサポート（リモート）が付きます。</b><?php if (!$dev && $p['amount'] >= 100000): ?> <b style="color:#1f6b42">この商品は対象です。</b><?php endif; ?>
@@ -561,6 +568,9 @@ kapp_header('アプリ詳細', $logged_in, $user, $is_seller, $is_admin);
       <tr><th>🎁 AI-IT顧問契約で無料</th>
         <td>キャンペーン（期限未定）。愛知県内の<a href="https://exbridge.jp/ai-it-komon.html#price">AI-IT顧問契約</a>（月16時間・税別160,000円）<?php echo $kit_terms ? 'の期間中は、この商品の代金なしで、当社が同梱の手順書どおりに設置・設定します。' : 'の期間中に構築できる商品は、商品代金なしで当社が構築・設定します。'; ?></td></tr>
       <?php endif; ?>
+      <?php if ($kit_terms && $kit_confirm !== ''): ?>
+      <tr><th>確認書</th><td><?php echo kapp_h($kit_confirm); ?></td></tr>
+      <?php endif; ?>
       <?php if (!$kit_terms): ?>
       <tr><th>🛠 顧問契約で導入支援・カスタマイズ</th>
         <td><a href="https://exbridge.jp/ai-it-komon.html#ref=kappstore-table-komon-<?php echo kapp_h($app['id']); ?>">AI-IT顧問</a>（社内の業務システム・サーバー向け）または<a href="https://exbridge.jp/ai-sns-komon.html#ref=kappstore-table-komon-<?php echo kapp_h($app['id']); ?>">AI-SNS顧問</a>（ホームページとXの運用向け）。どちらも月16時間で、契約中はこの商品の設置・設定、自社の業務に合わせた変更、運用後の手直しを当社が行います。契約中は Pro の機能も使えます。</td></tr>
@@ -612,11 +622,15 @@ kapp_header('アプリ詳細', $logged_in, $user, $is_seller, $is_admin);
     <h2 style="margin-top:0"><?php echo kapp_h($short); ?>をご購入前に必ずお読みください</h2>
     <ul>
       <?php if ($kit_terms): ?>
+      <?php if ($kit_purpose !== ''): ?>
+      <li><b>使用目的に同意のうえ、ご購入ください。</b><?php echo kapp_h($kit_purpose); ?>
+        <b>ご購入をもって、この使用目的に同意いただいたものとします。</b>同梱の手順書の最初にも、同じ確認を書いています。</li>
+      <?php endif; ?>
       <li><b>動作を保証していません。</b>お客様の環境
         （サーバーの構成・OS やソフトウェアのバージョン・通信の制限など）によっては、手順書のとおりに進まない可能性があります。</li>
-      <li><b>AIエージェント（Claude Code / Codex など）を使えることが前提です。</b>
+      <li><b>ご自身で導入する場合は、AIエージェント（Claude Code / Codex など）を使えることが前提です。</b>
         設置も、つまずいたときの解決も、<b>AIに相談しながらご自身で進めていただく</b>前提の商品です。
-        手順書を同梱しています。</li>
+        手順書を同梱しています。<?php if ($kit_2d !== ''): ?>2日間の導入のサービスや AI-IT顧問契約の中で当社が設置する場合は、この前提は当たりません。当社のエンジニアが同梱の手順書どおりに進め、この商品の設置のために AI のツールは使わず、お客様に AI のご契約をお願いすることもありません。<?php endif; ?></li>
       <?php else: ?>
       <li><b>これはプロトタイプです。動作を保証していません。</b>お客様の環境
         （サーバー・PHPのバージョン・通信の制限など）によっては、そのままでは動かない可能性があります。</li>
