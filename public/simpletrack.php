@@ -602,4 +602,6 @@ st_write(st_visitor_id($ip), $url, $ref, $ua, $title);
 header('Content-Type: application/javascript; charset=UTF-8');
 header('Cache-Control: no-store, max-age=0');
 echo '/* tracked */';
+// 人の判定の JavaScript を足す（2026-12-28・kurage_web/infra/exb_tags/st_hit_js.php）
+if (is_file('/home/users/1/exbridge/exb_tags/st_hit_js.php')) { include '/home/users/1/exbridge/exb_tags/st_hit_js.php'; }
 exit;
