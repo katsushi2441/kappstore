@@ -537,13 +537,17 @@ kapp_header('アプリ詳細', $logged_in, $user, $is_seller, $is_admin);
 <?php if (!$external && !$service && $p['total'] > 0): /* 入手方法の3択（手順書があれば3つ・なければ2つ） */
   $has_guide = !empty($app['guide_url']); $opt = 1; ?>
   <div class="card plain">
-    <h2><?php echo kapp_h($short); ?>の入手方法（<?php echo $kit_terms ? '2' : ($has_guide ? '4' : '3'); ?>つ）</h2>
-    <p style="font-size:13.5px;color:var(--ink-soft);margin:0 0 10px"><?php echo $kit_terms ? 'ご自身で導入するか、顧問契約の中で当社が設置するかの2つです。' : '同じゴールに、あなたに合う入口からどうぞ。'; ?></p>
+    <h2><?php echo kapp_h($short); ?>の入手方法（<?php echo $kit_terms ? ($kit_2d !== '' ? '3' : '2') : ($has_guide ? '4' : '3'); ?>つ）</h2>
+    <p style="font-size:13.5px;color:var(--ink-soft);margin:0 0 10px"><?php echo $kit_terms ? ($kit_2d !== '' ? 'ご自身で導入するか、2日間の導入のサービスで当社が設置するか、顧問契約の中で当社が設置するかの3つです。' : 'ご自身で導入するか、顧問契約の中で当社が設置するかの2つです。') : '同じゴールに、あなたに合う入口からどうぞ。'; ?></p>
     <div class="scroll">
     <table class="kv" style="min-width:0">
       <?php if ($kit_terms): ?>
       <tr><th>①キットを購入</th>
         <td>すぐ始めたい方向け。このページで購入し、即ダウンロード（手順書・訳文・設定一式・<?php echo number_format($p['total']); ?>円税込）。同梱の手順書に沿って、ご自身で導入します。</td></tr>
+      <?php if ($kit_2d !== ''): ?>
+      <tr><th>②2日間の導入のサービス</th>
+        <td>当社に設置を頼みたい方向け。<a href="https://kappstore.exbridge.jp/ai-2days-<?php echo kapp_h($kit_2d); ?>">2日間の導入のサービス</a>（1日4時間×2日・税別100,000円・この商品付き）で、当社のエンジニアが同梱の手順書どおりに設置・設定します。開発や機能の変更は行いません。</td></tr>
+      <?php endif; ?>
       <?php else: ?>
       <tr><th>①完成品を購入</th>
         <td>すぐ使いたい方向け。このページで購入し、即ダウンロード（ソースコード付き・<?php echo number_format($p['total']); ?>円税込）。AIで自社向けに改変できます。</td></tr>
