@@ -123,6 +123,7 @@ return [
   "ab68ca1cf490658b" => ["b2b-order", "AI駆動BtoB受注の始め方", "Claude Code に読ませて、AI と一緒に FAX の注文を WEB 受注に移せる本"],
   "ad788d4ece251e08" => ["seibi-sharyo-shinjigyou", "自動車整備工場が始める社用車管理とアルコールチェック記録の支援サービス", "Claude Code に読ませて、AI と一緒に、自動車整備工場の新規事業「社用車管理とアルコールチェック記録の支援サービス」の事業計画を立て、土台の台帳を導入できる本"],
   "ae12778c01b5546c" => ["drone-yane-gaiheki-shinjigyou", "ドローン会社が始める屋根と外壁の点検報告サービス", "Claude Code に読ませて、AI と一緒に、ドローン会社の新規事業「屋根と外壁の点検報告サービス」の事業計画を立て、土台のシステムを導入できる本"],
+  "b0d699b8442f8e72" => ["sns-hasshin", "AI駆動 会社のSNS発信の続け方", "Claude Code に読ませて、仕事の中のネタから、会社のSNSの1か月分を下書きする本"],
   "b34e36cfaad27a14" => ["fixmystreet", "FixMyStreet 入門", "Claude Code に読ませて、AI と一緒に FixMyStreet を導入できる本"],
   "b3522264a218f857" => ["yuugu-tenken-shinjigyou", "遊具メーカーが始める公園と園庭の遊具点検サービス", "Claude Code に読ませて、AI と一緒に、遊具メーカーの新規事業「公園と園庭の遊具点検サービス」の事業計画を立て、土台のシステムを導入できる本"],
   "b3654ce58ec539b3" => ["leantime", "Leantime 入門", "Claude Code に読ませて、AI と一緒に Leantime を導入できる本"],
