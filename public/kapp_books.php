@@ -1,5 +1,5 @@
 <?php
-// scripts/build_app_books.py が作る。手で直さない。商品 id → [本の slug, 題名, ひとこと]
+// scripts/build_app_books.py が作る。手で直さない。商品 id → [本の slug, 題名, ひとこと, （あれば）並べて出す本の配列]
 return [
   "00f96a025e51574d" => ["hazardmap-bousai-ai", "ハザードマップと防災AIチャットボットを作って分かったこと", "AI に読ませて、地域のハザードマップの点検や提言づくりを一緒に進められる、防災データの調査と提言の本"],
   "01d71e3bd7f717a8" => ["hazardmap-bousai-ai", "ハザードマップと防災AIチャットボットを作って分かったこと", "AI に読ませて、地域のハザードマップの点検や提言づくりを一緒に進められる、防災データの調査と提言の本"],
@@ -25,7 +25,7 @@ return [
   "1e290ba90da9b3e9" => ["theyworkforyou", "TheyWorkForYou 入門", "Claude Code に読ませて、AI と一緒に TheyWorkForYou を国会会議録で動かせる本"],
   "1f1353849fe118b0" => ["nougyou-shizai-nouyaku-kiroku-shinjigyou", "農業資材店が始める農家の農薬使用記録の支援", "Claude Code に読ませて、AI と一緒に、農業資材店の新規事業「農家の農薬使用記録の支援」の事業計画を立て、土台のシステムを導入できる本"],
   "2186dc017968081c" => ["kumagai-masatoshi", "GMO熊谷社長の経歴と手帳術", "Claude Code に読ませて、AI と一緒に、GMO 熊谷正寿氏の経歴と手帳術を出どころで確かめられる本"],
-  "224e141f77bd07a8" => ["knowledge-search", "AI駆動ナレッジ検索の始め方", "Claude Code に読ませて、AI と一緒に社内の資料と過去の見積を「聞けば答える」にできる本"],
+  "224e141f77bd07a8" => ["knowledge-search", "AI駆動ナレッジ検索の始め方", "Claude Code に読ませて、AI と一緒に社内の資料と過去の見積を「聞けば答える」にできる本", [["ai-chatbot", "AI駆動 ホームページのAIチャットボットの始め方", "Claude Code に読ませて、会社のホームページに、自社の資料をもとに答えるAIチャットボットを付ける本"]]],
   "237974724fb41216" => ["sougi-tetsuduki-shinjigyou", "葬儀社が始めるご遺族の手続きサポート", "Claude Code に読ませて、AI と一緒に、葬儀社の新規事業「ご遺族の手続きサポート」の事業計画を立て、土台のシステムを導入できる本"],
   "23c57241bd8df841" => ["hazardmap-bousai-ai", "ハザードマップと防災AIチャットボットを作って分かったこと", "AI に読ませて、地域のハザードマップの点検や提言づくりを一緒に進められる、防災データの調査と提言の本"],
   "29a282d66103f2b6" => ["excalidraw", "Excalidraw 入門", "Claude Code に読ませて、AI と一緒に Excalidraw を導入できる本"],

@@ -318,16 +318,22 @@ function kapp_book_pick() {
     if ($id !== '' && is_file(__DIR__ . '/kapp_books.php')) {
         $map = include __DIR__ . '/kapp_books.php';
         if (is_array($map) && isset($map[$id])) {
-            list($slug, $title, $blurb) = $map[$id];
             $ref = 'kappstore-app-book';
-            $p = $blurb !== '' ? $blurb . 'です。' : 'この商品のことを書いた電子書籍です。';
+            $books = array_merge(array(array_slice($map[$id], 0, 3)), isset($map[$id][3]) ? $map[$id][3] : array());   // 4つ目は並べて出す本（2026-12-29）
+            foreach ($books as $i => $b) { $books[$i][2] = $b[2] !== '' ? $b[2] . 'です。' : 'この商品のことを書いた電子書籍です。'; }
         }
     }
-    return '<section class="kb-book" aria-label="おすすめ書籍"><span class="kb-k">おすすめ書籍</span><a class="kb-a" href="https://www.exdirect.net/mind/' . kapp_h($slug) . '#ref=' . $ref . '">'
-         . '<img src="https://www.exdirect.net/mind/pub/' . kapp_h($slug) . '/cover.jpg" width="960" height="1536" alt="電子書籍『' . kapp_h($title) . '』の表紙" loading="lazy">'
-         . '<span class="kb-b"><b>' . kapp_h($title) . '</b><span class="kb-p">' . kapp_h($p) . '</span><span class="kb-l">本のページを見る →</span></span></a></section>'
+    if (!isset($books)) { $books = array(array($slug, $title, $p)); }
+    $cards = '';
+    foreach ($books as $b) {
+        list($slug, $title, $p) = $b;
+        $cards .= '<a class="kb-a" href="https://www.exdirect.net/mind/' . kapp_h($slug) . '#ref=' . $ref . '">'
+            . '<img src="https://www.exdirect.net/mind/pub/' . kapp_h($slug) . '/cover.jpg" width="960" height="1536" alt="電子書籍『' . kapp_h($title) . '』の表紙" loading="lazy">'
+            . '<span class="kb-b"><b>' . kapp_h($title) . '</b><span class="kb-p">' . kapp_h($p) . '</span><span class="kb-l">本のページを見る →</span></span></a>';
+    }
+    return '<section class="kb-book" aria-label="おすすめ書籍"><span class="kb-k">おすすめ書籍</span><div class="kb-row">' . $cards . '</div></section>'
          . '<style>.kb-book{max-width:1080px;margin:32px auto 0;padding:0 16px;box-sizing:border-box;text-align:left}.kb-k{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;color:#0a8f85;margin:0 2px 8px}'
-         . '.kb-a{display:flex;gap:16px;align-items:flex-start;max-width:620px;padding:14px 16px;background:#fff;border:1px solid #d6dde3;border-radius:14px;text-decoration:none;color:#1f2d38}'
+         . '.kb-row{display:flex;flex-wrap:wrap;gap:12px}.kb-row .kb-a{flex:1 1 320px}.kb-a{display:flex;gap:16px;align-items:flex-start;max-width:620px;box-sizing:border-box;padding:14px 16px;background:#fff;border:1px solid #d6dde3;border-radius:14px;text-decoration:none;color:#1f2d38}'
          . '.kb-a img{width:96px;height:auto;flex:none;border:1px solid #e2e8f0;border-radius:4px;box-shadow:0 3px 10px rgba(15,23,42,.15);background:#fff}'
          . '.kb-b{display:flex;flex-direction:column;gap:5px;min-width:0}.kb-b b{font-size:16px;line-height:1.45}.kb-p{font-size:13px;line-height:1.75;color:#33414d}.kb-l{font-size:13.5px;font-weight:700;color:#b35c00}.kb-a:hover b{color:#b35c00}'
          . '@media(max-width:600px){.kb-a{gap:12px;padding:12px}.kb-a img{width:72px}}</style>';
