@@ -93,6 +93,7 @@ return [
   "7af2a50b580f8992" => ["shigyou-komon-shinjigyou", "士業事務所が始める顧問先の期限管理と制度案内サービス", "Claude Code に読ませて、AI と一緒に、士業事務所の新規事業「顧問先の期限管理と制度案内サービス」の事業計画を立て、土台のシステムを導入できる本"],
   "7b586877e1095a2c" => ["dify", "Dify 入門", "Claude Code に読ませて、AI と一緒に Dify を導入できる本"],
   "7b8fb3726c5cdb02" => ["koumuten-karte-tenken-shinjigyou", "工務店が始める家のカルテと定期点検のサービス", "Claude Code に読ませて、AI と一緒に、工務店の新規事業「家のカルテと定期点検のサービス」の事業計画を立て、土台のシステムを導入できる本"],
+  "7f2cd4385f85b29a" => ["excel-app", "AI駆動 Excelの表を社内アプリにする方法", "Claude Code に読ませて、何人もで使うExcelの表を、スマホで入力できる社内アプリに替える本"],
   "7f9481c10a09b560" => ["docspell", "Docspell 入門", "Claude Code に読ませて、AI と一緒に Docspell を導入できる本"],
   "84de35117bbd29c1" => ["genba-houtei-daichou", "AI駆動 現場の法定台帳の始め方", "Claude Code に読ませて、AI と一緒に、安全書類・石綿の事前調査・特殊健診・是正処置・法定点検・産廃の台帳を自社サーバーに構築できる本"],
   "85d96326308722b1" => ["web-unyo", "AI駆動マーケティングの始め方", "Claude Code に読ませて、AI と一緒に AI駆動マーケティングを導入できる本"],
