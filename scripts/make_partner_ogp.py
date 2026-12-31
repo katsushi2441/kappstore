@@ -1,6 +1,6 @@
 #!/usr/bin/python3
 """販売代理店・営業代理店の募集ページの OGP（1200x630）を作る。
-「2日でつくる AI業務システム」は紹介手数料の対象外（2027-01-01 利用者決定）なので、画像に入れない。
+率は商品で30%と10%に分かれる（2027-01-01 利用者決定）ので、画像には「最大30%」とだけ書く。
 前の画像の URL（*-2days*.png）も同じ絵で上書きする（前に貼られたリンクに「1件3万円」を残さない）。
   /usr/bin/python3 scripts/make_partner_ogp.py
 """
@@ -45,7 +45,7 @@ def html(eyebrow, big, offer):
 <img class="m" src="{MASCOT}"><div class="chips">{chips}</div></body></html>"""
 
 E, K = W / 'exbridge_jp/images/ogp', W / 'kurage_web/images'
-OUTS = [('営業パートナー｜名古屋・愛知', '営業代理店', '受注の30%', [E / 'sales-partner-2027.png', E / 'sales-partner-2days.png']),
+OUTS = [('営業パートナー｜名古屋・愛知', '営業代理店', '受注の最大30%', [E / 'sales-partner-2027.png', E / 'sales-partner-2days.png']),
         ('AI業務システム｜全国', '販売代理店', '受注の最大30%', [K / 'reseller-ogp-2027.png', K / 'reseller-2days-ogp.png'])]
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={'width': 1200, 'height': 630})
