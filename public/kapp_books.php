@@ -57,6 +57,7 @@ return [
   "488e3b290d0db8a9" => ["posting-shouken-shinjigyou", "ポスティング会社が始める商圏分析つき配布報告サービス", "Claude Code に読ませて、AI と一緒に、ポスティング会社の新規事業「商圏分析つき配布報告サービス」の事業計画を立て、土台のシステムを導入できる本"],
   "495b5aca4ee119db" => ["billionmail", "BillionMail 入門", "Claude Code に読ませて、AI と一緒にメール配信の基盤を立てられる本"],
   "49bd5cf9b54bd29d" => ["chuubou-eisei-kiroku-shinjigyou", "厨房機器会社が始める飲食店の温度と衛生の記録サービス", "Claude Code に読ませて、AI と一緒に、厨房機器会社の新規事業「飲食店の温度と衛生の記録サービス」の事業計画を立て、土台のシステムを導入できる本"],
+  "4b81a5b68e852187" => ["teiansho", "AI駆動 提案書と会社案内の作り方", "Claude Code に読ませて、商談のメモから提案書の下書きを作る本"],
   "4bb2a5775eaad593" => ["shoken", "AI駆動 出店・商圏分析の始め方", "Claude Code に読ませて、AI と一緒に、国の公開データで出店の候補地を調べる商圏分析システムを作れる本"],
   "4e11d4bac1238272" => ["genba-houtei-daichou", "AI駆動 現場の法定台帳の始め方", "Claude Code に読ませて、AI と一緒に、安全書類・石綿の事前調査・特殊健診・是正処置・法定点検・産廃の台帳を自社サーバーに構築できる本"],
   "4f7c71e530006ec5" => ["onlyoffice", "ONLYOFFICE 入門", "Claude Code に読ませて、AI と一緒に ONLYOFFICE を導入できる本"],
