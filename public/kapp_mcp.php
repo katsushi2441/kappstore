@@ -368,6 +368,8 @@ function kapp_mcp_call($name, $a, $agent) {
                 if ($me) {
                     $rate = kapp_mcp_service_rate($me, $pl);
                     $row['commission_rate'] = $rate;
+                    $row['commission_first_order_only'] = function_exists('vibe_plan_first_only')
+                        && vibe_plan_first_only($pl, isset($me['type']) ? (string)$me['type'] : '');   // true=お客様の初回のご注文だけ
                     $row['commission_jpy_excl_tax'] = (int)floor($p['amount'] * $rate);
                     $row['referral_order_url'] = KAPP_VIBE_BASE . 'vibe-prototype.php?brand=' . rawurlencode($bk)
                         . '&plan=' . rawurlencode((string)$pk) . '&agent=' . rawurlencode($agent);
@@ -455,11 +457,15 @@ function kapp_mcp_call($name, $a, $agent) {
                 'rate' => isset($o['agent_rate']) ? (float)$o['agent_rate'] : 0.0);
         }
         $me = kapp_find_agent($agent);
-        foreach (kapp_mcp_json_list(KAPP_VIBE_ORDERS, 'orders') as $o) {
+        $vibe_all = kapp_mcp_json_list(KAPP_VIBE_ORDERS, 'orders');
+        kapp_mcp_vibe_brands();   // vibe_plans.php（初回だけの判定）を読む
+        foreach ($vibe_all as $o) {
             if (!is_array($o) || empty($o['agent']) || kapp_norm_user($o['agent']) !== $agent) { continue; }
             if (!empty($o['spam'])) { continue; }
             // 率は注文に控えたもの。無い古い注文は、いまの取次店の率（kurage 側 vibe_commission_parts と同じ）
             $rate = isset($o['agent_rate']) ? (float)$o['agent_rate'] : (($me && isset($me['rate'])) ? (float)$me['rate'] : 0.0);
+            // 初回だけの商材の2回目以降は、手数料が出ない（kurage 側と同じ判定）
+            if (function_exists('vibe_order_is_repeat') && vibe_order_is_repeat($o, $vibe_all)) { $rate = 0.0; }
             $all[] = array('source' => 'service', 'pid' => isset($o['id']) ? (string)$o['id'] : '', 'o' => $o,
                 'product_id' => (isset($o['brand']) ? $o['brand'] : '') . '/' . (isset($o['plan']) ? $o['plan'] : ''),
                 'product' => trim((isset($o['brand_name']) ? $o['brand_name'] : '') . '　' . (isset($o['plan_label']) ? $o['plan_label'] : ''), '　'),
