@@ -1,13 +1,10 @@
 #!/usr/bin/python3
-"""販売代理店・営業代理店の募集ページの OGP（1200x630）を「2日でつくる」推しで作る（2026-12-06）。
-ユーザー指示「代理店募集、営業パートナー募集のOGP画像も作り直して、２日でつくる推しの画像に」。
-  exbridge.jp/sales-partner.html   → exbridge_jp/images/ogp/sales-partner-2days.png（営業代理店募集）
-  kurage.exbridge.jp/reseller.html → kurage_web/images/reseller-2days-ogp.png（販売代理店募集）
-見出しの一番大きい字は「2日でつくる AI業務システム」（検索・商品の名前）。手数料は他の商材と同じ30%＝1件3万円。
-ライトテーマ・左上は本物のロゴ・マスコットは変形させない（contain）。
-  /usr/bin/python3 scripts/make_2days_partner_ogp.py
+"""販売代理店・営業代理店の募集ページの OGP（1200x630）を作る。
+「2日でつくる AI業務システム」は紹介手数料の対象外（2027-01-01 利用者決定）なので、画像に入れない。
+前の画像の URL（*-2days*.png）も同じ絵で上書きする（前に貼られたリンクに「1件3万円」を残さない）。
+  /usr/bin/python3 scripts/make_partner_ogp.py
 """
-import base64, pathlib, re
+import base64, pathlib
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -15,8 +12,7 @@ W = pathlib.Path('/home/kojima/work')
 b64 = lambda p: 'data:image/png;base64,' + base64.b64encode(pathlib.Path(p).read_bytes()).decode()
 LOGO = b64(W / 'exbridge_jp/images/logo-mark-128.png')
 MASCOT = b64(W / 'kurage_web/images/kurage-mascot-cutout.png')
-CHIPS = ['BIツール', '受発注', 'AI-OCR', 'LINE CRM', '営業支援(SFA)', '商圏GIS']   # 主なシステム（2026-12-06 ユーザー指示。議事録・補助金検索は推さない）
-N = len(re.findall(r"'no' => \d+", (ROOT / 'public/kapp_2days_episodes.php').read_text(encoding='utf-8')))
+CHIPS = ['登録無料', 'ノルマなし', '在庫なし', '商談・デモは当社が担当']
 
 CSS = """*{margin:0;box-sizing:border-box}
 body{width:1200px;height:630px;overflow:hidden;font-family:"Noto Sans CJK JP",sans-serif;color:#13232f;position:relative;
@@ -38,20 +34,21 @@ body{width:1200px;height:630px;overflow:hidden;font-family:"Noto Sans CJK JP",sa
 .m{position:absolute;right:40px;top:120px;width:260px;height:300px;object-fit:contain}
 """
 
-def html(eyebrow):
-    chips = ''.join(f'<span>{c}</span>' for c in CHIPS) + (f'<span class="more">ほか{N - len(CHIPS)}種類</span>' if N > len(CHIPS) else '')
+def html(eyebrow, big, offer):
+    chips = ''.join(f'<span>{c}</span>' for c in CHIPS)
     return f"""<html><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="bar"></div>
 <div class="brand"><img src="{LOGO}">株式会社エクスブリッジ</div>
-<div class="main"><div class="k">{eyebrow}｜名古屋・愛知</div>
-<div class="h"><em>2日でつくる</em><br>AI業務システム</div>
-<div class="o">紹介するだけで、<b>1件3万円</b><small>（受注の30%）</small></div>
-<div class="s">100万〜300万円規模の業務システムを、税別10万円・2日（8時間）で</div></div>
+<div class="main"><div class="k">{eyebrow}</div>
+<div class="h"><em>{big}</em><br>募集</div>
+<div class="o">紹介するだけで、<b>{offer}</b></div>
+<div class="s">AIで作る業務システムを、必要としている会社へ</div></div>
 <img class="m" src="{MASCOT}"><div class="chips">{chips}</div></body></html>"""
 
-OUTS = [('営業代理店募集', W / 'exbridge_jp/images/ogp/sales-partner-2days.png'),
-        ('販売代理店募集', W / 'kurage_web/images/reseller-2days-ogp.png')]
+E, K = W / 'exbridge_jp/images/ogp', W / 'kurage_web/images'
+OUTS = [('営業パートナー｜名古屋・愛知', '営業代理店', '受注の30%', [E / 'sales-partner-2027.png', E / 'sales-partner-2days.png']),
+        ('AI業務システム｜全国', '販売代理店', '受注の最大30%', [K / 'reseller-ogp-2027.png', K / 'reseller-2days-ogp.png'])]
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={'width': 1200, 'height': 630})
-    for eb, out in OUTS:
-        pg.set_content(html(eb)); pg.wait_for_timeout(300); pg.screenshot(path=str(out)); print(out)
+    for eb, big, offer, outs in OUTS:
+        pg.set_content(html(eb, big, offer)); pg.wait_for_timeout(300); [(pg.screenshot(path=str(o)), print(o)) for o in outs]
     b.close()
