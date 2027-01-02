@@ -45,6 +45,9 @@ $short = kapp_short_name($app);
 // 開発中の掲載（台帳の dev に「開発中」などを入れる）。システムはまだ無く、導入の相談だけを受け付ける。
 // 価格・購入・ダウンロードを出さず、問い合わせへ案内する（2026-10-01 ユーザー決定: 需要が見えてから開発する）
 $dev = !empty($app['dev']);
+// demo_url が動くデモでなく、記事・カタログ・GitHub を指す商品がある（2027-01-02 実測 26件）。
+// そのときは「デモを触る」と書かず「詳しい説明」と書く（全件共通の判定）。
+$demo_is_doc = !empty($app['demo_url']) && (bool)preg_match('#^https://(exbridge\.jp/(vibeblog|solution|ai-system)/|kurage\.exbridge\.jp/oss/|github\.com/)#', $app['demo_url']);
 // 利用の条件が「購入者の社内利用に限る（再配布不可）」の商品（日本語導入キットなど。本文に書いてある）。
 // 中身は手順書・訳・設定で、土台の OSS の本体は含まない。共通の定型文の「ソースコード同梱の MIT・再配布が可能」
 // 「完成品」は当てはまらないので、この商品では言い方を変える（2026-12-23 PMDA の照会で、本文との食い違いを指摘された）
@@ -121,7 +124,7 @@ $use_case = kapp_use_case_of($app['id']);
 if ($use_case !== '') {
     $faq_items[] = array('どんなときに使いますか？',
         $use_case . '——そんなときのための商品です。'
-        . 'デモを操作してから購入をご判断ください。');
+        . ($demo_is_doc ? '詳しい説明を読んでから購入をご判断ください。' : 'デモを操作してから購入をご判断ください。'));
 }
 $faq_items[] = array('ライセンスは？', $kit_terms
     ? 'この商品（手順書・訳文・設定一式）は、' . $kit_terms . '土台のオープンソースの本体は同梱しておらず、導入するときに各開発元が公開しているものを取得します。そのライセンスは各開発元のものに従います。'
@@ -132,7 +135,9 @@ if (!empty($app['requires'])) {
 }
 if (!empty($app['demo_url'])) {
     $faq_items[] = array('購入前に試せますか？',
-        'はい。デモで実際に触って、気に入ってから購入できます（' . $app['demo_url'] . '）。');
+        $demo_is_doc
+            ? '導入の手順と画面を、詳しい説明（' . $app['demo_url'] . '）で確かめてから購入できます。'
+            : 'はい。デモで実際に触って、気に入ってから購入できます（' . $app['demo_url'] . '）。');
 }
 if (!$kit_terms) {
 $faq_items[] = array('AIエージェントで改造・拡張できますか？',
@@ -383,7 +388,7 @@ kapp_header('アプリ詳細', $logged_in, $user, $is_seller, $is_admin);
         <?php endif; ?>
       <?php elseif (!empty($app['demo_url']) && !$external): ?>
         <a class="btn ghost" href="<?php echo kapp_h($app['demo_url']); ?>" target="_blank" rel="noopener">
-          デモを触ってみる</a>
+          <?php echo $demo_is_doc ? '詳しい説明を読む' : 'デモを触ってみる'; ?></a>
       <?php endif; ?>
       <?php if ($service): ?>
         <a class="btn" href="<?php echo kapp_h($app['service_url']); ?>">申し込む</a>
@@ -408,7 +413,7 @@ kapp_header('アプリ詳細', $logged_in, $user, $is_seller, $is_admin);
     <?php elseif ($external): ?>
       <p class="hint">公式サイト（LP）から iPhone 版・Android 版を入手できます。</p>
     <?php elseif (!empty($app['demo_url'])): ?>
-      <p class="hint">デモでご確認のうえ、ご納得いただいてからご購入ください。</p>
+      <p class="hint"><?php echo $demo_is_doc ? '詳しい説明でご確認のうえ、ご納得いただいてからご購入ください。' : 'デモでご確認のうえ、ご納得いただいてからご購入ください。'; ?></p>
     <?php endif; ?>
 
     <?php /* 買ったあと自社仕様に変えるのが普通の使い方なので、買う場所の隣に置く。
@@ -603,7 +608,7 @@ kapp_header('アプリ詳細', $logged_in, $user, $is_seller, $is_admin);
         <a href="https://x.com/<?php echo kapp_h($app['seller']); ?>" target="_blank" rel="noopener nofollow">@<?php echo kapp_h($app['seller']); ?></a>
       </td></tr>
       <?php if (!empty($app['demo_url'])): ?>
-      <tr><th><?php echo $dev ? '詳しい説明' : 'デモサイト'; ?></th><td>
+      <tr><th><?php echo ($dev || $demo_is_doc) ? '詳しい説明' : 'デモサイト'; ?></th><td>
         <a href="<?php echo kapp_h($app['demo_url']); ?>" target="_blank" rel="noopener"><?php echo kapp_h($app['demo_url']); ?></a>
       </td></tr>
       <?php endif; ?>
@@ -642,7 +647,7 @@ kapp_header('アプリ詳細', $logged_in, $user, $is_seller, $is_admin);
         購入代金に<?php echo (!$service && !$kit_terms && $p['amount'] >= 100000) ? '5時間以内の導入支援を超える' : ''; ?>個別サポートは含まれていません（有償のサポートは別途承ります）。</li>
       <li><b>ノークレーム・ノーリターンでお願いいたします。</b>
         ダウンロード商品の性質上、ご購入後の返品・返金はお受けできません。
-        <b>必ずデモを触って、ご自身の目で確かめてからご判断ください。</b></li>
+        <b><?php echo $demo_is_doc ? '必ず詳しい説明を読んで、ご自身の目で確かめてからご判断ください。' : '必ずデモを触って、ご自身の目で確かめてからご判断ください。'; ?></b></li>
     </ul>
   </div>
 
